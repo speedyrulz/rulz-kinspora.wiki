@@ -4,6 +4,83 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-12
 
+### Pictures and documents (Phase 2b)
+
+Commit [`185f169`](https://github.com/speedyrulz/rulz-ancestry/commit/185f169). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43222541443) passed.
+
+The app can now hold pictures and documents. A file is copied into the tree, attached to a person, a family, an event, a citation or a source, and a picture is viewed at full size. With part 2a this meets the test of Phase 2, "a scanned record can be attached, cited and viewed at full zoom", for a scan added in the app.
+
+Part 2b is smaller than first planned. Reading and writing pictures in GEDCOM files, and GEDZip files, became a part of their own, 2c. Phase 2 now has five parts: sources and citations (2a), pictures and documents (2b), pictures and documents in GEDCOM files (2c), notes and places (2d), and the map and timeline (2e).
+
+Adding and attaching:
+
+- Adding a file copies it into a new `media` folder inside the tree folder. The file that was chosen stays where it was. The same file added twice is kept once and attached a second time.
+- A file can be attached to a person, a family, an event, a citation or a source, and to several of them.
+- A person's page has a new "Pictures and documents" section. It shows everything attached on the page as small pictures, each with a line saying what it belongs to. "Add pictures or documents" takes one file or many from the Windows dialog.
+- Added "Files" beside every event and for a family. A citation shows its scans where it is listed for a fact and in its own form. A source has files of its own on its page.
+- Added a "Media" button to the tree screen. It lists every file in the tree, the one added last first, finds one by title, description or file name, and can show only the files attached to nothing.
+- Any kind of file can be added, up to 500 MB each and 100 at a time.
+
+Viewing:
+
+- A picture opens fitted to the window. It zooms with the buttons, the mouse wheel, the keyboard and a double-click, up to its real size and on to eight times that. Drag to move.
+- The viewer holds the file's title and description, lists what the file is attached to with a "Remove" for each, and has buttons to open the file in another program, show it in its folder, and delete it from the tree.
+- The app draws JPEG, PNG, GIF, WebP, BMP and AVIF itself. Other files, PDF and TIFF included, get a small preview where Windows can make one and open in the program Windows uses for them.
+- **A file that could run is never opened from the app.** Only pictures, documents, sound and film are handed to another program. Anything else is kept and shown in its folder.
+
+Undo, merging and deleting:
+
+- Adding, attaching, removing and deleting files and editing their details are undo steps. Several files added in one go are one step.
+- **Deleting a file from the tree leaves its copy on the disk,** so that Undo can bring it back. The app does not free that space yet.
+- A merge moves the files of the record that goes away to the record kept. An event with a file attached is never dropped as a repeat.
+- Deleting a person, event, citation or source leaves its files in the tree, attached to nothing.
+- A file that has gone from the media folder is shown as missing. Adding the same file again puts it back with its title and attachments.
+
+Existing trees, backups and exports:
+
+- **A tree made by an earlier build is upgraded when this build opens it,** after a copy is put in its backups folder. An earlier build can no longer open the upgraded tree.
+- **Backups do not hold pictures and documents.** They hold the tree's data. The Backups dialog now says so once a tree has files. To keep a tree safe, copy the whole tree folder.
+- **A GEDCOM export does not mention the files added in the app yet,** and the export dialog says how many it left out. The pictures named in an imported file are still kept as written and not shown.
+
+Security:
+
+- The page never names a file by its path. Files are picked in the Windows dialog, and from then on a file is known by its id.
+- Pictures reach the page through the app's own `rulz-media:` address. The main process answers it only from the media folder of the open tree. The content security policy allows pictures from that address and nothing else new.
+
+Packages:
+
+- `packages/core` gained `media.ts`: telling the kind of a file from its first bytes, where a file is stored, and the list of kinds that may be handed to another program.
+- `packages/db` gained `media.ts`, the functions for the media folder and for attaching files. Tree schema version 5 adds two tables, `media` and `media_link`.
+- The desktop app gained `mediafiles.ts`, which turns a `rulz-media:` address into a file of the open tree, and `media.tsx`, the screens.
+- The contract between the page and the main process grew from 51 functions to 60.
+
+Speed, measured on a solid-state disk with the files just written, so partly from memory:
+
+- 40 files of 5 MB each are taken into a tree in 0.33 seconds, and one 200 MB file in 0.22 seconds.
+- A person's page with 41 files is read in 0.3 ms.
+- The 10,000-person import in the app took 3.4 to 3.6 seconds in three runs, as before, and 4.5 seconds in a fourth.
+
+Tests:
+
+- Unit tests went from 552 to 599. End-to-end tests went from 28 to 31. The new end-to-end tests attach a scan to a citation and view it at full size, add, remove, delete and bring back the files of a person, and delete a file from the tree folder and add it again, all in the real window.
+- Test pictures are generated by the tests. No picture file is in the repository.
+
+Not done in part 2b:
+
+- **Pictures and documents in GEDCOM files, and GEDZip files.** That is part 2c.
+- **Disk space is never freed,** and backups do not include the media folder.
+- A file already in the tree can be attached to something else only by choosing the same file again. Files cannot be dragged into the window or pasted.
+- No picture stands for a person, the order of files cannot be changed, and a face or one entry on a page cannot be marked.
+- PDF, TIFF, HEIC, sound and film are not shown in the app. A very large picture is drawn whole and may be slow; the largest tried was 2,400 by 3,200.
+- **The small pictures depend on Windows** and were checked on one PC only. Where Windows returns none, lists fall back to the full files and get slow.
+- Copying a file blocks the window while it runs.
+- The upgrade was tested on a tree built by the tests, not on a file saved by the earlier build.
+- The new screens were checked by eye in light colours and in one small window only.
+- **Real photographs and scans were not tried.** The test pictures are generated patterns.
+- **Still no real export from Ancestry or any other program has been tried.**
+
+The full list is under [Phase 2b outcome](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#phase-2b-outcome) in the plan.
+
 ### Sources and citations (Phase 2a)
 
 Commit [`db06a5c`](https://github.com/speedyrulz/rulz-ancestry/commit/db06a5c). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43214447753) passed.

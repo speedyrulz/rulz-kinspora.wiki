@@ -6,7 +6,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | --- | --- | --- | --- |
 | 0. Foundations | Repository, monorepo, CI, packaging, data-source manifests, access checklist | An installer builds and the packaged app opens a window | **Done** 2026-11-11 |
 | 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **Built; one check open.** Parts 1a to 1d done 2026-11-11. The test is met on a file written in Ancestry's style. The phase is not closed until a real export from Ancestry has been tried |
-| 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **In progress.** Part 2a done 2026-11-12; three parts to go |
+| 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **In progress.** Parts 2a and 2b done 2026-11-12; three parts to go. The test is met for a scan added in the app |
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | Planned |
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | Planned |
 | 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | Planned |
@@ -19,11 +19,64 @@ The work is split into phases. Each phase has a test that decides when it is don
 | Part | Scope | Status |
 | --- | --- | --- |
 | 2a | Sources and citations: the screens to add, cite, edit and remove them, GEDCOM both ways, and the upgrade of trees imported earlier | **Done** 2026-11-12 |
-| 2b | Pictures and documents: a store inside the tree folder, attaching a file to a person, an event or a citation, a viewer with deep zoom, GEDCOM media records, GEDZip files | Next |
-| 2c | Notes and places: notes as fields, a place table, the gazetteer and place suggestions while typing | Planned |
-| 2d | A map of a person's events, and the life timeline | Planned |
+| 2b | Pictures and documents: a store inside the tree folder, attaching a file to a person, a family, an event, a citation or a source, and a viewer with zoom | **Done** 2026-11-12 |
+| 2c | Pictures and documents in GEDCOM files: reading media records and the lines that point at them, writing both, the upgrade of trees imported earlier, GEDZip files | Next |
+| 2d | Notes and places: notes as fields, a place table, the gazetteer and place suggestions while typing | Planned |
+| 2e | A map of a person's events, and the life timeline | Planned |
 
-The phase's test, "a scanned record can be attached, cited and viewed at full zoom", needs parts 2a and 2b. Two open decisions affect parts 2c and 2d; see [Decisions](#decisions).
+The phase's test, "a scanned record can be attached, cited and viewed at full zoom", is met by parts 2a and 2b for a scan added in the app. Two open decisions affect parts 2d and 2e; see [Decisions](#decisions).
+
+Part 2b was first planned to include GEDCOM media records and GEDZip files. They became part 2c, so the phase has five parts instead of four. The store, the screens and the viewer are useful on their own. Reading media records needs the same three things together as sources did: an import, an upgrade for trees imported earlier, and a test that the two agree.
+
+### What part 2b delivered
+
+- **A media folder in every tree.** A picture or document that is added is copied into the `media` folder of the tree, under a name worked out from its contents. The file that was chosen stays where it was. The same file added again is not copied again; it is attached once more.
+- **Files on a person's page.** A "Pictures and documents" section shows everything attached on the page as small pictures: the files of the person, of their events, of their families, and the scans of the citations on the page, each with a line saying what it belongs to. "Add pictures or documents" takes one or many files from the system dialog.
+- **Files of an event, a family, a citation and a source.** "Files" beside every event and for a family lists and adds them. A citation shows its scans where it is listed for a fact and in its own form. A source has files of its own on its page.
+- **A viewer with zoom.** A picture opens fitted to the window. It zooms with the buttons, the mouse wheel (at the pointer), the keyboard and a double-click, up to its real size and on to eight times that, and is moved by dragging. The viewer also holds the file's title and description, what it is attached to (with a "Remove" for each), and the buttons to open it in another program, show it in its folder, and delete it from the tree.
+- **The list of every file.** "Media" on the tree screen lists the files of the whole tree, the one added last first. It finds them by title, description or file name, and can show only those attached to nothing. Files can be added there without attaching them.
+- **Documents.** Any kind of file can be added, up to 500 MB each and 100 at a time. The app draws JPEG, PNG, GIF, WebP, BMP and AVIF itself. Other files, PDF and TIFF included, get a small preview where Windows can make one, and are opened in the program Windows uses for them. A file whose kind could run is kept and shown in its folder, and never opened.
+- **Undo, merging and deleting.** Adding, attaching, removing and deleting files and editing their details are undo steps. Several files added in one go are one step. A merge moves the files of the record that goes away to the record kept, and an event with a file attached is never dropped as a repeat. Deleting a person, event, citation or source leaves its files in the tree, attached to nothing.
+- **A file that has gone** from the media folder is shown as missing. Adding the same file again puts it back with its title and attachments.
+- A checked contract of 60 functions between the page and the main process.
+- 599 unit tests and 31 end-to-end tests.
+
+Measured on a solid-state disk, with the files just written, so partly from memory: 40 files of 5 MB each are taken into a tree in 0.33 seconds, and one 200 MB file in 0.22 seconds. A person's page with 41 files is read in 0.3 ms. Windows returned a 240 by 320 preview of a 2,400 by 3,200 scan.
+
+Decisions made in part 2b:
+
+- **A file in the media folder is never changed or removed by an edit.** Deleting a file from the tree removes its entry and leaves the copy. Undo, redo and a restored backup therefore always find the file. The price is that disk space is not freed.
+- **A file attached to nothing stays in the tree.** A citation that supports nothing is removed, because a GEDCOM file has no place for it. A picture is worth keeping on its own.
+- **One file is one entry, however often it is added.** Its title and description are edited once.
+- **The page never names a file by its path.** Files are picked in the system dialog, and from then on a file is known by its id.
+- **Opening a file never runs it.** Only kinds on a fixed list (pictures, documents, sound, film) are handed to another program.
+
+Changed from earlier parts:
+
+- **The tree file format is at version 5.** An earlier build cannot open a tree once this build has opened it. A copy is put in the backups folder first, as since part 2a.
+- **A tree folder holds a `media` folder** beside `tree.db` and `backups`.
+- **The page may load pictures from one new place,** the app's own `rulz-media:` address, which the main process answers only from the open tree's media folder.
+- **An export says how many files it left out.** A GEDCOM file written by this build does not mention files added in the app.
+- **The Backups dialog says that backups do not hold pictures and documents,** once a tree has any.
+
+Not done in part 2b:
+
+- **GEDCOM files know nothing of the files added in the app,** and the media records of an imported file are still lines kept as written, shown nowhere in the app. Both are part 2c, with GEDZip.
+- **Disk space is never freed.** A file deleted from the tree stays in the media folder, so that Undo can bring it back, and the undo history has no end yet. A clean-up needs the pruning rule for the change log first.
+- **Backups do not include the media folder.** They protect the tree's data, not its pictures. Copy the whole tree folder.
+- **A file already in the tree can be attached to something else only by choosing the same file again** in the system dialog. There is no "choose from this tree" yet.
+- **Files cannot be dragged into the window or pasted.**
+- **No picture stands for a person.** Lists and charts show no portraits, and the order of the files on a page cannot be changed.
+- **No regions.** A face in a group photograph or one entry on a page cannot be marked.
+- **No text is read out of a picture,** and a file has no date or place of its own.
+- **PDF, TIFF, HEIC, sound and film are not shown in the app.** They open in another program.
+- **Very large pictures are drawn whole.** There are no tiles, so a scan of several hundred megapixels may be slow or fail to draw. The largest picture tried was 2,400 by 3,200.
+- **The small pictures depend on Windows.** They were checked on one PC only. On a PC where Windows returns none, lists fall back to the full files and get slow. The end-to-end tests accept either.
+- **Copying a file blocks the window,** like an import. A slow or network disk was not tried.
+- **The upgrade from version 4 was tested on a tree built by the tests,** not on a file saved by the earlier build.
+- **The new screens were checked by eye in light colours only,** in one small window.
+- **Real photographs and scans were not tried.** The test pictures are generated patterns, and no JPEG from a camera or scanner went through the viewer.
+- **Still no real export from Ancestry or any other program has been tried.**
 
 ### What part 2a delivered
 
@@ -138,8 +191,8 @@ Not done in part 1c:
 - **It has not been tried on a real export** from Ancestry, Family Tree Maker, RootsMagic, MyHeritage or Gramps. The test files were written to look like Ancestry's exports. The official GEDCOM 7.0 test files were not used either.
 - A file cannot be merged into a tree that has people in it. An import always makes a new tree. Part 1d added duplicate detection and merge, but not the step that joins them to an import.
 - An import cannot be undone, and a tree cannot be deleted in the app. To discard an imported tree, close it and delete its folder.
-- GEDZip files (`.gdz`) are refused, with a message to unzip them first. Media files are not copied. Both wait for the media store in Phase 2.
-- Sources, notes and media have no screens. Lines kept directly under a person are shown on that person's page as GEDCOM text. Lines kept under a name, an event or a family are not shown anywhere yet. Part 2a added the screens for sources; notes and media still have none.
+- GEDZip files (`.gdz`) are refused, with a message to unzip them first. Media files are not copied. Both wait for part 2c.
+- Sources, notes and media have no screens. Lines kept directly under a person are shown on that person's page as GEDCOM text. Lines kept under a name, an event or a family are not shown anywhere yet. Part 2a added the screens for sources, and part 2b the screens for pictures and documents added in the app. Notes, and the media records of an imported file, still have none.
 - Export to the other version is partial. What the app has screens for is converted. For kept lines a limited set of rewrites is applied, and the rest is written as it is. The export says how many such items there were.
 - A description typed on an event such as a birth is written on the event's own line in 5.5.1, as Ancestry does, although the standard allows only `Y` there. In 7.0 it is written as a note under the event.
 - Editing a name written surname first rewrites it given name first. Unedited names are untouched.
@@ -236,7 +289,7 @@ Not done in Phase 0:
 | Keys for Geni, DPLA, Europeana, Trove, DigitalNZ | Not yet requested; terms still to confirm | Phase 5 |
 | Microsoft Store developer account | Not yet registered | Phase 6 |
 
-Nothing in Phases 1 and 2 depends on any of these. Parts 2c and 2d wait on two decisions of the project owner, listed below.
+Nothing in Phases 1 and 2 depends on any of these. Parts 2d and 2e wait on two decisions of the project owner, listed below.
 
 ## Decisions
 
@@ -247,5 +300,5 @@ Nothing in Phases 1 and 2 depends on any of these. Parts 2c and 2d wait on two d
 | Apply to FamilySearch | Applied (2026-11-11) |
 | AI assistant routes | Route A first, then C; B only if Anthropic confirms it (2026-11-11) |
 | Region priority, which sets the order connectors are built | Open. Default: United States, then Netherlands, United Kingdom and Ireland, Australia and New Zealand |
-| Whether the GeoNames place list is shipped with the app or downloaded by the user | Open. Its licence terms are still to be confirmed. Needed for part 2c |
-| Where map tiles come from | Open. Free tile servers limit how an app may use them. Needed for part 2d |
+| Whether the GeoNames place list is shipped with the app or downloaded by the user | Open. Its licence terms are still to be confirmed. Needed for part 2d |
+| Where map tiles come from | Open. Free tile servers limit how an app may use them. Needed for part 2e |

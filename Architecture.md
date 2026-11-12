@@ -7,8 +7,8 @@ RulZ Ancestry is a local-first desktop app. There is no server and no account: t
 | Path | Contents |
 | --- | --- |
 | `apps/desktop` | The Electron app: main process, preload script, React user interface, end-to-end tests, installer configuration |
-| `packages/core` | Domain logic with no Electron dependency. Today: record ids, date parsing and wording, life-span formatting, the lists of allowed values (sex, name types, event types), reading and writing GEDCOM text, including source records and citation lines, chart layout, relationship names, and the scoring of possible duplicates. Later: place parsing, matching against records from outside sources |
-| `packages/db` | The tree database: SQLite access through `better-sqlite3`, schema migrations, typed functions for people, names, families and events, undo and redo, search, backup and restore, GEDCOM import and export, the rule for who may be living, the people a chart needs, the relationship search, the duplicate scan and merging, and sources and citations. Also the app database that holds settings and the recent-tree list |
+| `packages/core` | Domain logic with no Electron dependency. Today: record ids, date parsing and wording, life-span formatting, the lists of allowed values (sex, name types, event types), reading and writing GEDCOM text, including source records and citation lines, chart layout, relationship names, the scoring of possible duplicates, and telling the kind of a file from its first bytes. Later: place parsing, matching against records from outside sources |
+| `packages/db` | The tree database: SQLite access through `better-sqlite3`, schema migrations, typed functions for people, names, families and events, undo and redo, search, backup and restore, GEDCOM import and export, the rule for who may be living, the people a chart needs, the relationship search, the duplicate scan and merging, sources and citations, and the media folder with the files attached to records. Also the app database that holds settings and the recent-tree list |
 | `packages/connectors` | One folder per data source, each with a manifest of its limits and terms |
 | `docs` | The project plan and the access checklist |
 | `.claude` | Settings for Claude Code sessions in this project, and the hook that prompts for a wiki update after a push or merge. Not part of the app |
@@ -27,14 +27,14 @@ An Electron app runs as several processes. This app uses them as follows.
 
 ## The contract between the page and the main process
 
-The renderer reaches the main process only through the functions declared in [`apps/desktop/src/shared/ipc.ts`](https://github.com/speedyrulz/rulz-ancestry/blob/main/apps/desktop/src/shared/ipc.ts). There are 51: starting up, creating and opening a tree, listing and reading people, every edit the screens offer, undo and redo, backups, GEDCOM import and export, charts, relationships, the duplicate list and merging, and sources and citations. Every new feature adds a named function there; the preload script never exposes a general "send anything" call.
+The renderer reaches the main process only through the functions declared in [`apps/desktop/src/shared/ipc.ts`](https://github.com/speedyrulz/rulz-ancestry/blob/main/apps/desktop/src/shared/ipc.ts). There are 60: starting up, creating and opening a tree, listing and reading people, every edit the screens offer, undo and redo, backups, GEDCOM import and export, charts, relationships, the duplicate list and merging, sources and citations, and pictures and documents. Every new feature adds a named function there; the preload script never exposes a general "send anything" call.
 
 - **One file is the contract.** It declares the function list and the shape of every value that crosses. The page does not import the database package, so no Node.js code can end up in the page's bundle.
 - **The preload script is built from that list.** A function missing from the list fails the type check, so the page, the preload script and the main process cannot drift apart.
 - **Every argument is checked.** [`handlers.ts`](https://github.com/speedyrulz/rulz-ancestry/blob/main/apps/desktop/src/main/handlers.ts) validates each call with a `zod` schema before anything runs. Text has a maximum length, ids must look like ids, and unknown fields are refused.
 - **Errors cross as data.** A call returns either `{ ok: true, value }` or `{ ok: false, error }`. The error carries one of five codes: `invalid`, `no-tree`, `not-found`, `rule` or `failed`. An exception thrown across the process boundary would lose its type, so none is thrown.
 - **The page cannot name an arbitrary folder.** It can create a tree only in the default folder or in a folder the user picked in the system dialog during this run. It can open only a tree on the recent list or a folder the user picked. A backup is named by a file name that must match the backup pattern, never by a path.
-- **The page cannot name a file either.** For a GEDCOM import or export the main process shows the system's open or save dialog and uses the file the user picked there. The page never sends a file path.
+- **The page cannot name a file either.** For a GEDCOM import or export, and for adding pictures and documents, the main process shows the system's open or save dialog and uses the file the user picked there. The page never sends a file path. A file that is in a tree is named by the id of its row.
 
 [`session.ts`](https://github.com/speedyrulz/rulz-ancestry/blob/main/apps/desktop/src/main/session.ts) holds the open tree, the recent list and the backup rules. It has no Electron dependency, so unit tests run it directly. The few things that need Electron, such as the folder and file dialogs, are passed in.
 
@@ -44,7 +44,9 @@ The start screen still runs the system check from Phase 0. It includes the tree 
 
 - The renderer runs **sandboxed**, with **context isolation** on and **Node integration** off.
 - A **content security policy** allows only the app's own bundled scripts. The production policy is:
-  `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'`
+  `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: rulz-media:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'`
+- **Pictures reach the page through the app's own `rulz-media:` scheme.** The main process answers it only from the media folder of the open tree, and only for an address that names a file by the id of its row. See [Pictures and documents](#pictures-and-documents).
+- **A file is never run.** The app hands a file to another program only when its kind is on a fixed list of pictures, documents, sound and film. Any other file is only shown in its folder.
 - The window **cannot navigate** away from the app page and **cannot open new windows**. An `https` link opens in the user's default browser instead.
 - Requests for camera, microphone, location and notifications are **always denied**.
 - `<webview>` tags are blocked.
@@ -65,9 +67,9 @@ The end-to-end tests assert the sandbox, the policy and the new-window rule on e
 
 ## The tree database
 
-A family tree is one folder holding a SQLite file, `tree.db`, and a `backups` folder. The file carries its own application id, so the app refuses to open a SQLite file that is not a tree. The code is in `packages/db`. The app creates a tree only in an empty folder, and never creates one as a side effect of opening a folder.
+A family tree is one folder holding a SQLite file, `tree.db`, a `backups` folder and, once a file has been added, a `media` folder. The tree file carries its own application id, so the app refuses to open a SQLite file that is not a tree. The code is in `packages/db`. The app creates a tree only in an empty folder, and never creates one as a side effect of opening a folder.
 
-- **Schema version 4** has tables for people, names, families, children, events, sources and citations, plus the change log and the search index. Version 2 added `gedcom_record`, which holds the lines kept from an imported file. Version 3 added `not_duplicate`, the pairs the user has marked as different people, and `merged_record`, which says which record each merged record went into. Version 4 added `source`, `citation` and `citation_link`, described under [Sources and citations](#sources-and-citations). Places, notes and media are added by later migrations. The design is in [section 5 of the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#5-data-model).
+- **Schema version 5** has tables for people, names, families, children, events, sources, citations and media, plus the change log and the search index. Version 2 added `gedcom_record`, which holds the lines kept from an imported file. Version 3 added `not_duplicate`, the pairs the user has marked as different people, and `merged_record`, which says which record each merged record went into. Version 4 added `source`, `citation` and `citation_link`, described under [Sources and citations](#sources-and-citations). Version 5 added `media` and `media_link`, described under [Pictures and documents](#pictures-and-documents). Places and notes are added by later migrations. The design is in [section 5 of the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#5-data-model).
 - **Migrations.** Each schema change is a numbered file in `packages/db/src/schema`. The runner applies the missing ones in order, each in one transaction, and records the version in SQLite's `user_version`. It refuses a file made by a newer version of the app.
 - **Upgrades.** A tree at an earlier version is upgraded when it is opened, and an earlier build can then no longer open it. The app first copies the tree to its backups folder, and does not upgrade it if that copy fails. Nothing is written when the newest backup already holds the same data, which is the usual case, because a tree is backed up when it is closed.
 - **Queries** are hand-written SQL behind typed functions. There is no ORM.
@@ -85,7 +87,7 @@ A family tree is one folder holding a SQLite file, `tree.db`, and a `backups` fo
 - **How many.** The ten newest are kept, plus the last backup of each month for six months.
 - **Restore.** The app first backs up the present state, then replaces `tree.db` with the chosen backup. A restore can therefore be reversed by restoring the backup made just before it.
 - **A failed backup never blocks closing.** The app reports the failure and closes the tree anyway.
-- **Limits.** Each backup holds the whole undo history, and backups are on the same disk as the tree.
+- **Limits.** Each backup holds the whole undo history, and backups are on the same disk as the tree. A backup is a copy of `tree.db` only. It does not hold the media folder, and the Backups dialog says so once a tree has files. Because a file in the media folder is never removed, a restored backup still finds every file its rows name.
 
 ### GEDCOM import and export
 
@@ -114,6 +116,7 @@ Other points:
 - **Exporting in the other version** applies a fixed set of rewrites: note records, dates, values that changed case, tags only one version has, media types and language names. An item with no rule is written as it is and counted, and the export dialog shows the count.
 - **Who may be living.** `packages/db/src/living.ts` treats a person as possibly living unless they are marked deceased, have a death, burial, cremation or probate recorded, or took part in an event more than 110 years ago. An export leaves these people out unless the user chooses otherwise. A family with a left-out partner is written without its events and kept lines, and lines that point at a left-out record are removed.
 - **Deleted and merged records.** A line that points at a person or family deleted since the import is not written. After a merge, the record kept is written with the kept lines of the record merged into it, a name or event that moved keeps the lines that were under it, and a line that pointed at the merged record points at the record kept.
+- **Pictures and documents are not in a GEDCOM file yet.** The media records of an imported file are kept as written and exported as they were. A file added in the app is not written to an export; the export counts such files, and the export dialog shows the count. Part 2c changes both.
 - **Limits.** The import runs in one blocking step in the main process, so the window does not respond while it runs. Files over 256 MB and GEDZip files (`.gdz`) are refused. The kept lines of a deleted or merged person stay in the tree file, so that undo can bring the person back complete.
 
 ### Charts
@@ -149,7 +152,7 @@ A chart is made in three steps, each in its own place:
 - **The scan** is `findDuplicates` in `packages/db/src/duplicates.ts`. It reads everyone into memory and does not compare every pair, which would be 50 million comparisons for 10,000 people. Two people are compared only when they share a group. The groups come from the surname in three ways: by sound, by its first four letters, and without its first letter.
 - **Limits of the scan.** A group of more than 300 people is split by the first letter of the given name. The scan takes the smallest groups first and stops after four million comparisons. It returns the 200 best pairs and the total found, and says when it stopped early. It runs in one blocking step in the main process.
 - **The sound codes are not stored.** They are worked out in memory during a scan.
-- **A merge** is `mergePersons` in `packages/db/src/merge.ts`, in one `Tree.transact` call, so it is one undo step. It moves the names, events and family links of one record to the other, keeping the id of every row. It drops a name or event only when it repeats one exactly, and not even then when it has a citation or the imported file has lines of its own under it, such as a note. Citations of the person and of a joined family move to the record kept. Two families with the same two partners become one.
+- **A merge** is `mergePersons` in `packages/db/src/merge.ts`, in one `Tree.transact` call, so it is one undo step. It moves the names, events and family links of one record to the other, keeping the id of every row. It drops a name or event only when it repeats one exactly, and not even then when it has a citation, has a file attached, or the imported file has lines of its own under it, such as a note. Citations and files of the person and of a joined family move to the record kept. Two families with the same two partners become one.
 - **Refused merges.** A person cannot be merged with themself, with their own ancestor or descendant, or with their partner.
 - **`merged_record` is what lets an export follow a merge.** It maps the id of the record that went away to the record kept, and it is recorded for undo like every other table.
 - **Nothing is merged automatically.** The scan only lists pairs. `markNotDuplicate` stores a pair the user rejected, and the scan leaves it out from then on.
@@ -172,6 +175,31 @@ A source is where information comes from, such as a census or a register. A cita
 - **In an export,** an untouched citation is written with its original lines. An edited one has the changed lines rewritten in every place it stands. A citation that no longer supports a fact is left out there. A citation used for a new fact is written with the lines of its first imported copy, so that what the app has no fields for goes along. A line that points at a deleted source is not written.
 - **The migration and the import must agree.** A tree imported at version 3 kept its sources as lines. The version 4 migration reads those lines with `CitationLoader`, the same code the import uses, and a test compares an upgraded tree with a fresh import of the same file. It follows `merged_record` for people merged since the import, and skips people deleted since.
 - **Limits.** Repositories (where a source is kept) have no table and stay kept as written. So do a source described in place with no record of its own, and citations under notes. Only the first title, author and so on of a source record is a field. Sources are found by a plain text match, and the list shows the first 200.
+
+### Pictures and documents
+
+A file added to a tree is copied into the tree's `media` folder and gets a row in the tree database. It can then be attached to a person, a family, an event, a citation or a source.
+
+| Where | What it does |
+| --- | --- |
+| `packages/core/src/media.ts` | Tells the kind of a file from its first 64 bytes, with the file name's ending as the fallback. Works out where a file is stored, and holds the list of kinds that may be handed to another program. No Node.js, so the page can use it too |
+| `packages/db/src/media.ts` | The functions the screens use: add files, edit a file's details, attach, remove and delete, and the files of one record, of a person's page and of the whole tree |
+| `apps/desktop/src/main/mediafiles.ts` | Turns a `rulz-media:` address into a file of the open tree, or refuses it. It has no Electron dependency, so unit tests run it directly |
+| `apps/desktop/src/renderer/src/components/media.tsx` | The small pictures, the lists, the viewer and the list of every file |
+
+- **Stored by content.** A file is stored as `media/<first two characters>/<SHA-256 of its contents>.<ending>`. The row holds the hash, so it needs no path, and a tree folder can be moved without touching the database.
+- **One file is one row.** A unique index on the hash makes the same file added twice one row. Adding it again attaches the row that exists.
+- **A file in the media folder is never changed or removed by an edit.** Deleting a file from the tree deletes its row and leaves the copy. Undo, redo and a restored backup therefore always find the file a row names. Disk space is not freed; that needs the pruning rule for the change log first.
+- **Two tables.** `media` holds a file: its hash, kind, size, original name, title and description. `media_link` says what a file is attached to. Like `citation_link`, it has one column per kind of record, each a real foreign key, and exactly one is filled. Deleting the record removes the link.
+- **A file attached to nothing stays.** Unlike a citation, no trigger removes it with its last link. The list of every file can show only such files.
+- **Adding files.** Each file is first copied to a temporary file in the media folder while its hash is worked out. One `Tree.transact` call then makes the rows and renames the copies into place, so several files added in one go are one undo step. A file is limited to 500 MB, and one call to 100 files.
+- **A missing file is put back.** If the copy of a file has gone from the media folder, the row is shown as missing. Adding the same file again restores the copy and keeps the row with its title and attachments.
+- **The `rulz-media:` scheme.** The page loads a picture from `rulz-media://file/<id>` and a small picture from `rulz-media://thumb/<id>`. The scheme is registered before the app is ready and handled by `serveMedia` in the main process. The address must have exactly that form. Anything else is refused: a query, a port, a longer path. The main process looks the id up in the open tree and reads the file its row names. The page never sends a path.
+- **What the scheme serves.** `file` answers only for a picture the page can draw (JPEG, PNG, GIF, WebP, BMP, AVIF). `thumb` answers with a preview made by Windows, at most 320 pixels on its longer side, sent as PNG. For a picture it falls back to the file itself when Windows gives no preview. For a document it answers "not found" then, and Windows is asked only for kinds on the list below. Answers carry `X-Content-Type-Options: nosniff`.
+- **Opening a file never runs it.** `canOpenOutside` in `packages/core/src/media.ts` is a fixed list of endings for pictures, documents, sound and film. Only those are handed to the program Windows uses for them. Any other file can only be shown in its folder.
+- **The viewer uses no library.** It is one image with a CSS transform inside a clipped area. With no zoom chosen the picture is fitted to the window, also after the window is resized. The largest zoom is eight times the real size.
+- **No cache of small pictures.** Windows keeps its own, so the app stores none.
+- **Limits.** Copying a file blocks the window, like an import. A picture is drawn whole, with no tiles, so a scan of several hundred megapixels may be slow or fail to draw. PDF, TIFF, HEIC, sound and film are not shown in the app. The small pictures were checked on one PC only.
 
 ## Planned: the optional AI assistant
 
