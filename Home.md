@@ -2,7 +2,7 @@
 
 A Windows desktop app for building a family tree and researching it with free data sources. Everything is stored on your own PC. There is no account, no subscription and no server.
 
-> **Status: early development.** Phase 0 (project foundations) was completed on 2026-11-11. The app installs and opens a window that runs a system check. Family-tree features start in Phase 1. See the [Roadmap](Roadmap).
+> **Status: early development, Phase 1 in progress.** The tree database layer (part 1a) was completed on 2026-11-11: people, names, families, events, dates, undo and redo, and search of your own tree. The app window does not create or edit trees yet; that is part 1b. Today the app installs and opens a window that runs a system check. See the [Roadmap](Roadmap).
 
 ## What it is for
 
@@ -12,7 +12,8 @@ The goal is functionality similar to ancestry.com, using only free sources:
 - **GEDCOM:** import and export of the standard family-tree file format, so a tree can be moved in from Ancestry or other programs and back out again.
 - **Record search:** one search form across free services such as WikiTree, the Library of Congress newspaper archive and the US National Archives.
 - **Hints:** suggested matches for people in your tree, which you accept or reject. Nothing is merged automatically.
-- **Privacy:** tree and DNA data stay on your PC. Living people are hidden in exports by default. No telemetry.
+- **AI assistant (optional, planned):** Claude suggests record matches with written reasons, and you confirm or reject each one. It works through your own Claude app or your own API key, and it is off by default.
+- **Privacy:** tree and DNA data stay on your PC. Living people are hidden in exports by default. No telemetry. The one exception is the optional AI assistant: while it is on, details of the people being researched are sent to Anthropic.
 
 ## What it cannot do
 

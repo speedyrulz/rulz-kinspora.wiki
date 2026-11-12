@@ -53,8 +53,15 @@ These are in the plan but have no manifest yet. Their terms must be confirmed be
 - **Data packs:** Open Archives dumps, Reclaim the Records indexes, the GeoNames place gazetteer, US Veterans Affairs gravesite data, Commonwealth War Graves data.
 - **Link only:** FamilySearch historical records, FreeBMD, FreeCEN, FreeREG, Ellis Island, JewishGen, IrishGenealogy.ie, Library and Archives Canada, ScotlandsPeople.
 
+## Sources and the optional AI assistant
+
+The planned AI assistant (Phase 4b) searches through the same connectors, under the same rate limits and quotas. It cannot fetch a website itself, and link-only sources stay link-only.
+
+A source's record text is sent to the AI only if that source's terms allow it. Each manifest will gain a field, `mayShareWithAi`, which stays false until the source's terms have been checked. FamilySearch stays false unless its terms allow it.
+
 ## How results will be treated
 
 - Every result shows which source it came from, with that source's credit line.
 - Nothing is added to a tree automatically. The user accepts or rejects each suggested match.
 - Results from community trees and machine-read indexes are shown as possible matches, never as certain ones.
+- A match proposed by the AI assistant is marked as such. Each of its reasons must quote the record, and the app checks the quote against the stored record before showing it.

@@ -38,7 +38,8 @@ Run these from the repository root.
 
 ## Tests
 
-- **Unit tests** sit beside the code as `*.test.ts` and run under plain Node.js, including the database tests.
+- **Unit tests** sit beside the code as `*.test.ts` and run under plain Node.js, including the database tests. To run one folder or file, pass its path: `pnpm test packages/db`.
+- **The 10,000-person test** in `packages/db` loads a large tree and compares the time for the first half with the second half. It fails when writes get slower as the tree grows, whatever the speed of the machine.
 - **End-to-end tests** are in `apps/desktop/e2e`. Playwright launches the real app with a temporary profile folder, so tests never touch real user data. The same tests run against the production build and against the packaged app, which catches packaging mistakes such as a missing native binary.
 
 ## Continuous integration
@@ -58,6 +59,9 @@ A full run takes about four minutes.
 - **Strict TypeScript.** `strict`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` are on.
 - **No scraping.** A new data source needs a manifest stating its tier, limits and terms URL before any code calls it. See [Data Sources](Data-Sources).
 - **The user interface never touches Node.js.** A feature that needs files, the database or the network adds a named function to `apps/desktop/src/shared/ipc.ts` and a handler in the main process. See [Architecture](Architecture).
+- **Every change to a tree can be undone.** Code changes a tree only through `Tree.transact` in `packages/db`. Database triggers record each changed row and reject a write made any other way.
+- **Schema changes are migrations.** A change to the tree database is a new numbered file in `packages/db/src/schema`. A migration that has shipped is never edited.
+- **SQL parameters.** Use named parameters (`@name`) when a value is needed twice in a statement; `better-sqlite3` does not bind `?1` by position. Write one statement per case, not one statement that tests two nullable columns, which makes SQLite scan every row.
 - **Dependencies.** pnpm holds back packages published in the last few days. If an install asks to exempt a brand-new version, widen the version range so an older release is used instead. pnpm also refuses dependency install scripts unless `pnpm-workspace.yaml` allows them.
 - **Versions pinned on purpose:** Electron (exact version) and TypeScript (6.0.x).
 
