@@ -2,7 +2,7 @@
 
 A Windows desktop app for building a family tree and researching it with free data sources. Everything is stored on your own PC. There is no account, no subscription and no server.
 
-> **Status: early development. Phase 1 is built; one check is open.** Its four parts were completed on 2026-11-11. You can create a family tree, add and edit people with their names, events, parents, partners and children, search the tree by name, and undo or redo every change. The app backs the tree up when it closes. You can bring in a tree from Ancestry or another program as a GEDCOM file, and write a tree out as one. You can draw four kinds of chart, ask how two people are related, and find and merge people who were entered twice. The open check is to try the import on a real export from Ancestry. Sources, media and places (Phase 2) are next. There is no record search yet. See the [Roadmap](Roadmap).
+> **Status: early development. Phase 1 is built with one check open, and Phase 2 has started.** You can create a family tree, add and edit people with their names, events, parents, partners and children, search the tree by name, and undo or redo every change. The app backs the tree up when it closes. You can bring in a tree from Ancestry or another program as a GEDCOM file, and write a tree out as one. You can draw four kinds of chart, ask how two people are related, and find and merge people who were entered twice. Since 2026-11-12 you can record the sources a tree rests on and say which names and events each one supports. The open check of Phase 1 is to try the import on a real export from Ancestry. Pictures and documents (part 2b) are next. There is no record search yet. See the [Roadmap](Roadmap).
 
 ## What it is for
 
@@ -38,8 +38,8 @@ Backups are kept on the same disk as the tree. They protect against mistakes and
 GEDCOM is the file format family tree programs use to pass a tree to one another. The app reads versions 5.5.1 and 7.0 and writes both.
 
 - **To bring a tree in,** export it from the other program as a GEDCOM file (`.ged`), then use "Bring in a tree from another program" on the start screen. The app makes a new tree from the file and does not change the file.
-- **Nothing in the file is dropped.** Details the app has no screens for yet, such as sources, notes and pictures, are kept exactly as written and go back into an export.
-- **After the import** the app says how many people, families and events it read, and lists by line number anything in the file it had to repair.
+- **Nothing in the file is dropped.** Details the app has no screens for yet, such as notes and pictures, are kept exactly as written and go back into an export.
+- **After the import** the app says how many people, families, events and sources it read, and lists by line number anything in the file it had to repair.
 - **To write a tree out,** use Export on the tree screen. People who may be living are left out unless you choose to include everyone.
 - **Pictures and documents are not copied.** A GEDCOM file holds only their names or links. GEDZip files (`.gdz`) are not read yet; unzip one and import the `.ged` file inside it.
 
@@ -53,6 +53,19 @@ The import has been tested on files written the way Ancestry writes its exports,
 - **Merge.** Nothing is merged until you compare two records side by side and choose which to keep. A merge keeps everything both records had and drops only exact repeats, so you delete the wrong version of a fact afterwards. One Undo separates the two again. A pair can instead be marked as different people, and is then not offered again.
 
 The duplicate scores were set by hand and have not been checked against a real tree, so treat the list as suggestions. Charts cannot be printed or saved yet.
+
+## Sources
+
+On this page a source means something a tree cites, such as a census. The outside services the app gets data from are a different subject, described under [Data Sources](Data-Sources).
+
+- **A source** is where information comes from: a census, a register, a certificate, a book. "Sources" on the tree screen lists them all, with how often each is cited.
+- **A citation** is one place in a source, with what it says there, how far it can be trusted, and a note. "Sources" beside a name or an event on a person's page lists the citations that fact rests on, and adds, edits and removes them.
+- **One citation can support several facts.** One census entry gives a name, a year of birth and a residence. It is entered once, and an edit changes it for all of them.
+- **A citation goes when the last fact it supports goes.** Deleting a source deletes its citations, after the app has said how many there are. Undo brings them back in both cases.
+- **Sources in a GEDCOM file** are read into these screens and written back.
+- **A tree imported by an earlier build is upgraded when it is opened.** A copy of it is put in its backups folder first. An earlier build cannot open the upgraded tree.
+
+Where a source is kept (an archive, a website) and the web address of a record have no fields of their own yet. Two sources cannot be merged.
 
 ## Pages
 

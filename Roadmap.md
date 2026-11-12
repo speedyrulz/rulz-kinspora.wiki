@@ -6,13 +6,68 @@ The work is split into phases. Each phase has a test that decides when it is don
 | --- | --- | --- | --- |
 | 0. Foundations | Repository, monorepo, CI, packaging, data-source manifests, access checklist | An installer builds and the packaged app opens a window | **Done** 2026-11-11 |
 | 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **Built; one check open.** Parts 1a to 1d done 2026-11-11. The test is met on a file written in Ancestry's style. The phase is not closed until a real export from Ancestry has been tried |
-| 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | Planned |
+| 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **In progress.** Part 2a done 2026-11-12; three parts to go |
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | Planned |
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | Planned |
 | 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | Planned |
 | 5. Data packs and more sources | Pack manager, 1950 US census name index, Open Archives dumps; Geni, regional newspapers, FamilySearch if approved | Packs install, search offline and uninstall cleanly | Planned |
 | 6. Release | Reports, accessibility, app icon, auto-update, MSIX package, Microsoft Store submission, user documentation | Installable from the Microsoft Store and GitHub Releases | Planned |
 | 7. DNA and extras | Local analysis of raw DNA files; transcription of record images, locally or through the AI assistant | Open-ended | Later |
+
+## Phase 2 in parts
+
+| Part | Scope | Status |
+| --- | --- | --- |
+| 2a | Sources and citations: the screens to add, cite, edit and remove them, GEDCOM both ways, and the upgrade of trees imported earlier | **Done** 2026-11-12 |
+| 2b | Pictures and documents: a store inside the tree folder, attaching a file to a person, an event or a citation, a viewer with deep zoom, GEDCOM media records, GEDZip files | Next |
+| 2c | Notes and places: notes as fields, a place table, the gazetteer and place suggestions while typing | Planned |
+| 2d | A map of a person's events, and the life timeline | Planned |
+
+The phase's test, "a scanned record can be attached, cited and viewed at full zoom", needs parts 2a and 2b. Two open decisions affect parts 2c and 2d; see [Decisions](#decisions).
+
+### What part 2a delivered
+
+- **Sources.** A "Sources" button on the tree screen lists every source with how often it is cited, and finds one by title or author. A source has a title, an author, where it was published or is kept, a short title and its own text. It can be added before anything cites it, edited in place and deleted.
+- **Citations.** "Sources" beside every name and event on a person's page, and for a family and for a person as a whole, lists what that fact rests on. A citation says where in the source (a page, a sheet, an entry), what it says there, how far it can be trusted, and a note. It is added with a source already in the tree or with a new source made in the same step.
+- **One citation for several facts.** Where a source is already cited on the person's page, the form offers to use that citation again. The person's page lists each citation once with everything it supports, for example "Name, Birth, Residence", and an edit changes it for all of them.
+- **A source's page** lists its citations with the facts they support and the people concerned. A click on a name opens that person. It also shows the lines of an imported source the app has no fields for.
+- **GEDCOM.** Source records and the lines that cite them are read in and written back. An untouched import still exports line for line. An edited citation changes one line in each place it stands. A citation used for another fact is written there with the lines its first copy had. A new source gets the first free number of the form `S1`.
+- **Trees imported before this part are upgraded** when they are opened. Their sources, which were lines kept as written, become sources and citations exactly as a fresh import of the same file would make them.
+- **Merging and deleting.** A merge moves the citations of the record that goes away to the record kept. A name or event with a citation is never dropped as a repeat. Deleting a person, family, event or name removes its citations, and Undo brings them back.
+- A checked contract of 51 functions between the page and the main process.
+- 552 unit tests and 28 end-to-end tests.
+
+Measured on the 10,000-person sample tree, which has 20 sources and 10,000 citations that support 20,000 facts: a person's page with its citations is read in 0.3 ms, the list of sources in 0.5 ms, and a page of 50 citations of one source with the facts they support in 2 ms. Upgrading the tree from the earlier format takes about 1.1 seconds.
+
+Decisions made in part 2a:
+
+- **A citation exists only while it supports something.** When the last fact it supports is deleted or stops citing it, the citation is deleted in the same undo step. A GEDCOM file has no place for a citation that supports nothing, so it would otherwise be lost in an export without notice.
+- **Lines of a file that say the same are one citation.** Ancestry writes a citation out again under every fact it supports. Lines that cite the same source in exactly the same words are shown once.
+- **Deleting a source deletes its citations.** The app says how many there are first.
+
+Changed from earlier parts:
+
+- **The tree file format is at version 4.** As before, an earlier build cannot open a tree once this build has opened it. New in this part: the tree is copied to its backups folder before it is upgraded.
+- **An import report counts sources and citations,** and no longer counts source records among what is kept as written.
+- **A person's page lists citations as sources,** not as GEDCOM text. Lines under a name or an event that cite a source are now visible; before, they were shown nowhere.
+- **The import is slower.** Writing the 10,000-person sample to the database takes about 3.2 seconds, against 2.4 seconds without its sources. In the app the whole import took 3.2 to 3.6 seconds in three runs. The limit of the Phase 1 test is 10 seconds.
+
+Not done in part 2a:
+
+- **No repositories.** Where a source is kept (an archive, a library, a website) is a record of its own in GEDCOM. That record is kept as written and exported, and shown nowhere. A source added in the app has the "published or kept" field for it.
+- **No web address or date consulted on a citation.** Both arrive with the clip form of Phase 3, which turns the address of a search result into a citation. Until then an address goes in the note.
+- **A citation cannot be moved to another source, and two sources cannot be merged.** A file that names one census under two source records keeps two sources.
+- **A citation is used again only from the same person's page.** The same household entry for a brother has to be typed again, and is then a second citation.
+- **Some source lines of a file are not citations:** a source described in place with no record of its own, a line that points at no record of the file, the second of two equal citations of one fact, and citations under notes and similar structures. They stay kept as written. Those directly under a person show as GEDCOM text; the others are not shown.
+- **What a citation carries beyond its four fields is not shown:** Ancestry's record number, a link to a picture, a second quotation. It is kept and exported.
+- **Only the first title, author and so on of a source record is a field.** A second line of the same kind is kept as written.
+- **Two citations that differ only in a line the app does not show** look alike on screen.
+- **How far a citation can be trusted is one value for the citation,** using GEDCOM's four steps. A census can be good evidence for a residence and poor evidence for a year of birth, and the app cannot say so.
+- **Sources are found by a plain text match** on title, author and short title. The list shows the first 200. A source's page shows up to 200 of its citations, 50 at a time.
+- **An upgrade cannot be undone inside the app.** The copy made before it is in the tree's backups folder and opens in the earlier build.
+- **The upgrade was tested on trees of the earlier format built by the tests,** not on a tree file saved by the earlier build itself. The format of such a tree is made by the same three migrations, so the two should not differ, but no file from the earlier build was kept to prove it.
+- **The new screens were checked by eye in light colours only,** at one window size.
+- **Still no real export from Ancestry or any other program has been tried.** Programs differ most in how they write sources, so this matters more than it did.
 
 ## Phase 1 in parts
 
@@ -84,7 +139,7 @@ Not done in part 1c:
 - A file cannot be merged into a tree that has people in it. An import always makes a new tree. Part 1d added duplicate detection and merge, but not the step that joins them to an import.
 - An import cannot be undone, and a tree cannot be deleted in the app. To discard an imported tree, close it and delete its folder.
 - GEDZip files (`.gdz`) are refused, with a message to unzip them first. Media files are not copied. Both wait for the media store in Phase 2.
-- Sources, notes and media have no screens. Lines kept directly under a person are shown on that person's page as GEDCOM text. Lines kept under a name, an event or a family are not shown anywhere yet.
+- Sources, notes and media have no screens. Lines kept directly under a person are shown on that person's page as GEDCOM text. Lines kept under a name, an event or a family are not shown anywhere yet. Part 2a added the screens for sources; notes and media still have none.
 - Export to the other version is partial. What the app has screens for is converted. For kept lines a limited set of rewrites is applied, and the rest is written as it is. The export says how many such items there were.
 - A description typed on an event such as a birth is written on the event's own line in 5.5.1, as Ancestry does, although the standard allows only `Y` there. In 7.0 it is written as a note under the event.
 - Editing a name written surname first rewrites it given name first. Unedited names are untouched.
@@ -92,7 +147,7 @@ Not done in part 1c:
 - The export is not identical in four cases: a file that was not in UTF-8 comes back as UTF-8; blank lines are dropped; a continuation line that came after other sub-lines moves up; and a repaired link changes the lines of that link.
 - The living rule does not reason from relatives, so a tree with few dates leaves out more people than necessary. Notes and sources that are kept as written may mention living people and are exported as they are.
 - The window does not respond while an import runs. That is about 3 seconds for 10,000 people. There is no progress bar, and files over 256 MB are refused.
-- A tree is upgraded in place when a newer build opens it, with no backup made just before.
+- A tree is upgraded in place when a newer build opens it, with no backup made just before. Since part 2a a copy is put in the tree's backups folder first.
 - The Windows open and save dialogs are replaced by stand-ins in the automated tests, so the real ones are not covered by a test.
 - During one run of the unit tests, the 10,000-person test stopped with a Windows access violation. It did not happen again in ten further full runs, and no cause was found. It happened once more during part 1d.
 
@@ -181,7 +236,7 @@ Not done in Phase 0:
 | Keys for Geni, DPLA, Europeana, Trove, DigitalNZ | Not yet requested; terms still to confirm | Phase 5 |
 | Microsoft Store developer account | Not yet registered | Phase 6 |
 
-Nothing in Phases 1 and 2 depends on any of these.
+Nothing in Phases 1 and 2 depends on any of these. Parts 2c and 2d wait on two decisions of the project owner, listed below.
 
 ## Decisions
 
@@ -192,3 +247,5 @@ Nothing in Phases 1 and 2 depends on any of these.
 | Apply to FamilySearch | Applied (2026-11-11) |
 | AI assistant routes | Route A first, then C; B only if Anthropic confirms it (2026-11-11) |
 | Region priority, which sets the order connectors are built | Open. Default: United States, then Netherlands, United Kingdom and Ireland, Australia and New Zealand |
+| Whether the GeoNames place list is shipped with the app or downloaded by the user | Open. Its licence terms are still to be confirmed. Needed for part 2c |
+| Where map tiles come from | Open. Free tile servers limit how an app may use them. Needed for part 2d |

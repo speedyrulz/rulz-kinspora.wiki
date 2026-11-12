@@ -4,6 +4,76 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-12
 
+### Sources and citations (Phase 2a)
+
+Commit [`db06a5c`](https://github.com/speedyrulz/rulz-ancestry/commit/db06a5c). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43214447753) passed.
+
+The app can now record where the information in a tree comes from, and say which names and events each source supports. Phase 2 is split into four parts: sources and citations (2a), pictures and documents (2b), notes and places (2c), and the map and timeline (2d). This is part 2a.
+
+Sources:
+
+- Added a "Sources" button to the tree screen. It lists every source with how often it is cited, and finds one by title or author.
+- A source has a title, an author, where it was published or is kept, a short title and its own text. It can be added before anything cites it, edited and deleted.
+- Deleting a source deletes its citations. The app says how many there are before it does so, and Undo brings them back.
+- A source's page lists its citations with the facts they support and the people concerned. A click on a name opens that person.
+
+Citations:
+
+- A citation is one place in a source: where (a page, a sheet, an entry), what it says there, how far it can be trusted, and a note.
+- Added "Sources" beside every name and event on a person's page, and for a family and for a person as a whole. It lists the citations that fact rests on, and adds, edits and removes them.
+- A citation is added with a source already in the tree or with a new source made in the same step.
+- One citation can support several facts. Where a source is already cited on the person's page, the form offers to use that citation again. An edit then changes it for every fact it supports, and the edit form says so.
+- A person's page has a new "Sources" section. It lists each citation once with everything it supports, for example "Name, Birth, Residence".
+- A citation is deleted when the last fact it supports is deleted or stops citing it. Undo brings it back.
+
+GEDCOM:
+
+- Source records and the lines that cite them are read into these screens and written back. The import report counts sources and citations.
+- Ancestry writes a citation out again under every fact it supports. Lines that cite the same source in exactly the same words become one citation.
+- An untouched import still exports line for line. An edited citation changes one line in each place it stands. A citation used for another fact is written there with the lines its first copy had. A new source gets the first free number of the form `S1`.
+- Some source lines stay kept as written: a source described in place with no record of its own, a line that points at no record of the file, and citations under notes.
+
+Existing trees:
+
+- **A tree imported by an earlier build is upgraded when this build opens it.** Its sources, which were kept as lines of text, become sources and citations exactly as a fresh import of the same file would make them.
+- **A copy of the tree is put in its backups folder first.** This is new. An earlier build can no longer open a tree once it is upgraded, but it can open that copy.
+
+Merging and deleting:
+
+- A merge moves the citations of the record that goes away to the record kept. A name or event with a citation is never dropped as a repeat.
+- Deleting a person, family, event or name removes its citations, and Undo brings them back.
+
+Packages:
+
+- `packages/core` gained the reading and rewriting of source records and citation lines (`gedcom/sources.ts`).
+- `packages/db` gained the functions for sources and citations (`sources.ts`) and the code that turns citation lines into rows (`gedcom/citations.ts`). Tree schema version 4 adds three tables: `source`, `citation` and `citation_link`.
+- The contract between the page and the main process grew from 41 functions to 51.
+
+Speed, measured on the 10,000-person sample tree, which has 20 sources and 10,000 citations that support 20,000 facts:
+
+- A person's page with its citations is read in 0.3 ms, and the list of sources in 0.5 ms.
+- Upgrading the tree from the earlier format takes about 1.1 seconds.
+- The import is slower than before. Writing the sample to the database takes about 3.2 seconds, against 2.4 seconds without its sources. In the app the whole import took 3.2 to 3.6 seconds in three runs.
+
+Tests:
+
+- Unit tests went from 488 to 552. End-to-end tests went from 25 to 28. The new end-to-end tests cite a fact and use the citation again, list, edit and delete a source, and import a file with sources, change one and export it, all in the real window.
+- A unit test imports a file the old way into a tree of the earlier format, upgrades it, and compares the result with a fresh import of the same file.
+- The 10,000-person GEDCOM test, which stopped without a reason twice in earlier parts, did not do so during this work.
+
+Not done in part 2a:
+
+- **No repositories.** Where a source is kept (an archive, a library, a website) has no screen. The lines of a file that say so are kept as written and exported.
+- **No web address or date consulted on a citation.** Both arrive with Phase 3.
+- A citation cannot be moved to another source, and two sources cannot be merged.
+- A citation can be used again only from the same person's page. The same household entry for a brother has to be typed again.
+- What a citation carries beyond its four fields, such as Ancestry's record number or a link to a picture, is kept and exported but not shown.
+- **The upgrade was tested on trees of the earlier format built by the tests,** not on a tree file saved by the earlier build itself. The two should be identical, but no such file was kept to prove it.
+- The new screens were checked by eye in light colours and at one window size only.
+- **Still no real export from Ancestry or any other program has been tried.** Programs differ most in how they write sources, so this matters more than it did.
+
+The full list is under [Phase 2a outcome](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#phase-2a-outcome) in the plan.
+
 ### Charts, relationships, duplicates and merge (Phase 1d)
 
 Commit [`5ad5b55`](https://github.com/speedyrulz/rulz-ancestry/commit/5ad5b55). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43206348517) passed.

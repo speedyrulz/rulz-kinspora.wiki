@@ -2,6 +2,8 @@
 
 The app uses only free sources, and uses each one only in a way its owner permits.
 
+This page is about the outside services the app gets data from. The sources a family tree cites, such as a census or a register, are described on the [Home](Home#sources) page.
+
 ## The rule: no scraping
 
 A source is reached in exactly one of three ways:
