@@ -7,8 +7,8 @@ RulZ Ancestry is a local-first desktop app. There is no server and no account: t
 | Path | Contents |
 | --- | --- |
 | `apps/desktop` | The Electron app: main process, preload script, React user interface, end-to-end tests, installer configuration |
-| `packages/core` | Domain logic with no Electron dependency. Today: record ids, date parsing and wording, life-span formatting, the lists of allowed values (sex, name types, event types), and reading and writing GEDCOM text. Later: place parsing, record matching |
-| `packages/db` | The tree database: SQLite access through `better-sqlite3`, schema migrations, typed functions for people, names, families and events, undo and redo, search, backup and restore, GEDCOM import and export, and the rule for who may be living. Also the app database that holds settings and the recent-tree list |
+| `packages/core` | Domain logic with no Electron dependency. Today: record ids, date parsing and wording, life-span formatting, the lists of allowed values (sex, name types, event types), reading and writing GEDCOM text, chart layout, relationship names, and the scoring of possible duplicates. Later: place parsing, matching against records from outside sources |
+| `packages/db` | The tree database: SQLite access through `better-sqlite3`, schema migrations, typed functions for people, names, families and events, undo and redo, search, backup and restore, GEDCOM import and export, the rule for who may be living, the people a chart needs, the relationship search, the duplicate scan and merging. Also the app database that holds settings and the recent-tree list |
 | `packages/connectors` | One folder per data source, each with a manifest of its limits and terms |
 | `docs` | The project plan and the access checklist |
 | `.claude` | Settings for Claude Code sessions in this project, and the hook that prompts for a wiki update after a push or merge. Not part of the app |
@@ -27,7 +27,7 @@ An Electron app runs as several processes. This app uses them as follows.
 
 ## The contract between the page and the main process
 
-The renderer reaches the main process only through the functions declared in [`apps/desktop/src/shared/ipc.ts`](https://github.com/speedyrulz/rulz-ancestry/blob/main/apps/desktop/src/shared/ipc.ts). There are 36: starting up, creating and opening a tree, listing and reading people, every edit the screens offer, undo and redo, backups, and GEDCOM import and export. Every new feature adds a named function there; the preload script never exposes a general "send anything" call.
+The renderer reaches the main process only through the functions declared in [`apps/desktop/src/shared/ipc.ts`](https://github.com/speedyrulz/rulz-ancestry/blob/main/apps/desktop/src/shared/ipc.ts). There are 41: starting up, creating and opening a tree, listing and reading people, every edit the screens offer, undo and redo, backups, GEDCOM import and export, charts, relationships, the duplicate list and merging. Every new feature adds a named function there; the preload script never exposes a general "send anything" call.
 
 - **One file is the contract.** It declares the function list and the shape of every value that crosses. The page does not import the database package, so no Node.js code can end up in the page's bundle.
 - **The preload script is built from that list.** A function missing from the list fails the type check, so the page, the preload script and the main process cannot drift apart.
@@ -67,7 +67,7 @@ The end-to-end tests assert the sandbox, the policy and the new-window rule on e
 
 A family tree is one folder holding a SQLite file, `tree.db`, and a `backups` folder. The file carries its own application id, so the app refuses to open a SQLite file that is not a tree. The code is in `packages/db`. The app creates a tree only in an empty folder, and never creates one as a side effect of opening a folder.
 
-- **Schema version 2** has tables for people, names, families, children and events, plus the change log, the search index and, since version 2, `gedcom_record`, which holds the lines kept from an imported file. Places, sources, citations and media are added by later migrations. A tree at version 1 is upgraded when it is opened. The design is in [section 5 of the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#5-data-model).
+- **Schema version 3** has tables for people, names, families, children and events, plus the change log and the search index. Version 2 added `gedcom_record`, which holds the lines kept from an imported file. Version 3 added `not_duplicate`, the pairs the user has marked as different people, and `merged_record`, which says which record each merged record went into. Places, sources, citations and media are added by later migrations. A tree at an earlier version is upgraded when it is opened, and an earlier build can then no longer open it. The design is in [section 5 of the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#5-data-model).
 - **Migrations.** Each schema change is a numbered file in `packages/db/src/schema`. The runner applies the missing ones in order, each in one transaction, and records the version in SQLite's `user_version`. It refuses a file made by a newer version of the app.
 - **Queries** are hand-written SQL behind typed functions. There is no ORM.
 - **Undo and redo.** Code changes a tree only inside `Tree.transact(label, fn)`. Database triggers copy every changed row into a change log as JSON, and the same triggers reject a write made outside `Tree.transact`, so no code path can skip the log. Each `transact` call is one undo step. The history is stored in the tree file and survives closing it.
@@ -112,7 +112,46 @@ Other points:
 - **Where new items go in an export.** Original lines keep their places. An item added in the app goes after the last original line of its kind. New people and families get the first free ids of the forms `I1` and `F1`.
 - **Exporting in the other version** applies a fixed set of rewrites: note records, dates, values that changed case, tags only one version has, media types and language names. An item with no rule is written as it is and counted, and the export dialog shows the count.
 - **Who may be living.** `packages/db/src/living.ts` treats a person as possibly living unless they are marked deceased, have a death, burial, cremation or probate recorded, or took part in an event more than 110 years ago. An export leaves these people out unless the user chooses otherwise. A family with a left-out partner is written without its events and kept lines, and lines that point at a left-out record are removed.
-- **Limits.** The import runs in one blocking step in the main process, so the window does not respond while it runs. Files over 256 MB and GEDZip files (`.gdz`) are refused. The kept lines of a deleted person stay in the tree file, so that undo can bring the person back complete.
+- **Deleted and merged records.** A line that points at a person or family deleted since the import is not written. After a merge, the record kept is written with the kept lines of the record merged into it, a name or event that moved keeps the lines that were under it, and a line that pointed at the merged record points at the record kept.
+- **Limits.** The import runs in one blocking step in the main process, so the window does not respond while it runs. Files over 256 MB and GEDZip files (`.gdz`) are refused. The kept lines of a deleted or merged person stay in the tree file, so that undo can bring the person back complete.
+
+### Charts
+
+A chart is made in three steps, each in its own place:
+
+| Where | What it does |
+| --- | --- |
+| `packages/db/src/charts.ts` | Reads the people a chart needs. Ancestors come back numbered as in an Ahnentafel: the person is 1, and the parents of number n are 2n and 2n+1. Descendants come back as a tree of partnerships, each with its children |
+| `packages/core/src/chart.ts` | Turns those into positions: where each box goes and the path of each line. It knows nothing of names, colours or the screen |
+| `apps/desktop/src/renderer/src/components/ChartView.tsx` | Draws the result and handles zoom, dragging and clicks |
+
+- **No chart library.** The layout is plain arithmetic, so it is tested without a database or a screen, and no dependency was added for it.
+- **Box charts read left to right.** A pedigree has the person on the left and each older generation one column to the right. A descendant chart has each younger generation one column to the right. An hourglass puts the ancestors to the right of the person and the descendants to the left.
+- **Ancestors.** A person without recorded parents takes one row. A person with parents sits midway between them. An unknown parent still gets a row, so the father's side is always above and the mother's below. A person with two sets of parents is drawn with their birth parents.
+- **Descendants.** Each partner is stacked under the person. The children of a partnership hang from that partner's box, and each partnership's line has its own bend, so the lines of two partnerships do not run together.
+- **The fan** is a half circle above the person with one ring per generation and the father's side on the left. It shows at most six generations of ancestors. Text runs along the ring in the inner three rings and outward in the outer three.
+- **Drawing.** In the box charts each person is an HTML button placed over one SVG that holds the lines. The fan is drawn in SVG. Zoom is a CSS scale.
+- **Limits.** The database returns at most 10 generations and 1,000 descendants, and says when it stopped short. The screen offers up to 8 generations including the person (7 for the fan).
+
+### Relationships
+
+- **The search** is `findRelationship` in `packages/db/src/relationship.ts`. It walks up from each of the two people, noting every ancestor with the shortest distance to them, and takes the ancestors both have.
+- **Only the nearest shared ancestors count.** A shared ancestor one of whose children is also shared adds nothing, because the two people are already related through that child.
+- **Each nearest shared ancestor, or couple, is one relationship.** Two shared ancestors reached through the same child on both sides are a couple. One shared ancestor alone gives a "half" relationship. Two people can have several relationships; the closest is the answer and the others are listed after it.
+- **Without a shared ancestor** the search looks for a partnership: the two are partners, or one is the partner of a blood relative of the other. Anything further is reported as no relationship.
+- **The name** comes from `packages/core/src/kinship.ts`. It needs only two counts, the generations up to the shared ancestor and down to the other person, plus whether the relationship is "half" and the sex of the person named. "Husband" and "wife" are used only when a marriage event is recorded; otherwise the word is "partner".
+- **The main process sends the finished wording,** so the page holds no naming rules.
+
+### Duplicates and merging
+
+- **Scoring** is `scoreDuplicate` in `packages/core/src/match.ts`. It compares two people and gives a score from 0 to 100 with the reasons in words. Names count for up to 50 points and are compared after removing case and accents, by sound (Soundex) and by spelling (Jaro-Winkler). Years of birth and death, places, parents and partners add points, and years far apart take points away. A pair is listed from 50 points.
+- **The scan** is `findDuplicates` in `packages/db/src/duplicates.ts`. It reads everyone into memory and does not compare every pair, which would be 50 million comparisons for 10,000 people. Two people are compared only when they share a group. The groups come from the surname in three ways: by sound, by its first four letters, and without its first letter.
+- **Limits of the scan.** A group of more than 300 people is split by the first letter of the given name. The scan takes the smallest groups first and stops after four million comparisons. It returns the 200 best pairs and the total found, and says when it stopped early. It runs in one blocking step in the main process.
+- **The sound codes are not stored.** They are worked out in memory during a scan.
+- **A merge** is `mergePersons` in `packages/db/src/merge.ts`, in one `Tree.transact` call, so it is one undo step. It moves the names, events and family links of one record to the other, keeping the id of every row. It drops a name or event only when it repeats one exactly, and not even then when the imported file has lines of its own under it, such as a source. Two families with the same two partners become one.
+- **Refused merges.** A person cannot be merged with themself, with their own ancestor or descendant, or with their partner.
+- **`merged_record` is what lets an export follow a merge.** It maps the id of the record that went away to the record kept, and it is recorded for undo like every other table.
+- **Nothing is merged automatically.** The scan only lists pairs. `markNotDuplicate` stores a pair the user rejected, and the scan leaves it out from then on.
 
 ## Planned: the optional AI assistant
 

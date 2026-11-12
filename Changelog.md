@@ -2,6 +2,69 @@
 
 Newest first. An entry is added after every push or merge to `main`.
 
+## 2026-11-12
+
+### Charts, relationships, duplicates and merge (Phase 1d)
+
+Commit [`5ad5b55`](https://github.com/speedyrulz/rulz-ancestry/commit/5ad5b55). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43206348517) passed.
+
+The app can now draw a family tree as a chart, say how two people are related, and find and merge people who were entered twice. This completes the four parts of Phase 1. The phase stays open until the GEDCOM import has been tried on a real export from Ancestry.
+
+Charts:
+
+- Added a "Chart" button to a person's page. It draws their ancestors (a pedigree), their descendants, both (an hourglass), or a fan of ancestors.
+- Each chart has a choice of 2 to 8 generations (7 for the fan), zoom, "Fit", and dragging to move.
+- Clicking a person puts them at the centre. Clicking the person at the centre opens their details. A box shows "more…" where the tree goes on beyond the chart.
+- A person with two sets of parents is drawn with their birth parents. An unknown parent leaves an empty place. The children of each partnership hang from that partner on a line of their own.
+
+Relationships:
+
+- Added a "Relationship" button to a person's page. It asks for a second person and says how the two are related, for example "second cousin once removed", "3rd great-grandmother" or "half-sister".
+- It lists the people in between and the ancestors the two share, and says when they are related in more than one way.
+- It also names partners, and relatives through one partnership, such as "father-in-law", "stepson" and "wife of an uncle".
+
+Duplicates and merge:
+
+- Added a "Duplicates" button to the tree screen. It compares everyone in the tree and lists the pairs most likely to be one person, each with a score from 50 to 100 and the reasons.
+- Added a "Merge" button to a person's page. From there or from the list, two records are shown side by side and the user chooses which to keep.
+- A merge moves names, events and family links to the record kept and drops only exact repeats. Where the two records disagree, both versions are kept and the user deletes the wrong one. A merge is one undo step.
+- A person cannot be merged with their own ancestor, descendant or partner.
+- A pair can be marked as different people and is then not offered again.
+- Nothing is merged automatically.
+
+GEDCOM export:
+
+- After a merge, the record kept is written with the kept lines of the record merged into it. Lines that pointed at the merged record point at the record kept. Undoing the merge gives the original file back.
+- Fixed: an export no longer writes a line that points at a person or family deleted since the import.
+
+Packages:
+
+- `packages/core` gained chart layout (`chart.ts`), relationship names (`kinship.ts`) and duplicate scoring (`match.ts`). No chart library was added.
+- `packages/db` gained the reading of chart data, the relationship search, the duplicate scan and the merge. Tree schema version 3 adds two tables, `not_duplicate` and `merged_record`.
+- **Existing trees are upgraded when this build opens them.** An earlier build can then no longer open them.
+- The contract between the page and the main process grew from 36 functions to 41.
+
+Speed, measured on the 10,000-person sample tree:
+
+- The people for a chart are read in about 1 ms for an ordinary family. A relationship is found in under 1 ms. A merge takes 6 ms.
+- The duplicate scan takes about 2 seconds and stops at its limit of four million comparisons. The window does not respond while it runs.
+
+Tests:
+
+- Unit tests went from 385 to 488. End-to-end tests went from 22 to 25. The new end-to-end tests draw all four charts, ask for relationships, and find, merge, undo and dismiss a duplicate in the real window.
+- In one of about twelve full runs of the unit tests during this work, the 10,000-person GEDCOM test stopped before reporting its results. The same happened once in part 1c. Eight further runs in a row passed, and the cause is still unknown.
+
+Not done in part 1d:
+
+- The duplicate scores were set by hand and have not been checked against a real tree.
+- Some duplicates are not found, for example a woman entered once under her maiden name and once under her married name.
+- A file still cannot be imported into a tree that already has people in it.
+- Relationships through more than one partnership are not found, and step-brothers and step-sisters are reported as unrelated.
+- Charts cannot be printed or saved.
+- The charts were checked by eye in light colours and at one window size only.
+
+The full list is under [Phase 1d outcome](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#phase-1d-outcome) in the plan.
+
 ## 2026-11-11
 
 ### GEDCOM import and export (Phase 1c)

@@ -2,13 +2,13 @@
 
 A Windows desktop app for building a family tree and researching it with free data sources. Everything is stored on your own PC. There is no account, no subscription and no server.
 
-> **Status: early development, Phase 1 in progress.** Parts 1a, 1b and 1c were completed on 2026-11-11. You can create a family tree, add and edit people with their names, events, parents, partners and children, search the tree by name, and undo or redo every change. The app backs the tree up when it closes. You can bring in a tree from Ancestry or another program as a GEDCOM file, and write a tree out as one. Charts (part 1d) are next. There is no record search yet. See the [Roadmap](Roadmap).
+> **Status: early development. Phase 1 is built; one check is open.** Its four parts were completed on 2026-11-11. You can create a family tree, add and edit people with their names, events, parents, partners and children, search the tree by name, and undo or redo every change. The app backs the tree up when it closes. You can bring in a tree from Ancestry or another program as a GEDCOM file, and write a tree out as one. You can draw four kinds of chart, ask how two people are related, and find and merge people who were entered twice. The open check is to try the import on a real export from Ancestry. Sources, media and places (Phase 2) are next. There is no record search yet. See the [Roadmap](Roadmap).
 
 ## What it is for
 
 The goal is functionality similar to ancestry.com, using only free sources:
 
-- **Family tree:** people, families, events, sources, photos and documents, with pedigree, descendant and fan charts.
+- **Family tree:** people, families, events, sources, photos and documents, with pedigree, descendant, hourglass and fan charts.
 - **GEDCOM:** import and export of the standard family-tree file format, so a tree can be moved in from Ancestry or other programs and back out again.
 - **Record search:** one search form across free services such as WikiTree, the Library of Congress newspaper archive and the US National Archives.
 - **Hints:** suggested matches for people in your tree, which you accept or reject. Nothing is merged automatically.
@@ -44,6 +44,15 @@ GEDCOM is the file format family tree programs use to pass a tree to one another
 - **Pictures and documents are not copied.** A GEDCOM file holds only their names or links. GEDZip files (`.gdz`) are not read yet; unzip one and import the `.ged` file inside it.
 
 The import has been tested on files written the way Ancestry writes its exports, including one with 10,000 people. It has not yet been tried on a real export from Ancestry or any other program.
+
+## Charts, relationships and duplicates
+
+- **Charts.** "Chart" on a person's page draws their ancestors, their descendants, both (an hourglass), or a fan of ancestors. You choose the number of generations, zoom, and drag to move. Click a person to put them at the centre; click the person at the centre to open their details.
+- **Relationships.** "Relationship" on a person's page says how anyone else in the tree is related to them, for example "second cousin once removed", "half-sister" or "father-in-law". It lists the people in between and says when two people are related in more than one way.
+- **Duplicates.** "Duplicates" on the tree screen lists the people most likely to be in the tree twice, each pair with a score from 50 to 100 and the reasons.
+- **Merge.** Nothing is merged until you compare two records side by side and choose which to keep. A merge keeps everything both records had and drops only exact repeats, so you delete the wrong version of a fact afterwards. One Undo separates the two again. A pair can instead be marked as different people, and is then not offered again.
+
+The duplicate scores were set by hand and have not been checked against a real tree, so treat the list as suggestions. Charts cannot be printed or saved yet.
 
 ## Pages
 

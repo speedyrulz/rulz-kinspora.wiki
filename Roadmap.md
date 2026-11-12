@@ -5,7 +5,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | Phase | Scope | Done when | Status |
 | --- | --- | --- | --- |
 | 0. Foundations | Repository, monorepo, CI, packaging, data-source manifests, access checklist | An installer builds and the packaged app opens a window | **Done** 2026-11-11 |
-| 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **In progress.** Parts 1a, 1b and 1c done 2026-11-11. The test is met on a file written in Ancestry's style; a real export is still to be tried |
+| 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **Built; one check open.** Parts 1a to 1d done 2026-11-11. The test is met on a file written in Ancestry's style. The phase is not closed until a real export from Ancestry has been tried |
 | 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | Planned |
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | Planned |
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | Planned |
@@ -21,7 +21,44 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 1a | Tree database layer: migrations, schema, people, names, families, events, dates, undo and redo, own-tree search | **Done** 2026-11-11 |
 | 1b | Tree screens: create and open a tree folder, person list and page, editing, undo and redo, search box, backups | **Done** 2026-11-11 |
 | 1c | GEDCOM 5.5.1 and 7.0 import and export | **Done** 2026-11-11 |
-| 1d | Charts, relationship calculator, duplicate detection and merge | **Next** |
+| 1d | Charts, relationship calculator, duplicate detection and merge | **Done** 2026-11-11 |
+
+### What part 1d delivered
+
+- **Four charts,** opened with "Chart" on a person's page: ancestors (a pedigree), descendants, an hourglass of both, and a fan of ancestors. Each has a choice of 2 to 8 generations (7 for the fan), zoom, "Fit", and dragging to move. Clicking a person puts them at the centre. Clicking the person at the centre opens their details. A box shows "more…" where the tree goes on beyond the chart.
+- **How the charts treat awkward families.** A person with two sets of parents is drawn with their birth parents. An unknown parent leaves an empty place, so the father's side stays above and the mother's below. Each partner is drawn under the person, and the children of each partnership hang from that partner on a line of their own. An ancestor who appears on two lines is drawn twice.
+- **A relationship calculator,** opened with "Relationship" on a person's page. It names blood relationships of any distance, such as "second cousin once removed", "3rd great-grandmother" and "half-sister". It lists the people in between and the ancestors shared, and says when two people are related in more than one way. It also names partners, and relatives through one partnership, such as "father-in-law", "stepson" and "wife of an uncle".
+- **Duplicate detection,** opened with "Duplicates" on the tree screen. It compares everyone in the tree and lists the pairs most likely to be one person, each with a score from 50 to 100 and the reasons: names (including spelling variants, initials and every name a person has), years of birth and death, places, and parents and partners who are the same or have the same names.
+- **Merge,** from that list or with "Merge" on a person's page. The two records are shown side by side and the user chooses which to keep. A pair can instead be marked as different people, and is then not offered again.
+- **Rules for a merge.** Nothing is merged automatically. A merge moves names, events and family links to the record kept and drops only exact repeats. It is one undo step. A person cannot be merged with their own ancestor, descendant or partner.
+- **Merges and GEDCOM.** After a merge, an export writes one record that carries the kept lines of both, and every line that pointed at the merged record points at the one that is left. Undoing the merge gives the original file back.
+- A checked contract of 41 functions between the page and the main process.
+- 488 unit tests and 25 end-to-end tests.
+
+Measured on the 10,000-person sample tree: the people for a chart are read in about 1 ms for an ordinary family, a relationship is found in under 1 ms, and a merge takes 6 ms. The duplicate scan takes about 2 seconds and stops at its limit of four million comparisons.
+
+Changed from earlier parts:
+
+- The tree file format is at version 3. A tree made by an earlier build is upgraded when it is opened, and an earlier build can then no longer open it.
+- An export no longer leaves a line pointing at a person who was deleted since the import. Part 1c dropped the deleted person's record but left lines elsewhere that pointed at it.
+
+Not done in part 1d:
+
+- **The duplicate scores are not validated.** The weights were set by hand and tried on made-up people. Nobody has checked on a real tree how many of the listed pairs are true duplicates, or how many true duplicates are missed. Phase 4 plans a labelled test set. Until then the list is a suggestion, and the comparison screen is the safeguard.
+- **Some duplicates are not found.** Two records are compared only when their surnames sound alike, start with the same four letters, or differ only in the first letter. A woman entered once under her maiden name and once under her married name is found only if one record lists both names. In a group of more than 300 people with one surname, given names that start with different letters (Catherine, Katherine) are not compared.
+- **A file still cannot be imported into an existing tree.** Import, duplicate detection and merge exist, but not the step that joins them.
+- **A merge cannot choose between two values.** It keeps both versions of every fact, and the user deletes the wrong one afterwards. Only sex and living status are single values, and the record kept wins where it states them.
+- **Families are joined only when both partners are the same.** Two families of one person, each with an unknown partner, are left as two, because the unknown partners may differ.
+- **Relationships through more than one partnership are not found,** for example the brother of a sister-in-law. Step-brothers and step-sisters are reported as no relationship.
+- **"Husband" and "wife" are used only when a marriage event is recorded.** Otherwise the word is "partner". Adoptive, foster and step links count like birth links when a relationship is worked out, and the answer does not say which kind was followed.
+- **A "half" relationship can be reported as full, or the reverse,** in rare trees where two people are related in several ways and the same ancestors are reached by two routes.
+- **There is no home person.** The relationship question is asked for one pair at a time.
+- **Charts cannot be printed or saved** as a picture or PDF. That is part of the reports in Phase 6.
+- **Chart limits.** The fan shows at most six generations of ancestors and the other charts at most seven. A descendant chart stops at 1,000 descendants. Long names are cut off, and the full name is in the tooltip.
+- **A very large descendant chart is slow to draw.** Every box is an element on the page, and 1,000 descendants with their partners make 2,000 of them.
+- **The duplicate scan blocks the window while it runs.**
+- **The charts were checked by eye in light colours only,** and at one window size. Dragging was not tried on a touch screen.
+- **The unexplained crash of part 1c happened again, once.** In one of about twelve full runs of the unit tests, the 10,000-person GEDCOM test stopped before reporting its results. Eight further full runs in a row passed. The cause is still unknown, so a run of the unit tests, locally or in CI, can fail for this reason and pass when repeated.
 
 ### What part 1c delivered
 
@@ -44,7 +81,7 @@ Changed from earlier parts:
 Not done in part 1c:
 
 - **It has not been tried on a real export** from Ancestry, Family Tree Maker, RootsMagic, MyHeritage or Gramps. The test files were written to look like Ancestry's exports. The official GEDCOM 7.0 test files were not used either.
-- A file cannot be merged into a tree that has people in it. An import always makes a new tree. Merging needs duplicate detection, which is part 1d.
+- A file cannot be merged into a tree that has people in it. An import always makes a new tree. Part 1d added duplicate detection and merge, but not the step that joins them to an import.
 - An import cannot be undone, and a tree cannot be deleted in the app. To discard an imported tree, close it and delete its folder.
 - GEDZip files (`.gdz`) are refused, with a message to unzip them first. Media files are not copied. Both wait for the media store in Phase 2.
 - Sources, notes and media have no screens. Lines kept directly under a person are shown on that person's page as GEDCOM text. Lines kept under a name, an event or a family are not shown anywhere yet.
@@ -57,7 +94,7 @@ Not done in part 1c:
 - The window does not respond while an import runs. That is about 3 seconds for 10,000 people. There is no progress bar, and files over 256 MB are refused.
 - A tree is upgraded in place when a newer build opens it, with no backup made just before.
 - The Windows open and save dialogs are replaced by stand-ins in the automated tests, so the real ones are not covered by a test.
-- During one run of the unit tests, the 10,000-person test stopped with a Windows access violation. It did not happen again in ten further full runs, and no cause was found.
+- During one run of the unit tests, the 10,000-person test stopped with a Windows access violation. It did not happen again in ten further full runs, and no cause was found. It happened once more during part 1d.
 
 ### What part 1b delivered
 
@@ -76,7 +113,7 @@ Changed from part 1a: deleting or unlinking a person now also removes a family l
 Not done in part 1b:
 
 - A tree cannot be renamed, moved or deleted inside the app. Moving the folder in File Explorer and opening it again works.
-- The tree is not drawn. Charts are part 1d; until then relatives are reached through the list and the links on a person's page.
+- The tree is not drawn. Charts arrived with part 1d.
 - One parent cannot be removed for one child only. "Remove from this family" takes the person away from both parents.
 - A second set of parents can be added only once the first set has two parents.
 - Witnesses and events shared by several people have no screen yet.
