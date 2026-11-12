@@ -6,7 +6,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | --- | --- | --- | --- |
 | 0. Foundations | Repository, monorepo, CI, packaging, data-source manifests, access checklist | An installer builds and the packaged app opens a window | **Done** 2026-11-11 |
 | 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **Built; one check open.** Parts 1a to 1d done 2026-11-11. The test is met on a file written in Ancestry's style. The phase is not closed until a real export from Ancestry has been tried |
-| 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **In progress.** Parts 2a and 2b done 2026-11-12; three parts to go. The test is met for a scan added in the app |
+| 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **In progress.** Parts 2a, 2b and 2c done 2026-11-12; two parts to go. The test is met for a scan added in the app |
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | Planned |
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | Planned |
 | 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | Planned |
@@ -20,13 +20,62 @@ The work is split into phases. Each phase has a test that decides when it is don
 | --- | --- | --- |
 | 2a | Sources and citations: the screens to add, cite, edit and remove them, GEDCOM both ways, and the upgrade of trees imported earlier | **Done** 2026-11-12 |
 | 2b | Pictures and documents: a store inside the tree folder, attaching a file to a person, a family, an event, a citation or a source, and a viewer with zoom | **Done** 2026-11-12 |
-| 2c | Pictures and documents in GEDCOM files: reading media records and the lines that point at them, writing both, the upgrade of trees imported earlier, GEDZip files | Next |
-| 2d | Notes and places: notes as fields, a place table, the gazetteer and place suggestions while typing | Planned |
+| 2c | Pictures and documents in GEDCOM files: reading media records and the lines that point at them, writing both, the upgrade of trees imported earlier, GEDZip files | **Done** 2026-11-12 |
+| 2d | Notes and places: notes as fields, a place table, the gazetteer and place suggestions while typing | Next |
 | 2e | A map of a person's events, and the life timeline | Planned |
 
 The phase's test, "a scanned record can be attached, cited and viewed at full zoom", is met by parts 2a and 2b for a scan added in the app. Two open decisions affect parts 2d and 2e; see [Decisions](#decisions).
 
-Part 2b was first planned to include GEDCOM media records and GEDZip files. They became part 2c, so the phase has five parts instead of four. The store, the screens and the viewer are useful on their own. Reading media records needs the same three things together as sources did: an import, an upgrade for trees imported earlier, and a test that the two agree.
+Part 2b was first planned to include GEDCOM media records and GEDZip files. They became part 2c, so the phase has five parts instead of four. The store, the screens and the viewer are useful on their own. Reading media records needed the same three things together as sources did: an import, an upgrade for trees imported earlier, and a test that the two agree.
+
+### What part 2c delivered
+
+- **The pictures and documents an imported file names.** A GEDCOM file names a picture as a media record that other lines point at, or as a description written in place under a person, a family, an event, a citation or a source. Both become a file of the tree with its title and note, attached to what the file attaches it to. It shows on the person's page, under its citation and in "Media", like a file added in the app.
+- **"Not in the tree".** A GEDCOM file names files and does not hold them. Until the tree has the file itself, its tile says "Not in the tree" and the viewer shows the path or web address the imported file gave. A web address is a link that opens in the browser.
+- **Giving the tree the files.** "Find the files in a folder" under "Media" looks in a folder the user picks, and in the folders inside it, and takes a copy of each file it finds, as one undo step. "Choose the file" in the viewer does the same for one file. A filter lists only the files that are not in the tree.
+- **GEDZip, both ways.** The import reads a `.gdz` file, or any zip file that holds one GEDCOM file, and takes the pictures in it into the tree. The export dialog offers a GEDZip file, which packs the GEDCOM file with every file the tree holds.
+- **Export.** A GEDCOM file names the files of the tree: the imported ones as they were written, line for line when nothing was edited, and the ones added in the app as new records. An edited title or note changes one line, or one line in each place a description stands. A file taken away from something loses its line there. A deleted file loses its record and every line that pointed at it. In GEDCOM 7.0, which has no description in place, each becomes a record.
+- **Trees imported before this part are upgraded** when they are opened. Their media records and media lines, which were kept as written, become files and attachments exactly as a fresh import of the same file would make them. Files attached in the app before the upgrade stay first in each list.
+- **Living people.** A picture attached only to people and things an export leaves out is left out too, and the export says how many.
+- A checked contract of 62 functions between the page and the main process.
+- 680 unit tests and 32 end-to-end tests.
+
+Measured on a solid-state disk, with the files just written, so partly from memory: a GEDZip file with 100 files of 5 MB each (500 MB) is written in 0.7 seconds and imported in 1.1 seconds. Those 100 files are found in a folder and taken in 1.1 seconds. Upgrading the 10,000-person sample tree, which has 1,000 lines that point at one portrait, takes 0.4 seconds. The import and the export of that sample take as long as before this part.
+
+Decisions made in part 2c:
+
+- **The app opens no path a GEDCOM file names.** Such a path can be anything on the computer, and a file from someone else must not be able to pull a document into a tree that is later shared. Files come only from the archive the GEDCOM file came in, by a path that stays inside it, or from a file or folder the user picks in the system dialog.
+- **Nothing is downloaded.** A picture named by a web address has to be saved by the user and then found or chosen.
+- **The zip code is the app's own,** on the compression that comes with Node.js, with no library added. It never writes a file under a name from an archive, and unpacks no entry beyond the limit it is given: 500 MB for a picture or document, 256 MB for the GEDCOM file.
+- **Two records of an imported file that name one picture stay two entries,** so that the file can be written back as it was.
+- **Files are matched by name.** When two files of one name fit equally well, neither is taken.
+
+Changed from earlier parts:
+
+- **The tree file format is at version 6.** An earlier build cannot open a tree once this build has opened it. A copy is put in the backups folder first.
+- **"One file is one entry" now holds only for files added in the app.**
+- **An import report counts pictures and documents,** and no longer counts media records among what is kept as written. A person's page no longer lists media lines among the items the app has no fields for.
+- **An export writes the files added in the app,** which part 2b left out and said so.
+- **GEDZip files are no longer refused.**
+
+Not done in part 2c:
+
+- **No real export from any program has been tried,** and here it matters most. How Ancestry, Family Tree Maker, RootsMagic, Gramps and the others write media was taken from the two standards and from memory of such files. The sample in Ancestry's style has one media record. A file that names its pictures in a way not thought of keeps those lines as written, which loses nothing, but shows no picture.
+- **No GEDZip file made by another program was read.** The archives in the tests were written by this app, and one by Windows' own zip tool.
+- **Archives over 4 GB are neither read nor written** (the ZIP64 format), nor are more than 65,534 files in one archive. The export stops when it reaches the limit, says so, and leaves no half-written file behind. A larger tree can still be copied as a folder.
+- **A file is found by its name only.** A picture that was renamed since the GEDCOM file was written is not found. There is no way yet to pick between two files of one name, other than choosing the file for each entry by hand.
+- **The folder search looks at 50,000 files and 12 folders deep at most,** and blocks the window while it copies, as adding files does.
+- **Only the first file of a media record that names several is the file.** The other file lines are kept and exported, and shown nowhere.
+- **What a media line carries beyond the pointer is not shown:** a cropping, a title for that one use, a program's own "main picture" mark. It is kept and exported.
+- **A description in place that differs in one line is another entry.** Two people with the same photograph, one of them marked as the main picture, get two entries that name one file.
+- **Media under a note, an association, a submitter or a name is not attached to anything.** The line is kept as written.
+- **A file's kind is guessed until the tree holds it,** from the format the GEDCOM file states or the ending of the name. A wrong guess corrects itself when the file is taken in.
+- **An export to 7.0 writes file names as they are.** GEDCOM 7.0 wants a path with special characters written in a coded form, and only the names this app makes are sure to need none.
+- **Nothing limits the total size an archive can make an import copy.** One entry is limited to 500 MB, but an archive that names very many large files can still fill the disk.
+- **The Backups dialog counts every picture and document as a file in the media folder,** also those the tree only knows of.
+- **The web address link was not clicked in a test.** The tests check the link; it opens through the same code as the app's other links.
+- **The upgrade from version 5 was tested on trees built by the tests,** not on a file saved by the earlier build.
+- **The new screens were checked by eye in light colours only,** in one small window.
 
 ### What part 2b delivered
 
@@ -61,7 +110,7 @@ Changed from earlier parts:
 
 Not done in part 2b:
 
-- **GEDCOM files know nothing of the files added in the app,** and the media records of an imported file are still lines kept as written, shown nowhere in the app. Both are part 2c, with GEDZip.
+- **GEDCOM files know nothing of the files added in the app,** and the media records of an imported file are still lines kept as written, shown nowhere in the app. Part 2c did both, with GEDZip.
 - **Disk space is never freed.** A file deleted from the tree stays in the media folder, so that Undo can bring it back, and the undo history has no end yet. A clean-up needs the pruning rule for the change log first.
 - **Backups do not include the media folder.** They protect the tree's data, not its pictures. Copy the whole tree folder.
 - **A file already in the tree can be attached to something else only by choosing the same file again** in the system dialog. There is no "choose from this tree" yet.
@@ -191,8 +240,8 @@ Not done in part 1c:
 - **It has not been tried on a real export** from Ancestry, Family Tree Maker, RootsMagic, MyHeritage or Gramps. The test files were written to look like Ancestry's exports. The official GEDCOM 7.0 test files were not used either.
 - A file cannot be merged into a tree that has people in it. An import always makes a new tree. Part 1d added duplicate detection and merge, but not the step that joins them to an import.
 - An import cannot be undone, and a tree cannot be deleted in the app. To discard an imported tree, close it and delete its folder.
-- GEDZip files (`.gdz`) are refused, with a message to unzip them first. Media files are not copied. Both wait for part 2c.
-- Sources, notes and media have no screens. Lines kept directly under a person are shown on that person's page as GEDCOM text. Lines kept under a name, an event or a family are not shown anywhere yet. Part 2a added the screens for sources, and part 2b the screens for pictures and documents added in the app. Notes, and the media records of an imported file, still have none.
+- GEDZip files (`.gdz`) are refused, with a message to unzip them first. Media files are not copied. Since part 2c a GEDZip file is read and its files are taken into the tree.
+- Sources, notes and media have no screens. Lines kept directly under a person are shown on that person's page as GEDCOM text. Lines kept under a name, an event or a family are not shown anywhere yet. Part 2a added the screens for sources, part 2b the screens for pictures and documents added in the app, and part 2c shows the pictures and documents an imported file names. Notes still have none.
 - Export to the other version is partial. What the app has screens for is converted. For kept lines a limited set of rewrites is applied, and the rest is written as it is. The export says how many such items there were.
 - A description typed on an event such as a birth is written on the event's own line in 5.5.1, as Ancestry does, although the standard allows only `Y` there. In 7.0 it is written as a note under the event.
 - Editing a name written surname first rewrites it given name first. Unedited names are untouched.

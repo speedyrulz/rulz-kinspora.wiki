@@ -2,7 +2,7 @@
 
 A Windows desktop app for building a family tree and researching it with free data sources. Everything is stored on your own PC. There is no account, no subscription and no server.
 
-> **Status: early development. Phase 1 is built with one check open, and Phase 2 has started.** You can create a family tree, add and edit people with their names, events, parents, partners and children, search the tree by name, and undo or redo every change. The app backs the tree up when it closes. You can bring in a tree from Ancestry or another program as a GEDCOM file, and write a tree out as one. You can draw four kinds of chart, ask how two people are related, and find and merge people who were entered twice. Since 2026-11-12 you can record the sources a tree rests on and say which names and events each one supports, and you can attach pictures and documents to people, events, families, citations and sources and look at a picture at full size. The open check of Phase 1 is to try the import on a real export from Ancestry. Reading and writing pictures in GEDCOM files (part 2c) is next. There is no record search yet. See the [Roadmap](Roadmap).
+> **Status: early development. Phase 1 is built with one check open, and Phase 2 has started.** You can create a family tree, add and edit people with their names, events, parents, partners and children, search the tree by name, and undo or redo every change. The app backs the tree up when it closes. You can bring in a tree from Ancestry or another program as a GEDCOM file, and write a tree out as one. You can draw four kinds of chart, ask how two people are related, and find and merge people who were entered twice. Since 2026-11-12 you can record the sources a tree rests on and say which names and events each one supports, and you can attach pictures and documents to people, events, families, citations and sources and look at a picture at full size. The pictures and documents a GEDCOM file names are read and written, and a GEDZip file takes the files themselves along. The open check of Phase 1 is to try the import on a real export from Ancestry. Notes and places (part 2d) are next. There is no record search yet. See the [Roadmap](Roadmap).
 
 ## What it is for
 
@@ -37,12 +37,12 @@ Backups are kept on the same disk as the tree. They protect against mistakes and
 
 GEDCOM is the file format family tree programs use to pass a tree to one another. The app reads versions 5.5.1 and 7.0 and writes both.
 
-- **To bring a tree in,** export it from the other program as a GEDCOM file (`.ged`), then use "Bring in a tree from another program" on the start screen. The app makes a new tree from the file and does not change the file.
-- **Nothing in the file is dropped.** Details the app has no screens for yet, such as notes and the pictures a file names, are kept exactly as written and go back into an export.
-- **After the import** the app says how many people, families, events and sources it read, and lists by line number anything in the file it had to repair.
+- **To bring a tree in,** export it from the other program as a GEDCOM file (`.ged`) or a GEDZip file (`.gdz`), then use "Bring in a tree from another program" on the start screen. The app makes a new tree from the file and does not change the file.
+- **Nothing in the file is dropped.** Details the app has no screens for yet, such as notes, are kept exactly as written and go back into an export.
+- **After the import** the app says how many people, families, events, sources, and pictures and documents it read, and lists by line number anything in the file it had to repair.
 - **To write a tree out,** use Export on the tree screen. People who may be living are left out unless you choose to include everyone.
-- **An import does not copy pictures and documents.** A GEDCOM file holds only their names or links, and the app does not show them yet. GEDZip files (`.gdz`) are not read yet; unzip one and import the `.ged` file inside it.
-- **An export does not mention the files added in the app.** The export says how many it left out. Both points are the subject of part 2c.
+- **A GEDCOM file names pictures and documents; it does not hold them.** After an import the app shows each one where the file attaches it, marked "Not in the tree", until you give it the file. See [Pictures and documents in GEDCOM files](#pictures-and-documents-in-gedcom-files).
+- **A GEDZip file holds the files too.** It is a zip file with a GEDCOM file and the files it names. The import takes its pictures into the tree, and the export can write one.
 
 The import has been tested on files written the way Ancestry writes its exports, including one with 10,000 people. It has not yet been tried on a real export from Ancestry or any other program.
 
@@ -87,6 +87,24 @@ Three things to know:
 - **The first time this build opens an older tree it upgrades it,** after putting a copy in the tree's backups folder. An earlier build cannot open the upgraded tree.
 
 A file already in the tree can be attached to something else only by choosing the same file again. Files cannot be dragged into the window. A person has no portrait yet. So far the viewer has been tried with generated test pictures only, not with real photographs or scans.
+
+## Pictures and documents in GEDCOM files
+
+- **What an import shows.** Every picture and document the file names appears on the person's page, under its citation and in "Media", with the title and note the file gave it. Until the tree has the file itself, its tile says "Not in the tree" and the viewer shows the path or web address from the imported file.
+- **"Find the files in a folder"** under "Media" looks in a folder you pick, and in the folders inside it, for the missing files by name. It takes a copy of each one it finds and says how many it found. One Undo takes them all out again.
+- **"Choose the file"** in the viewer does the same for one file.
+- **The app opens no path a GEDCOM file gives.** It only shows the path. A file comes into the tree from a GEDZip file you imported, or from a file or folder you pick in the Windows dialog.
+- **Nothing is downloaded.** A picture named by a web address, as Ancestry's exports do, is shown as a link that opens in your browser. Save the picture yourself, then find or choose it.
+- **"Media" can list only the files that are not in the tree,** so you can see what is still missing.
+- **Export.** The export dialog asks whether to write the GEDCOM file alone, which names the files, or a GEDZip file, which carries every file the tree holds. Files added in the app are written to both.
+- **Living people.** A picture that belongs only to people an export leaves out is left out too, and the export says how many.
+
+Limits:
+
+- **Files are found by name only.** A picture renamed since the GEDCOM file was written is not found. When two files of one name fit equally well, neither is taken; choose the file by hand.
+- **Zip files over 4 GB, or with more than 65,534 files, are not read or written.** A larger tree can still be copied as a folder.
+- **One file can be two entries** when an imported file lists the same picture in two records. A file added in the app is always one entry.
+- **No real export has been tried.** How other programs write pictures into a GEDCOM file was taken from the two standards. No GEDZip file made by another program has been read either. A file that names its pictures in an unexpected way loses nothing, but shows no picture.
 
 ## Pages
 

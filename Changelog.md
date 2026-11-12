@@ -4,6 +4,86 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-12
 
+### Pictures and documents in GEDCOM files, and GEDZip (Phase 2c)
+
+Commit [`f31b46f`](https://github.com/speedyrulz/rulz-ancestry/commit/f31b46f). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43232823721) passed.
+
+The pictures and documents a GEDCOM file names are now files of the tree, shown where the file attaches them. A GEDCOM file names files and does not hold them, so each one says "Not in the tree" until the tree is given the file itself. A GEDZip file holds the files too, and the app now reads and writes one.
+
+Import:
+
+- A GEDCOM file names a picture in one of two ways: as a media record that other lines point at, or as a description written in place under a person or an event. Both are read. Descriptions in place that say the same in the same words are one file attached several times.
+- Each one becomes a file of the tree with its title and note, attached to the person, family, event, citation or source it stands under. It shows on the person's page, under its citation and in "Media", like a file added in the app.
+- Until the tree has the file itself, its tile says "Not in the tree" and the viewer shows the path or web address the imported file gave. A web address is a link that opens in the browser.
+- The import report counts pictures and documents and says how many of them the tree holds. Media records are no longer counted among what is kept as written.
+- A person's page no longer lists media lines among the items the app has no fields for.
+
+Giving the tree the files:
+
+- Added "Find the files in a folder" to "Media". It looks in a folder picked in the Windows dialog, and in the folders inside it, for the missing files by name. It takes a copy of each one it finds and says how many it found. All of them are one undo step.
+- When two files of one name fit equally well, neither is taken, and the app says how many such cases there were.
+- Added "Choose the file" to the viewer, which does the same for one file.
+- "Media" can list only the files that are not in the tree.
+
+GEDZip:
+
+- The import reads a `.gdz` file, or any zip file that holds exactly one GEDCOM file, and takes the pictures it names into the tree. GEDZip files were refused before.
+- The export dialog has a new choice under "Pictures and documents": the GEDCOM file alone, which names the files, or a GEDZip file, which packs the GEDCOM file with every file the tree holds.
+
+Export:
+
+- An untouched import still exports line for line.
+- **Files added in the app are now written,** as new media records with a pointer from everything they are attached to. Part 2b left them out.
+- An edited title or note changes one line, or one line in each place a description stands. A file taken away from something loses its line there. A deleted file loses its record and every line that pointed at it.
+- GEDCOM 7.0 has no description in place, so an export to 7.0 turns each into a record.
+- **A picture attached only to people an export leaves out is left out too,** and the export says how many.
+
+Existing trees:
+
+- **A tree made by an earlier build is upgraded when this build opens it,** after a copy is put in its backups folder. Its media lines, which were kept as written, become files and attachments exactly as a fresh import of the same file would make them. Files attached in the app before the upgrade stay first in each list. An earlier build can no longer open the upgraded tree.
+- **One file can now be two entries,** when an imported file lists the same picture in two records. Both are kept so that the file can be written back as it was. A file added in the app is still one entry.
+
+Security:
+
+- **The app opens no path a GEDCOM file names.** Such a path can be anything on the computer, and a file from someone else must not be able to pull a document into a tree that is later shared. Files come only from the archive the GEDCOM file came in, by a path that stays inside it, or from a file or folder picked in the Windows dialog.
+- The page is served nothing for a file the tree does not hold, also when a file exists at the path the imported file names.
+- **Nothing is written under a name from an archive.** The zip reader hands out bytes, and the media folder files them under the hash of their contents. An entry is not unpacked beyond 500 MB, or 256 MB for the GEDCOM file, whatever size the archive states.
+- Nothing is downloaded from a web address.
+
+Packages:
+
+- `packages/core` gained `gedcom/media.ts`: reading a media record and a description in place into fields, and rewriting only the lines that changed.
+- `packages/db` gained `gedcom/medialoader.ts`, which the import and the upgrade both use to make the rows, and `zip.ts`, a reader and writer for zip archives on the compression that comes with Node.js. No dependency was added.
+- Tree schema version 6 adds the column `media.origin` and the table `gedcom_media`. The index on a file's hash is no longer unique.
+- The contract between the page and the main process grew from 60 functions to 62: choosing the file for one entry, and looking in a folder.
+
+Speed, measured on a solid-state disk with the files just written, so partly from memory:
+
+- A GEDZip file with 100 files of 5 MB each (500 MB) is written in 0.7 seconds and imported in 1.1 seconds.
+- Those 100 files are found in a folder and taken into a tree in 1.1 seconds.
+- Upgrading the 10,000-person sample tree, which has 1,000 lines that point at one portrait, takes 0.4 seconds.
+- The import and the export of that sample take as long as before, compared with the previous commit on the same day and machine.
+
+Tests:
+
+- Unit tests went from 599 to 680. End-to-end tests went from 31 to 32. The new end-to-end test imports a GEDCOM file that names three pictures, finds two of them in a folder, chooses the third by hand, exports a GEDZip file and a plain GEDCOM file, and imports the GEDZip file into a new tree with its pictures.
+- Zip files written by the app were opened with Windows' own tools, and a zip file made by Windows was read. This was done by hand, once.
+
+Not done in part 2c:
+
+- **No real export from any program has been tried,** and here it matters most. How other programs write media was taken from the two standards and from memory of such files. A file that names its pictures in a way not thought of keeps those lines as written, which loses nothing, but shows no picture.
+- **No GEDZip file made by another program was read.**
+- **Archives over 4 GB, or with more than 65,534 files, are neither read nor written** (the ZIP64 format). The export stops, says so, and leaves no half-written file behind.
+- **A file is found by its name only.** A picture renamed since the GEDCOM file was written is not found.
+- The folder search looks at 50,000 files and 12 folders deep at most, and blocks the window while it copies.
+- Only the first file of a media record that names several is the file. A cropping, a title for one use and a "main picture" mark on a media line are kept and exported, and not shown.
+- Media under a note, an association, a submitter or a name stays kept as written.
+- Nothing limits the total size an archive can make an import copy; only each entry is limited.
+- The Backups dialog counts the files the tree only knows of as files in the media folder.
+- The web address link is checked in a test but not clicked.
+- The upgrade from version 5 was tested on trees built by the tests, not on a file saved by the earlier build.
+- The new screens were checked by eye in light colours only, in one small window.
+
 ### Pictures and documents (Phase 2b)
 
 Commit [`185f169`](https://github.com/speedyrulz/rulz-ancestry/commit/185f169). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43222541443) passed.
