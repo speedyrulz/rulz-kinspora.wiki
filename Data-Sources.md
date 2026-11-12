@@ -1,0 +1,60 @@
+# Data Sources
+
+The app uses only free sources, and uses each one only in a way its owner permits.
+
+## The rule: no scraping
+
+A source is reached in exactly one of three ways:
+
+1. **Live API.** An official, documented API, called within its published limits.
+2. **Data pack.** An open dataset the user chooses to download, indexed on their own PC.
+3. **Link only.** The app builds a search link and opens it in the user's browser. The app itself never fetches the site.
+
+If a site has no API and its terms bar automated access, it is link-only. There are no exceptions.
+
+## The limit this creates
+
+No free source lets an outside app search a record collection the size of Ancestry's. FamilySearch holds the largest free collection, but its API does not let outside apps search or display historical records. For US census records from 1790 to 1930 and for most vital records, the app can only link to FamilySearch's own website.
+
+## Sources defined so far
+
+Each has a manifest in [`packages/connectors/src/sources`](https://github.com/speedyrulz/rulz-ancestry/tree/main/packages/connectors/src/sources). The terms below were checked against each source's own pages on 2026-11-11. No connector fetches data yet; that starts in Phase 3.
+
+### Live APIs
+
+| Source | Provides | Access | Limit |
+| --- | --- | --- | --- |
+| [WikiTree](https://www.wikitree.com) | Collaborative family-tree profiles, ancestors, descendants | No key. Read-only; edits go through the website | 200 requests per minute |
+| [Library of Congress](https://www.loc.gov), including Chronicling America | Full-text US newspapers, maps, photographs | No key | 20 requests per minute; a one-hour block if exceeded |
+| [US National Archives Catalog](https://catalog.archives.gov) | Military, immigration and naturalization record descriptions and scans | Free key requested by email; each user supplies their own | 10,000 queries per month per key |
+| [Open Archives](https://www.openarchieven.nl) | Dutch and Belgian civil and church records | No key | 4 requests per second |
+| [FamilySearch](https://www.familysearch.org) Family Tree | Shared tree: persons, relatives, sources, match summaries | OAuth sign-in. Production use needs FamilySearch's approval. **Optional** | Not published; the app limits itself to 1 request per second |
+
+FamilySearch conditions the app must follow: no searching or displaying historical records, no data kept after the session ends, sign-in through the system browser, and no FamilySearch pages shown inside a frame. The project's application was submitted on 2026-11-11.
+
+### Data packs
+
+| Source | Provides | Notes |
+| --- | --- | --- |
+| 1950 US Census (National Archives) | A name index and page images | Over 165 TB in full, so a pack holds only the name index; images load one at a time. The index was machine-read from handwriting and contains errors |
+| 1940 US Census (National Archives) | Page images, maps, enumeration district descriptions | About 15 TB. No name index was found, so browsing is by enumeration district |
+
+### Link only
+
+| Source | Why |
+| --- | --- |
+| [Find a Grave](https://www.findagrave.com) | No public API. Governed by the Ancestry terms, which bar bulk or automated collection |
+
+## Planned sources
+
+These are in the plan but have no manifest yet. Their terms must be confirmed before a connector is built.
+
+- **Live APIs:** Wikidata, Internet Archive, Geni, Digital Public Library of America, Europeana, Trove, DigitalNZ and Papers Past, Gallica.
+- **Data packs:** Open Archives dumps, Reclaim the Records indexes, the GeoNames place gazetteer, US Veterans Affairs gravesite data, Commonwealth War Graves data.
+- **Link only:** FamilySearch historical records, FreeBMD, FreeCEN, FreeREG, Ellis Island, JewishGen, IrishGenealogy.ie, Library and Archives Canada, ScotlandsPeople.
+
+## How results will be treated
+
+- Every result shows which source it came from, with that source's credit line.
+- Nothing is added to a tree automatically. The user accepts or rejects each suggested match.
+- Results from community trees and machine-read indexes are shown as possible matches, never as certain ones.
