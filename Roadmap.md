@@ -5,7 +5,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | Phase | Scope | Done when | Status |
 | --- | --- | --- | --- |
 | 0. Foundations | Repository, monorepo, CI, packaging, data-source manifests, access checklist | An installer builds and the packaged app opens a window | **Done** 2026-11-11 |
-| 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **In progress.** Part 1a done 2026-11-11 |
+| 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **In progress.** Parts 1a and 1b done 2026-11-11 |
 | 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | Planned |
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | Planned |
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | Planned |
@@ -19,9 +19,37 @@ The work is split into phases. Each phase has a test that decides when it is don
 | Part | Scope | Status |
 | --- | --- | --- |
 | 1a | Tree database layer: migrations, schema, people, names, families, events, dates, undo and redo, own-tree search | **Done** 2026-11-11 |
-| 1b | Tree screens: create and open a tree folder, person list and page, editing, undo and redo, search box, backups | **Next** |
-| 1c | GEDCOM 5.5.1 and 7.0 import and export | Not started |
+| 1b | Tree screens: create and open a tree folder, person list and page, editing, undo and redo, search box, backups | **Done** 2026-11-11 |
+| 1c | GEDCOM 5.5.1 and 7.0 import and export | **Next** |
 | 1d | Charts, relationship calculator, duplicate detection and merge | Not started |
+
+### What part 1b delivered
+
+- A start screen: create a tree by name, open a tree folder, or reopen a recent tree. The tree that was open at quit reopens at the next start.
+- A tree screen: everyone by surname, a name search, and a page for one person with their names, events, parents, brothers and sisters, partners and children. All of it can be edited there.
+- A form for adding a person or a relative, which shows how each date was read before it is saved.
+- Undo and redo for every edit the screens offer, with named steps, on buttons and on Ctrl+Z and Ctrl+Y.
+- Backups when a tree is closed or the app quits, and on request, with a dialog to list and restore them. The ten newest are kept, plus the last of each month for six months.
+- A checked contract of 33 functions between the page and the main process.
+- 206 unit tests and 17 end-to-end tests.
+
+Measured on a 10,000-person tree: the first 100 rows of the list load in 33 ms, a search takes under 35 ms, and a backup takes 0.2 seconds.
+
+Changed from part 1a: deleting or unlinking a person now also removes a family left with one person and no events of its own.
+
+Not done in part 1b:
+
+- A tree cannot be renamed, moved or deleted inside the app. Moving the folder in File Explorer and opening it again works.
+- The tree is not drawn. Charts are part 1d; until then relatives are reached through the list and the links on a person's page.
+- One parent cannot be removed for one child only. "Remove from this family" takes the person away from both parents.
+- A second set of parents can be added only once the first set has two parents.
+- Witnesses and events shared by several people have no screen yet.
+- Living or deceased is not worked out from events. A person with a death date shows "Not stated" until it is set by hand.
+- Each backup holds the whole undo history, so a backup of the 10,000-person test tree is 26 MB and up to 16 are kept.
+- Backups are kept on the same disk as the tree.
+- The backup on quitting runs in one blocking step. A very large tree would delay the exit.
+- The Windows folder picker is replaced by a stand-in in the automated tests, so the real one is not covered by a test.
+- Dark colours follow the Windows setting, but only the light colours were checked by eye.
 
 ### What part 1a delivered
 
@@ -35,7 +63,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 
 Not done in part 1a:
 
-- No screens. The window cannot create or edit a tree yet.
+- No screens. They arrived with part 1b.
 - Places are kept as typed text. A place table arrives with the gazetteer in Phase 2.
 - Hebrew and French Republican dates are stored but not converted, so they do not sort.
 - Numeric dates such as 12/03/1881 are kept as text, because the day and month order is ambiguous. Month names are read in English only.

@@ -4,6 +4,48 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-11
 
+### Tree screens (Phase 1b)
+
+Commit [`50c8a6b`](https://github.com/speedyrulz/rulz-ancestry/commit/50c8a6b). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43142681710) passed.
+
+The app can now be used to build a family tree. Before this change the window only showed a system check.
+
+Screens, in `apps/desktop/src/renderer`:
+
+- Added a start screen: create a tree by name, open a tree folder, or reopen one from a list of recent trees. The tree that was open when the app quit reopens at the next start.
+- Added a tree screen: a list of everyone by surname, a search box that finds people by any of their names, and a page for one person.
+- The person page shows and edits sex, living or deceased, names, events, parents, brothers and sisters, partners and children. Relatives are links to their own pages.
+- The form for adding a person shows how each date was read before it is saved. A relative can be a new person or someone already in the tree.
+- Added undo and redo buttons that name the step, plus Ctrl+Z and Ctrl+Y. An edit that touches several records, such as "Add father", is one step.
+
+Backups:
+
+- A tree is backed up when it is closed and when the app quits, if it changed since the last backup. A backup can also be made on request.
+- Backups go into a `backups` folder inside the tree folder. Each one is checked before it is kept.
+- The app keeps the ten newest backups, plus the last one of each month for six months.
+- A backup can be restored from a dialog. The app backs up the present state first, so a restore can be reversed.
+
+Main process, in `apps/desktop/src/main` and `apps/desktop/src/shared`:
+
+- The contract between the page and the main process grew from 1 function to 33. Each function checks its arguments before anything runs.
+- The page can create a tree only in the default folder or a folder the user picked, and open only a recent tree or a folder the user picked.
+- Added `app.db` tables for settings and the recent-tree list. A damaged `app.db` is now set aside and recreated instead of stopping the app from starting.
+
+Packages:
+
+- `packages/db` gained tree creation with safe folder names, backup and restore, relationship edits that count as one undo step, and the query behind the person page.
+- **Behaviour change from part 1a:** deleting or unlinking a person now also removes a family left with one person and no events of its own. Part 1a removed only a family with nobody in it.
+- `packages/core` gained functions that describe a date in words and format a life span such as "1850–1921".
+
+Tests:
+
+- Unit tests went from 103 to 206 and now cover the main process. End-to-end tests went from 8 to 17.
+- The end-to-end tests cannot drive the Windows folder picker, so they replace it with a stand-in. The real picker is not covered by a test.
+
+Not done in part 1b: a tree cannot be renamed, moved or deleted inside the app; there are no charts yet; GEDCOM import and export is part 1c. The full list is under [Phase 1b outcome](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#phase-1b-outcome) in the plan.
+
+Wiki pages updated with this change: [Home](Home), [Roadmap](Roadmap), [Architecture](Architecture) and [Development](Development).
+
 ### Tree database layer (Phase 1a) and the AI assistant plan
 
 Commit [`b7eef42`](https://github.com/speedyrulz/rulz-ancestry/commit/b7eef42). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43135989232) passed.

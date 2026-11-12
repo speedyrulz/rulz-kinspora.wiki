@@ -2,7 +2,7 @@
 
 A Windows desktop app for building a family tree and researching it with free data sources. Everything is stored on your own PC. There is no account, no subscription and no server.
 
-> **Status: early development, Phase 1 in progress.** The tree database layer (part 1a) was completed on 2026-11-11: people, names, families, events, dates, undo and redo, and search of your own tree. The app window does not create or edit trees yet; that is part 1b. Today the app installs and opens a window that runs a system check. See the [Roadmap](Roadmap).
+> **Status: early development, Phase 1 in progress.** Parts 1a and 1b were completed on 2026-11-11. You can create a family tree, add and edit people with their names, events, parents, partners and children, search the tree by name, and undo or redo every change. The app backs the tree up when it closes. Importing and exporting GEDCOM files (part 1c) and charts (part 1d) are next. There is no record search yet. See the [Roadmap](Roadmap).
 
 ## What it is for
 
@@ -26,6 +26,12 @@ See [Data Sources](Data-Sources) for exactly which sources are used and how.
 ## Installing
 
 There is no published release yet. To try the current build, follow [Development](Development).
+
+## Where a tree is stored
+
+A tree is a folder holding the tree file, `tree.db`, and a `backups` folder. By default the app makes it in `Documents\RulZ Ancestry`; you can pick another folder when you create the tree. To move a tree, close it, move its folder in File Explorer, and open it again with "Open a tree folder".
+
+Backups are kept on the same disk as the tree. They protect against mistakes and a damaged file, not against losing the disk, so copy the tree folder somewhere else as well.
 
 ## Pages
 
