@@ -11,6 +11,7 @@ RulZ Ancestry is a local-first desktop app. There is no server and no account: t
 | `packages/db` | SQLite access through `better-sqlite3` |
 | `packages/connectors` | One folder per data source, each with a manifest of its limits and terms |
 | `docs` | The project plan and the access checklist |
+| `.claude` | Settings for Claude Code sessions in this project, and the hook that prompts for a wiki update after a push or merge. Not part of the app |
 
 The three packages are bundled into the main process at build time. Only `better-sqlite3` stays a separate runtime dependency, because it contains a native binary.
 

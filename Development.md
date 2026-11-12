@@ -64,3 +64,13 @@ A full run takes about four minutes.
 ## Keeping this wiki current
 
 The wiki is updated after every push or merge to `main`: a new entry at the top of the [Changelog](Changelog), plus edits to any page the change makes out of date.
+
+The repository carries a [Claude Code](https://claude.com/claude-code) hook that prompts for this. [`.claude/settings.json`](https://github.com/speedyrulz/rulz-ancestry/blob/main/.claude/settings.json) runs [`.claude/hooks/wiki-reminder.cjs`](https://github.com/speedyrulz/rulz-ancestry/blob/main/.claude/hooks/wiki-reminder.cjs) after each shell command of a Claude Code session in the project. When the command was `git push` or `gh pr merge`, the script reminds the session to update the wiki. It stays silent for dry runs and for pushes of the wiki itself.
+
+The hook only sees commands that a Claude Code session runs. A push from your own terminal, or a pull request merged on github.com, does not trigger it, so update the wiki by hand in those cases:
+
+```bash
+git clone https://github.com/speedyrulz/rulz-ancestry.wiki.git
+```
+
+Edit the pages, commit, and push to the `master` branch.
