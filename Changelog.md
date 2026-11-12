@@ -4,6 +4,57 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-11
 
+### GEDCOM import and export (Phase 1c)
+
+Commit [`f6c0647`](https://github.com/speedyrulz/rulz-ancestry/commit/f6c0647). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43150870878) passed.
+
+The app can now bring in a family tree from Ancestry or another program as a GEDCOM file, and write a tree out as one. GEDCOM is the file format family tree programs use to pass a tree to one another. Versions 5.5.1 and 7.0 are read and written.
+
+Import:
+
+- Added a third card to the start screen, "Bring in a tree from another program". It reads a file into a new tree and opens it. The file itself is not changed.
+- Files in UTF-8, UTF-16, ANSEL, Windows-1252 and the old IBM PC character set are read. The app checks the bytes and does not only trust the header.
+- People, names, sex, events, families and child links go into the tree. This includes Ancestry's own `_FREL` and `_MREL` lines, which say how a child is linked to each parent.
+- Everything else is kept exactly as written: sources, notes, media and other programs' own tags. A person's page lists the lines kept for that person.
+- A line that breaks the format's rules is read as well as possible and listed by line number in a report shown after the import.
+
+Export:
+
+- Added an Export button to the tree screen, with a choice of GEDCOM 5.5.1 or 7.0. The file is written in UTF-8.
+- A tree exported in the version it was imported in comes out the same, line for line, apart from the header. After an edit, only the edited lines differ.
+- People who may be living are left out unless the user chooses to include everyone. A person counts as possibly living unless they are marked deceased, have a death or burial recorded, or took part in an event more than 110 years ago.
+- Dates typed in the app are written in GEDCOM's own form. For example, "about 1850" becomes `ABT 1850`.
+- A tree can be exported in the other version. The app converts what it has screens for, applies a set of rewrites to the kept lines, and reports how many items it wrote unconverted.
+
+Packages:
+
+- `packages/core` gained a GEDCOM reader and writer, the character-set decoding and the rewrite between versions, in `packages/core/src/gedcom`.
+- `packages/db` gained the import, the export and the living rule. Tree schema version 2 adds a table, `gedcom_record`, that holds the lines kept from a file.
+- **Existing trees are upgraded when this build opens them.** An earlier build can then no longer open them.
+- An import writes through `Tree.load`, which is not recorded for undo and is allowed only into an empty tree. An import therefore cannot be undone.
+- The contract between the page and the main process grew from 33 functions to 36.
+
+Speed:
+
+- Every database connection now keeps its temporary data in memory. Before this, SQLite created a temporary file for each write to a tree, which made an import onto disk three times slower.
+- `newId()` now draws its random bytes from a pool and is fourteen times faster.
+- A file of 10,000 people and 261,000 lines imports in about 3 seconds and exports in under 1 second. The target was 10 seconds.
+
+Tests:
+
+- Unit tests went from 206 to 385. End-to-end tests went from 17 to 22. They include importing the 10,000-person file through the real window, exporting it and comparing every line.
+- The end-to-end tests replace the Windows open and save dialogs with stand-ins, so the real dialogs are not covered by a test.
+
+Not done in part 1c:
+
+- The import has not been tried on a real export from Ancestry or any other program. The test files were written to look like Ancestry's exports.
+- A file cannot be merged into a tree that already has people in it.
+- Sources, notes and media have no screens yet.
+- GEDZip files (`.gdz`) are refused, with a message to unzip them first.
+- The window does not respond while an import runs.
+
+The full list is under [Phase 1c outcome](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#phase-1c-outcome) in the plan.
+
 ### Tree screens (Phase 1b)
 
 Commit [`50c8a6b`](https://github.com/speedyrulz/rulz-ancestry/commit/50c8a6b). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43142681710) passed.

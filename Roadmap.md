@@ -5,7 +5,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | Phase | Scope | Done when | Status |
 | --- | --- | --- | --- |
 | 0. Foundations | Repository, monorepo, CI, packaging, data-source manifests, access checklist | An installer builds and the packaged app opens a window | **Done** 2026-11-11 |
-| 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **In progress.** Parts 1a and 1b done 2026-11-11 |
+| 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **In progress.** Parts 1a, 1b and 1c done 2026-11-11. The test is met on a file written in Ancestry's style; a real export is still to be tried |
 | 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | Planned |
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | Planned |
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | Planned |
@@ -20,8 +20,44 @@ The work is split into phases. Each phase has a test that decides when it is don
 | --- | --- | --- |
 | 1a | Tree database layer: migrations, schema, people, names, families, events, dates, undo and redo, own-tree search | **Done** 2026-11-11 |
 | 1b | Tree screens: create and open a tree folder, person list and page, editing, undo and redo, search box, backups | **Done** 2026-11-11 |
-| 1c | GEDCOM 5.5.1 and 7.0 import and export | **Next** |
-| 1d | Charts, relationship calculator, duplicate detection and merge | Not started |
+| 1c | GEDCOM 5.5.1 and 7.0 import and export | **Done** 2026-11-11 |
+| 1d | Charts, relationship calculator, duplicate detection and merge | **Next** |
+
+### What part 1c delivered
+
+- **Import.** A card on the start screen reads a GEDCOM 5.5.1 or 7.0 file into a new tree. Files in UTF-8, UTF-16, ANSEL, Windows-1252 and the old IBM PC character set are read.
+- **What goes into the tree.** People, names, sex, events, families and how each child is linked, including the lines Ancestry adds for events and child links the standard lacks.
+- **What is kept as written.** Everything else: sources, notes, media and other programs' own tags. A person's page lists the lines kept for that person.
+- **An import report.** A line that breaks the format's rules is read as well as possible and listed by line number.
+- **Export.** A button on the tree screen writes GEDCOM 5.5.1 or 7.0. A tree exported in the version it was imported in comes out the same, line for line, apart from the header. After an edit, only the edited lines differ.
+- **Living people are left out of an export** unless the user chooses to include everyone.
+- A checked contract of 36 functions between the page and the main process.
+- 385 unit tests and 22 end-to-end tests.
+
+Measured on a file of 10,000 people and 261,000 lines, written the way Ancestry writes its exports: the import takes about 3 seconds from picking the file to the tree being on screen, and the export takes under 1 second.
+
+Changed from earlier parts:
+
+- The tree file format is at version 2. A tree made by an earlier build is upgraded when it is opened, and an earlier build can then no longer open it.
+- Every database connection keeps its temporary data in memory, and record ids are generated faster. Both make ordinary edits faster too.
+
+Not done in part 1c:
+
+- **It has not been tried on a real export** from Ancestry, Family Tree Maker, RootsMagic, MyHeritage or Gramps. The test files were written to look like Ancestry's exports. The official GEDCOM 7.0 test files were not used either.
+- A file cannot be merged into a tree that has people in it. An import always makes a new tree. Merging needs duplicate detection, which is part 1d.
+- An import cannot be undone, and a tree cannot be deleted in the app. To discard an imported tree, close it and delete its folder.
+- GEDZip files (`.gdz`) are refused, with a message to unzip them first. Media files are not copied. Both wait for the media store in Phase 2.
+- Sources, notes and media have no screens. Lines kept directly under a person are shown on that person's page as GEDCOM text. Lines kept under a name, an event or a family are not shown anywhere yet.
+- Export to the other version is partial. What the app has screens for is converted. For kept lines a limited set of rewrites is applied, and the rest is written as it is. The export says how many such items there were.
+- A description typed on an event such as a birth is written on the event's own line in 5.5.1, as Ancestry does, although the standard allows only `Y` there. In 7.0 it is written as a note under the event.
+- Editing a name written surname first rewrites it given name first. Unedited names are untouched.
+- A family with more than two partners keeps the third as a line, not as a partner.
+- The export is not identical in four cases: a file that was not in UTF-8 comes back as UTF-8; blank lines are dropped; a continuation line that came after other sub-lines moves up; and a repaired link changes the lines of that link.
+- The living rule does not reason from relatives, so a tree with few dates leaves out more people than necessary. Notes and sources that are kept as written may mention living people and are exported as they are.
+- The window does not respond while an import runs. That is about 3 seconds for 10,000 people. There is no progress bar, and files over 256 MB are refused.
+- A tree is upgraded in place when a newer build opens it, with no backup made just before.
+- The Windows open and save dialogs are replaced by stand-ins in the automated tests, so the real ones are not covered by a test.
+- During one run of the unit tests, the 10,000-person test stopped with a Windows access violation. It did not happen again in ten further full runs, and no cause was found.
 
 ### What part 1b delivered
 
@@ -44,7 +80,7 @@ Not done in part 1b:
 - One parent cannot be removed for one child only. "Remove from this family" takes the person away from both parents.
 - A second set of parents can be added only once the first set has two parents.
 - Witnesses and events shared by several people have no screen yet.
-- Living or deceased is not worked out from events. A person with a death date shows "Not stated" until it is set by hand.
+- Living or deceased is not worked out from events on the person's page. A person with a death date shows "Not stated" until it is set by hand. Since part 1c an export does work it out, to decide who to leave out.
 - Each backup holds the whole undo history, so a backup of the 10,000-person test tree is 26 MB and up to 16 are kept.
 - Backups are kept on the same disk as the tree.
 - The backup on quitting runs in one blocking step. A very large tree would delay the exit.
