@@ -2,7 +2,7 @@
 
 Newest first. An entry is added after every push or merge to `main`.
 
-## 2026-11-14
+## 2026-11-13
 
 ### Newspapers and books, searched for words (Phase 3c)
 
@@ -30,7 +30,7 @@ Not verified: the Internet Archive's Terms of Use could not be read by the tools
 
 Tests: 1005 unit tests (960 before) and 38 end-to-end tests (37 before). The three checks against the services themselves passed.
 
-## 2026-11-13
+Commit [`3cd392d`](https://github.com/speedyrulz/rulz-ancestry/commit/3cd392d) put the right day on this part in the plan: it was first written as the day after.
 
 ### The timed import test runs after the other unit tests
 

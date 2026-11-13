@@ -20,7 +20,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | --- | --- | --- |
 | 3a | The HTTP client, the search for a person at WikiTree, the search window, and a weekly check against WikiTree itself | **Done** 2026-11-13 |
 | 3b | Attaching a result as a citation (a web address and the day consulted on a citation), the clip form, and links to sites the app never fetches | **Done** 2026-11-13 |
-| 3c | Library of Congress and Internet Archive: search by text, results that are not people | **Done** 2026-11-14 |
+| 3c | Library of Congress and Internet Archive: search by text, results that are not people | **Done** 2026-11-13 |
 | 3d | Open Archives and Wikidata | Planned |
 | 3e | The US National Archives catalog: the user's own key and its monthly quota | Planned |
 

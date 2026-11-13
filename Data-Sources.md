@@ -20,7 +20,7 @@ No free source lets an outside app search a record collection the size of Ancest
 
 ## Sources defined so far
 
-Each has a manifest in [`packages/connectors/src/sources`](https://github.com/speedyrulz/rulz-ancestry/tree/main/packages/connectors/src/sources). The terms below were checked against each source's own pages on 2026-11-11. The app searches WikiTree (since 2026-11-13), the Library of Congress and the Internet Archive (since 2026-11-14); no other connector fetches data yet.
+Each has a manifest in [`packages/connectors/src/sources`](https://github.com/speedyrulz/rulz-ancestry/tree/main/packages/connectors/src/sources). The terms below were checked against each source's own pages on 2026-11-11. The app searches WikiTree (since 2026-11-13), the Library of Congress and the Internet Archive (since 2026-11-13); no other connector fetches data yet.
 
 ### Live APIs
 
