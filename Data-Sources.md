@@ -20,7 +20,7 @@ No free source lets an outside app search a record collection the size of Ancest
 
 ## Sources defined so far
 
-Each has a manifest in [`packages/connectors/src/sources`](https://github.com/speedyrulz/rulz-ancestry/tree/main/packages/connectors/src/sources). The terms below were checked against each source's own pages on 2026-11-11. No connector fetches data yet; that starts in Phase 3.
+Each has a manifest in [`packages/connectors/src/sources`](https://github.com/speedyrulz/rulz-ancestry/tree/main/packages/connectors/src/sources). The terms below were checked against each source's own pages on 2026-11-11. Since 2026-11-13 the app searches WikiTree; no other connector fetches data yet.
 
 ### Live APIs
 
@@ -46,6 +46,9 @@ FamilySearch conditions the app must follow: no searching or displaying historic
 | Source | Why |
 | --- | --- |
 | [Find a Grave](https://www.findagrave.com) | No public API. Governed by the Ancestry terms, which bar bulk or automated collection |
+| [FamilySearch](https://www.familysearch.org) record search | FamilySearch does not let an outside app search or show its historical records |
+
+Both are built since 2026-11-13: a button in the search window opens a search for the person's name and years at the site, in your own browser, and "Cite a page you found there" turns the address of a page into a source. The app fetches neither site. The form of each search address was taken from what is publicly written about the site and has not been tried against it.
 
 ## The place list
 
@@ -72,7 +75,7 @@ These are in the plan but have no manifest yet. Their terms must be confirmed be
 
 - **Live APIs:** Wikidata, Internet Archive, Geni, Digital Public Library of America, Europeana, Trove, DigitalNZ and Papers Past, Gallica.
 - **Data packs:** Open Archives dumps, Reclaim the Records indexes, US Veterans Affairs gravesite data, Commonwealth War Graves data.
-- **Link only:** FamilySearch historical records, FreeBMD, FreeCEN, FreeREG, Ellis Island, JewishGen, IrishGenealogy.ie, Library and Archives Canada, ScotlandsPeople.
+- **Link only:** FreeBMD, FreeCEN, FreeREG, Ellis Island, JewishGen, IrishGenealogy.ie, Library and Archives Canada, ScotlandsPeople.
 
 ## Sources and the optional AI assistant
 

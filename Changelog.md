@@ -4,6 +4,40 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-13
 
+### The record search, attaching results and links to other sites (Phase 3a and 3b)
+
+Commit [`4da03b5`](https://github.com/speedyrulz/rulz-ancestry/commit/4da03b5). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43507641642) passed.
+
+Phase 3 has started with its first two parts. The phase's test, "a search returns results grouped by source, and one click attaches a record as a citation", is met for one source.
+
+Added, part 3a:
+
+- **"Search records" on a person's page.** The window starts with the person's name and years of birth and death, each of which can be changed or emptied. "Search" sends them to [WikiTree](https://www.wikitree.com/). Results come twenty at a time, with a name, the birth, the death and a link that opens the profile in the browser.
+- **A notice before the first search.** It says what is sent, to whom, when, and what is kept. Nothing is sent before you agree, nothing while you type, and nothing in the background.
+- **No search for a person who may be living,** by the same rule as the exports. Profiles that WikiTree marks living or private are not shown.
+- **One HTTP client for every source.** It asks only the address in the source's manifest, over HTTPS, without cookies and without a cache on disk, and never more often than the manifest allows.
+- **A weekly check against WikiTree itself** (`pnpm test:contract`), run by its own workflow and not as part of CI.
+
+Added, part 3b:
+
+- **A citation has a web address and the day it was consulted.** Both are read from and written to GEDCOM files. The address Ancestry writes for a record (a `WWW` line under the citation's `DATA` line) is now shown and opens in the browser.
+- **"Attach as a source" on a result.** One click cites the record for the person: the source is the site, and the citation holds the name and id of the profile, its birth and death as the site gives them, its address and today's date. One Undo takes it back. A tree keeps one source per site.
+- **Links to sites the app never fetches:** [Find a Grave](https://www.findagrave.com) and the record search of [FamilySearch](https://www.familysearch.org). A button opens a search for the same four fields in your own browser. The notice says that the site and the browser's history then hold them, and the app does this for no person who may be living.
+- **The clip form.** "Cite a page you found there" makes a source of a page from your browser: you paste its address, and the app keeps the address and the day. It does not fetch the page.
+
+Decided while building:
+
+- **The page only names a result.** To attach, the page sends the person, the source and the key of the result; the main process cites what it read from the source itself.
+- **A pasted address is checked, not changed.** It must be an http or https address without a user name, spaces or characters that cannot be seen.
+- **The file that builds the links has no way to fetch,** and a test checks that.
+- **The tree file format is at version 9.** An earlier build cannot open a tree once this build has opened it; a copy is put in the backups folder first. Trees imported earlier get their addresses from the lines the tree kept.
+
+Reviewed by two helpers for each part, OpenAI Codex and a Claude Opus subagent. For part 3b six findings were fixed, among them an upgrade that missed a tag written in small letters, a source that was taken for a site because it shared its title, and a date that does not exist emptying a stored date. One was left with a reason. All are listed under "Phase 3a outcome" and "Phase 3b outcome" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+
+Not verified: the search addresses for Find a Grave and FamilySearch follow what is publicly written about each site and were not tried against them, because neither the app nor its build may ask these sites.
+
+Tests: 960 unit tests (856 before) and 37 end-to-end tests (34 before).
+
 ### The life timeline and the map (Phase 2e)
 
 Commit [`556412a`](https://github.com/speedyrulz/rulz-ancestry/commit/556412a). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43443459614) passed.

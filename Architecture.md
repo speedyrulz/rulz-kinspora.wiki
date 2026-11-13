@@ -9,7 +9,7 @@ RulZ Ancestry is a local-first desktop app. There is no server and no account: t
 | `apps/desktop` | The Electron app: main process, preload script, React user interface, end-to-end tests, installer configuration |
 | `packages/core` | Domain logic with no Electron dependency. Today: record ids, date parsing and wording, life-span formatting, the lists of allowed values (sex, name types, event types), reading and writing GEDCOM text, including source records, citation lines, media records and the lines that name a file, chart layout, relationship names, the scoring of possible duplicates, telling the kind of a file from its first bytes, and the folding, wording and ranking of place names. Later: matching against records from outside sources |
 | `packages/db` | The tree database: SQLite access through `better-sqlite3`, schema migrations, typed functions for people, names, families and events, undo and redo, search, backup and restore, GEDCOM and GEDZip import and export, the rule for who may be living, the people a chart needs, the relationship search, the duplicate scan and merging, sources and citations, the media folder with the files attached to records, a reader and writer for zip archives, the places of a tree with their links, and the gazetteer file, which it builds from GeoNames' lists and searches. Also the app database that holds settings and the recent-tree list |
-| `packages/connectors` | One folder per data source, each with a manifest of its limits and terms |
+| `packages/connectors` | One folder per data source, each with a manifest of its limits and terms; the shared HTTP client; the WikiTree search; and the builder of search links for sites the app never fetches |
 | `docs` | The project plan and the access checklist |
 | `.claude` | Settings for Claude Code sessions in this project, and the hook that prompts for a wiki update after a push or merge. Not part of the app |
 
@@ -72,7 +72,7 @@ The end-to-end tests assert the sandbox, the policy and the new-window rule on e
 
 A family tree is one folder holding a SQLite file, `tree.db`, a `backups` folder and, once a file has been added, a `media` folder. The tree file carries its own application id, so the app refuses to open a SQLite file that is not a tree. The code is in `packages/db`. The app creates a tree only in an empty folder, and never creates one as a side effect of opening a folder.
 
-- **Schema version 8** has tables for people, names, families, children, events, sources, citations and media, plus the change log and the search index. Version 2 added `gedcom_record`, which holds the lines kept from an imported file. Version 3 added `not_duplicate`, the pairs the user has marked as different people, and `merged_record`, which says which record each merged record went into. Version 4 added `source`, `citation` and `citation_link`, described under [Sources and citations](#sources-and-citations). Version 5 added `media` and `media_link`, described under [Pictures and documents](#pictures-and-documents). Version 6 added the column `media.origin` and the table `gedcom_media`, and made rows of the media lines of trees imported earlier, described under [Pictures and documents in GEDCOM files](#pictures-and-documents-in-gedcom-files). Version 7 added a `note` column to `person`, `event` and `source`, and filled it in from the kept lines of trees imported earlier (`packages/db/src/gedcom/notes.ts`); the `NOTE` line of a person carries the mark `note` in `gedcom_record`, and the note of an event or a source is read from its own lines on export. Version 8 added `place`, described under [Places and the gazetteer](#places-and-the-gazetteer). The design is in [section 5 of the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#5-data-model).
+- **Schema version 9** has tables for people, names, families, children, events, sources, citations and media, plus the change log and the search index. Version 2 added `gedcom_record`, which holds the lines kept from an imported file. Version 3 added `not_duplicate`, the pairs the user has marked as different people, and `merged_record`, which says which record each merged record went into. Version 4 added `source`, `citation` and `citation_link`, described under [Sources and citations](#sources-and-citations). Version 5 added `media` and `media_link`, described under [Pictures and documents](#pictures-and-documents). Version 6 added the column `media.origin` and the table `gedcom_media`, and made rows of the media lines of trees imported earlier, described under [Pictures and documents in GEDCOM files](#pictures-and-documents-in-gedcom-files). Version 7 added a `note` column to `person`, `event` and `source`, and filled it in from the kept lines of trees imported earlier (`packages/db/src/gedcom/notes.ts`); the `NOTE` line of a person carries the mark `note` in `gedcom_record`, and the note of an event or a source is read from its own lines on export. Version 8 added `place`, described under [Places and the gazetteer](#places-and-the-gazetteer). Version 9 added the web address and the day consulted to `citation` (`url`, `accessed_at`) and the column `source.connector_id`, which marks the one source a tree keeps for a site; it filled the addresses in from the kept lines of trees imported earlier. The design is in [section 5 of the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#5-data-model).
 - **Migrations.** Each schema change is a numbered file in `packages/db/src/schema`. The runner applies the missing ones in order, each in one transaction, and records the version in SQLite's `user_version`. It refuses a file made by a newer version of the app.
 - **Upgrades.** A tree at an earlier version is upgraded when it is opened, and an earlier build can then no longer open it. The app first copies the tree to its backups folder, and does not upgrade it if that copy fails. Nothing is written when the newest backup already holds the same data, which is the usual case, because a tree is backed up when it is closed.
 - **Queries** are hand-written SQL behind typed functions. There is no ORM.
@@ -294,7 +294,25 @@ Every source has a **manifest**, validated when the app starts. It records:
 - the credit line to show beside results, and the terms URL;
 - the date the terms were last checked.
 
-From Phase 3, one shared HTTP client will read these values and enforce them, so a connector cannot exceed what its source permits. See [Data Sources](Data-Sources) for the sources defined so far.
+One shared HTTP client (`packages/connectors/src/http.ts`) reads these values and enforces them, so a connector cannot exceed what its source permits. See [Data Sources](Data-Sources) for the sources defined so far.
+
+### The record search
+
+| File | Role |
+| --- | --- |
+| `packages/core/src/records.ts` | The shapes: what is asked (`PersonQuery`), a page of results, and one result (`ExternalRecord`) |
+| `packages/connectors/src/http.ts` | The client: one address per source, HTTPS, no cookies, the rate limit, the pause a source asks for |
+| `packages/connectors/src/sources/wikitree/search.ts` | The search at WikiTree |
+| `packages/connectors/src/links.ts` | Builds the search address for a site the app never fetches. It does not import the client |
+| `apps/desktop/src/main/records.ts` | The rules: the notice, living people, one search per source at a time, and which results may be attached |
+| `apps/desktop/src/renderer/src/components/records.tsx` | The search window |
+
+- **Nothing is sent without a press,** and never for a person who may be living. The main process decides both, whatever the page asks. The rule is looked at again just before a request goes out.
+- **A session of its own.** The search asks through an Electron session that lives in memory only, so no cookie and no answer reaches the disk.
+- **Everything a source sends is untrusted.** Texts are shown as text and cut short; the link of a result is made by the app and lies on the source's site.
+- **Attaching writes only what the main process read.** The page sends the person, the source and the key of a result. The main process keeps the results it showed since the tree was opened, each with the person it was shown for, and cites one of those: its address must be https and on the site of the source.
+- **A search link opened in the browser counts as sending.** It needs the notice agreed and is refused for a person who may be living. Only an https address is handed to the browser.
+- **The address in GEDCOM** is the first `WWW` line under a citation's `DATA` line (`_WWW` in a new line of a 7.0 file), and the day is a line `_RULZ_ACCESSED`. An untouched import exports line for line.
 
 ## Build and packaging
 
