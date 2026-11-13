@@ -5,7 +5,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | Phase | Scope | Done when | Status |
 | --- | --- | --- | --- |
 | 0. Foundations | Repository, monorepo, CI, packaging, data-source manifests, access checklist | An installer builds and the packaged app opens a window | **Done** 2026-11-11 |
-| 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **Built; one check open.** Parts 1a to 1d done 2026-11-11. The test is met on a file written in Ancestry's style. The phase is not closed until a real export from Ancestry has been tried |
+| 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **Built; one check open.** Parts 1a to 1d done 2026-11-11. The test is met on a file written in Ancestry's style. A real export from Ancestry of 162 people was tried on 2026-11-13 and round-trips with no differences; a large real export has not been tried |
 | 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **In progress.** Parts 2a, 2b and 2c done 2026-11-12; two parts to go. The test is met for a scan added in the app |
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | Planned |
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | Planned |
@@ -60,7 +60,7 @@ Changed from earlier parts:
 
 Not done in part 2c:
 
-- **No real export from any program has been tried,** and here it matters most. How Ancestry, Family Tree Maker, RootsMagic, Gramps and the others write media was taken from the two standards and from memory of such files. The sample in Ancestry's style has one media record. A file that names its pictures in a way not thought of keeps those lines as written, which loses nothing, but shows no picture.
+- **One real export has been tried since (2026-11-13), from Ancestry;** see the Changelog for what it showed. Before that none had been, and here it matters most. How Ancestry, Family Tree Maker, RootsMagic, Gramps and the others write media was taken from the two standards and from memory of such files. The sample in Ancestry's style has one media record. A file that names its pictures in a way not thought of keeps those lines as written, which loses nothing, but shows no picture.
 - **No GEDZip file made by another program was read.** The archives in the tests were written by this app, and one by Windows' own zip tool.
 - **Archives over 4 GB are neither read nor written** (the ZIP64 format), nor are more than 65,534 files in one archive. The export stops when it reaches the limit, says so, and leaves no half-written file behind. A larger tree can still be copied as a folder.
 - **A file is found by its name only.** A picture that was renamed since the GEDCOM file was written is not found. There is no way yet to pick between two files of one name, other than choosing the file for each entry by hand.
@@ -348,6 +348,6 @@ Nothing in Phases 1 and 2 depends on any of these. Parts 2d and 2e wait on two d
 | Open source or private | Public on GitHub under the MIT license (2026-11-11) |
 | Apply to FamilySearch | Applied (2026-11-11) |
 | AI assistant routes | Route A first, then C; B only if Anthropic confirms it (2026-11-11) |
-| Region priority, which sets the order connectors are built | Open. Default: United States, then Netherlands, United Kingdom and Ireland, Australia and New Zealand |
-| Whether the GeoNames place list is shipped with the app or downloaded by the user | Open. Its licence terms are still to be confirmed. Needed for part 2d |
+| Region priority, which sets the order connectors are built | The default stands (2026-11-13): United States, then Netherlands, United Kingdom and Ireland, Australia and New Zealand |
+| Whether the GeoNames place list is shipped with the app or downloaded by the user | Downloaded by the user on first use (2026-11-13). Its licence terms are to be confirmed when the download is built |
 | Where map tiles come from | Open. Free tile servers limit how an app may use them. Needed for part 2e |

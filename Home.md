@@ -2,7 +2,7 @@
 
 A Windows desktop app for building a family tree and researching it with free data sources. Everything is stored on your own PC. There is no account, no subscription and no server.
 
-> **Status: early development. Phase 1 is built with one check open, and Phase 2 has started.** You can create a family tree, add and edit people with their names, events, parents, partners and children, search the tree by name, and undo or redo every change. The app backs the tree up when it closes. You can bring in a tree from Ancestry or another program as a GEDCOM file, and write a tree out as one. You can draw four kinds of chart, ask how two people are related, and find and merge people who were entered twice. Since 2026-11-12 you can record the sources a tree rests on and say which names and events each one supports, and you can attach pictures and documents to people, events, families, citations and sources and look at a picture at full size. The pictures and documents a GEDCOM file names are read and written, and a GEDZip file takes the files themselves along. The open check of Phase 1 is to try the import on a real export from Ancestry. Notes and places (part 2d) are next. There is no record search yet. See the [Roadmap](Roadmap).
+> **Status: early development. Phase 1 is built with one check open, and Phase 2 has started.** You can create a family tree, add and edit people with their names, events, parents, partners and children, search the tree by name, and undo or redo every change. The app backs the tree up when it closes. You can bring in a tree from Ancestry or another program as a GEDCOM file, and write a tree out as one. You can draw four kinds of chart, ask how two people are related, and find and merge people who were entered twice. Since 2026-11-12 you can record the sources a tree rests on and say which names and events each one supports, and you can attach pictures and documents to people, events, families, citations and sources and look at a picture at full size. The pictures and documents a GEDCOM file names are read and written, and a GEDZip file takes the files themselves along. A real export from Ancestry was tried on 2026-11-13: 162 people, imported with nothing to report and written out again line for line. A large real export has not been tried. Notes and places (part 2d) are next. There is no record search yet. See the [Roadmap](Roadmap).
 
 ## What it is for
 
@@ -44,7 +44,7 @@ GEDCOM is the file format family tree programs use to pass a tree to one another
 - **A GEDCOM file names pictures and documents; it does not hold them.** After an import the app shows each one where the file attaches it, marked "Not in the tree", until you give it the file. See [Pictures and documents in GEDCOM files](#pictures-and-documents-in-gedcom-files).
 - **A GEDZip file holds the files too.** It is a zip file with a GEDCOM file and the files it names. The import takes its pictures into the tree, and the export can write one.
 
-The import has been tested on files written the way Ancestry writes its exports, including one with 10,000 people. It has not yet been tried on a real export from Ancestry or any other program.
+The import has been tested on files written the way Ancestry writes its exports, including one with 10,000 people. One real export from Ancestry (162 people) has been tried, and came back out line for line. No export from another program has been tried.
 
 ## Charts, relationships and duplicates
 
@@ -91,7 +91,7 @@ A file already in the tree can be attached to something else only by choosing th
 ## Pictures and documents in GEDCOM files
 
 - **What an import shows.** Every picture and document the file names appears on the person's page, under its citation and in "Media", with the title and note the file gave it. Until the tree has the file itself, its tile says "Not in the tree" and the viewer shows the path or web address from the imported file.
-- **"Find the files in a folder"** under "Media" looks in a folder you pick, and in the folders inside it, for the missing files by name. It takes a copy of each one it finds and says how many it found. One Undo takes them all out again.
+- **"Find the files in a folder"** under "Media" looks in a folder you pick, and in the folders inside it, for the missing files by name. It takes a copy of each one it finds and says how many it found. One Undo takes them all out again. A tree exported from Ancestry gives no file names, so this finds nothing for it; use "Choose the file" for each picture.
 - **"Choose the file"** in the viewer does the same for one file.
 - **The app opens no path a GEDCOM file gives.** It only shows the path. A file comes into the tree from a GEDZip file you imported, or from a file or folder you pick in the Windows dialog.
 - **Nothing is downloaded.** A picture named by a web address, as Ancestry's exports do, is shown as a link that opens in your browser. Save the picture yourself, then find or choose it.
@@ -104,7 +104,7 @@ Limits:
 - **Files are found by name only.** A picture renamed since the GEDCOM file was written is not found. When two files of one name fit equally well, neither is taken; choose the file by hand.
 - **Zip files over 4 GB, or with more than 65,534 files, are not read or written.** A larger tree can still be copied as a folder.
 - **One file can be two entries** when an imported file lists the same picture in two records. A file added in the app is always one entry.
-- **No real export has been tried.** How other programs write pictures into a GEDCOM file was taken from the two standards. No GEDZip file made by another program has been read either. A file that names its pictures in an unexpected way loses nothing, but shows no picture.
+- **One real export has been tried,** from Ancestry. It names no file for any picture, and its descriptions of pictures are kept but not shown. How other programs write pictures into a GEDCOM file was taken from the two standards. No GEDZip file made by another program has been read either. A file that names its pictures in an unexpected way loses nothing, but shows no picture.
 
 ## Pages
 

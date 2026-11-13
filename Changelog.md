@@ -2,6 +2,44 @@
 
 Newest first. An entry is added after every push or merge to `main`.
 
+## 2026-11-13
+
+### The first real export from Ancestry, and a fix for its empty file lines
+
+Commit [`06e40b8`](https://github.com/speedyrulz/rulz-ancestry/commit/06e40b8). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43370699884) passed.
+
+A real export from Ancestry was tried for the first time: export version 2025.08, GEDCOM 5.5.1, 162 people, 48 families, 90 sources, 79 media records, 10,038 lines. The file is not in the repository.
+
+Result:
+
+- It imports in 0.3 seconds with nothing to report: 711 events, 687 citations with 1,378 links, 79 pictures and documents.
+- After the fix below it exports with every line after the header the same.
+
+Fixed:
+
+- **Ancestry writes `1 FILE` with no value in every media record.** The export took the empty value to mean a file added in the app and wrote a path of its own making, which changed one line per record and named files that do not exist. The export now leaves the FILE line of every record that came from an imported file as written, unless the file goes along in a GEDZip file. One new unit test, in the shape of Ancestry's records (681 unit tests).
+
+What the file showed, for later parts:
+
+- **"Find the files in a folder" finds nothing for a tree from Ancestry,** because the file gives no file name to look for. "Choose the file" works, one picture at a time. Matching by title, or by the size and dimensions the record states, is not built.
+- Ancestry's description of a picture (`_DSCR`), its date and its place are kept as written and not shown.
+- The mark of a person's main picture (`_PRIM`) and its cropping (`_CROP`) are kept as written and not used.
+- The tree has no note on a person, an event or a family. The only notes are on source records.
+- A marriage or a divorce written under a person, not a family, is kept as written and shows as GEDCOM text.
+- Some citations carry the web address of the record (`DATA` with `WWW`), which the citation form has no field for.
+- Places are plain text of one to five parts separated by commas.
+- The file ends its lines with a line feed alone, and 16 values have a carriage return in them, which the export does not write.
+
+Decided by the owner:
+
+- The GeoNames place list is downloaded by the user on first use, not shipped with the app.
+- The default region priority stands: United States, then Netherlands, United Kingdom and Ireland, Australia and New Zealand.
+
+Not done:
+
+- One file was tried. A large real tree, a tree with living people marked private, and an export from any other program have not been.
+- The end-to-end tests were not run locally before the push; the CI run covers them.
+
 ## 2026-11-12
 
 ### Pictures and documents in GEDCOM files, and GEDZip (Phase 2c)
