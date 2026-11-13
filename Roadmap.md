@@ -7,7 +7,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 0. Foundations | Repository, monorepo, CI, packaging, data-source manifests, access checklist | An installer builds and the packaged app opens a window | **Done** 2026-11-11 |
 | 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **Built; one check open.** Parts 1a to 1d done 2026-11-11. The test is met on a file written in Ancestry's style. A real export from Ancestry of 162 people was tried on 2026-11-13 and round-trips with no differences; a large real export has not been tried |
 | 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **Done.** Parts 2a, 2b and 2c on 2026-11-12, parts 2d and 2e on 2026-11-13. The test is met for a scan added in the app |
-| 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | **In progress:** parts 3a and 3b of five are done |
+| 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | **In progress:** parts 3a, 3b and 3c of five are done |
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | Planned |
 | 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | Planned |
 | 5. Data packs and more sources | Pack manager, 1950 US census name index, Open Archives dumps; Geni, regional newspapers | Packs install, search offline and uninstall cleanly | Planned |
@@ -20,7 +20,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | --- | --- | --- |
 | 3a | The HTTP client, the search for a person at WikiTree, the search window, and a weekly check against WikiTree itself | **Done** 2026-11-13 |
 | 3b | Attaching a result as a citation (a web address and the day consulted on a citation), the clip form, and links to sites the app never fetches | **Done** 2026-11-13 |
-| 3c | Library of Congress and Internet Archive: search by text, results that are not people | Planned |
+| 3c | Library of Congress and Internet Archive: search by text, results that are not people | **Done** 2026-11-14 |
 | 3d | Open Archives and Wikidata | Planned |
 | 3e | The US National Archives catalog: the user's own key and its monthly quota | Planned |
 
@@ -35,7 +35,19 @@ The phase's test is met for one source by parts 3a and 3b. Sources that need a k
 - **A search at Find a Grave or FamilySearch opened in the browser,** and a form that cites a page by its pasted address. The app fetches neither.
 - 960 unit tests and 37 end-to-end tests.
 
-Limits: WikiTree is the only source searched; a result is cited for the person as a whole and its facts are not taken over into the tree; the search addresses of the two link-only sites were not tried against the sites; two sources cannot be merged. The full list is under "Phase 3a outcome" and "Phase 3b outcome" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+### What part 3c delivered
+
+- **A form for words,** "Newspapers and books", beside the form for a person.
+- **The Library of Congress** searched in the text of its newspaper pages, by words, years of printing and state.
+- **The Internet Archive** searched in the titles, authors and descriptions of its books, by words.
+- **Texts as results:** a page of a newspaper or a book attaches as a source with one click.
+- **Pauses that outlast the app,** and a pause when a service answers with a web page that asks whether one is a robot.
+- **A numbered notice** that says what each service is sent.
+- 1005 unit tests and 38 end-to-end tests.
+
+Limits of part 3c: no search inside the text of books; a result does not say where on a newspaper page the words stand; the state is the only place a search can be kept to.
+
+Limits of parts 3a and 3b: WikiTree is the only source searched for people; a result is cited for the person as a whole and its facts are not taken over into the tree; the search addresses of the two link-only sites were not tried against the sites; two sources cannot be merged. The full list is under "Phase 3a outcome" and "Phase 3b outcome" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
 
 ## Phase 2 in parts
 

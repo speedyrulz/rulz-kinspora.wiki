@@ -302,12 +302,19 @@ One shared HTTP client (`packages/connectors/src/http.ts`) reads these values an
 | --- | --- |
 | `packages/core/src/records.ts` | The shapes: what is asked (`PersonQuery`), a page of results, and one result (`ExternalRecord`) |
 | `packages/connectors/src/http.ts` | The client: one address per source, HTTPS, no cookies, the rate limit, the pause a source asks for |
-| `packages/connectors/src/sources/wikitree/search.ts` | The search at WikiTree |
+| `packages/connectors/src/sources/wikitree/search.ts` | The search for a person at WikiTree |
+| `packages/connectors/src/sources/loc/search.ts` | The search for words in the newspaper pages of the Library of Congress |
+| `packages/connectors/src/sources/internet-archive/search.ts` | The search for words in what is written about the books of the Internet Archive |
 | `packages/connectors/src/links.ts` | Builds the search address for a site the app never fetches. It does not import the client |
 | `apps/desktop/src/main/records.ts` | The rules: the notice, living people, one search per source at a time, and which results may be attached |
 | `apps/desktop/src/renderer/src/components/records.tsx` | The search window |
 
 - **Nothing is sent without a press,** and never for a person who may be living. The main process decides both, whatever the page asks. The rule is looked at again just before a request goes out.
+- **Two kinds of search.** A connector offers `searchPersons`, `searchTexts`, or both, and a result is a person or a text. The rules are the same for both kinds and are kept in one place (`#search` in `main/records.ts`).
+- **The form and the notice say what each source is sent,** from one list in the main process (`ASKS`). A source that is not in the list is not offered.
+- **The notice has a number.** An agreement to an earlier wording does not count.
+- **What the client knows about a host outlasts the app:** until when it must be left alone, and when it was last asked. It is kept with the app's settings and is not trusted when read: a pause ends a day from now at the latest. A source that names its own pause is left alone for that long when it answers "too many requests", "forbidden", or with a web page in place of an answer.
+- **Nothing typed is a command to a source.** Quotes, brackets and the other signs of a query language are taken out before words are sent.
 - **A session of its own.** The search asks through an Electron session that lives in memory only, so no cookie and no answer reaches the disk.
 - **Everything a source sends is untrusted.** Texts are shown as text and cut short; the link of a result is made by the app and lies on the source's site.
 - **Attaching writes only what the main process read.** The page sends the person, the source and the key of a result. The main process keeps the results it showed since the tree was opened, each with the person it was shown for, and cites one of those: its address must be https and on the site of the source.

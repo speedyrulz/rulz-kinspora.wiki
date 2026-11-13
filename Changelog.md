@@ -2,6 +2,34 @@
 
 Newest first. An entry is added after every push or merge to `main`.
 
+## 2026-11-14
+
+### Newspapers and books, searched for words (Phase 3c)
+
+Commit [`7dfe391`](https://github.com/speedyrulz/rulz-ancestry/commit/7dfe391). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43527326778) passed.
+
+Added:
+
+- **A second form in the search window, "Newspapers and books".** It asks for words, whether they must stand together, the years of printing and a state of the United States. It starts with the person's name as a phrase, from the year of their birth to the year after their death.
+- **The newspapers of the Library of Congress** ([Chronicling America](https://www.loc.gov/collections/chronicling-america/)) are searched in the text of their pages. A result is one page of a newspaper, with its date.
+- **The books of the [Internet Archive](https://archive.org/)** are searched in their titles, authors and descriptions, not inside them. The Archive is sent the words only.
+- **A page or a book attaches as a source with one click,** like a WikiTree result: the citation holds the title, who made it and when it was printed, the address and today's date.
+- **The form says which service is sent what,** and so does the notice. The notice now has a number: whoever agreed to its earlier wording is shown it again before anything is sent.
+- **A service that asks to be left alone is left alone, also after the app is closed and opened again.** The Library of Congress shuts a program out for an hour when it is asked too often. The app keeps the times it asked each service, and not what it asked.
+
+Decided while building:
+
+- **A result is found by its words alone.** Whether a text is about the person is for the user to read. The Library does not say where on a page the words stand, so no excerpt is shown.
+- **No search inside the text of books.** The Archive documents no API for it; its website uses one it marks as beta, and the app does not.
+- **Nothing typed can be a command to a service's search:** quotes, brackets and the like are taken out before the words are sent.
+- **The Internet Archive's limit is the project's own,** 30 requests a minute; the Archive publishes none.
+
+Reviewed by two helpers, OpenAI Codex and a Claude Opus subagent. Eight findings were fixed, among them "More results" asking for the same page for ever after a short page, a damaged setting that could keep a source shut for good, and a "forbidden" answer that did not pause the source. One was left with a reason. All are listed under "Phase 3c outcome" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+
+Not verified: the Internet Archive's Terms of Use could not be read by the tools used; the project owner should read them.
+
+Tests: 1005 unit tests (960 before) and 38 end-to-end tests (37 before). The three checks against the services themselves passed.
+
 ## 2026-11-13
 
 ### The timed import test runs after the other unit tests

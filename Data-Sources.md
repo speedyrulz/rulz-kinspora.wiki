@@ -20,14 +20,15 @@ No free source lets an outside app search a record collection the size of Ancest
 
 ## Sources defined so far
 
-Each has a manifest in [`packages/connectors/src/sources`](https://github.com/speedyrulz/rulz-ancestry/tree/main/packages/connectors/src/sources). The terms below were checked against each source's own pages on 2026-11-11. Since 2026-11-13 the app searches WikiTree; no other connector fetches data yet.
+Each has a manifest in [`packages/connectors/src/sources`](https://github.com/speedyrulz/rulz-ancestry/tree/main/packages/connectors/src/sources). The terms below were checked against each source's own pages on 2026-11-11. The app searches WikiTree (since 2026-11-13), the Library of Congress and the Internet Archive (since 2026-11-14); no other connector fetches data yet.
 
 ### Live APIs
 
 | Source | Provides | Access | Limit |
 | --- | --- | --- | --- |
 | [WikiTree](https://www.wikitree.com) | Collaborative family-tree profiles, ancestors, descendants | No key. Read-only; edits go through the website | 200 requests per minute |
-| [Library of Congress](https://www.loc.gov), including Chronicling America | Full-text US newspapers, maps, photographs | No key | 20 requests per minute; a one-hour block if exceeded |
+| [Library of Congress](https://www.loc.gov), including Chronicling America | Full-text US newspapers, maps, photographs. Built: the search of newspaper pages | No key | 20 requests per minute; a one-hour block if exceeded |
+| [Internet Archive](https://archive.org) | Books and other texts: family and county histories, directories. Built: a search of titles, authors and descriptions, not of the text inside | No key | None published; the app limits itself to 30 requests per minute |
 | [US National Archives Catalog](https://catalog.archives.gov) | Military, immigration and naturalization record descriptions and scans | Free key requested by email; each user supplies their own | 10,000 queries per month per key |
 | [Open Archives](https://www.openarchieven.nl) | Dutch and Belgian civil and church records | No key | 4 requests per second |
 There is no connector for the FamilySearch Family Tree. It was planned as an optional one; the project's application of 2026-11-11 was answered on 2026-11-13 without access, and the connector was dropped. FamilySearch is reached only through the link below.
@@ -71,7 +72,7 @@ Neither is a connector, and neither has a manifest: nothing is searched at GeoNa
 
 These are in the plan but have no manifest yet. Their terms must be confirmed before a connector is built.
 
-- **Live APIs:** Wikidata, Internet Archive, Geni, Digital Public Library of America, Europeana, Trove, DigitalNZ and Papers Past, Gallica.
+- **Live APIs:** Wikidata, Geni, Digital Public Library of America, Europeana, Trove, DigitalNZ and Papers Past, Gallica.
 - **Data packs:** Open Archives dumps, Reclaim the Records indexes, US Veterans Affairs gravesite data, Commonwealth War Graves data.
 - **Link only:** FreeBMD, FreeCEN, FreeREG, Ellis Island, JewishGen, IrishGenealogy.ie, Library and Archives Canada, ScotlandsPeople.
 
