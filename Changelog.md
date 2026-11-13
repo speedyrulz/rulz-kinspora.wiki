@@ -4,6 +4,16 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-13
 
+### The timed import test runs after the other unit tests
+
+Commit [`91a7ad8`](https://github.com/speedyrulz/rulz-ancestry/commit/91a7ad8). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43515475263) passed.
+
+- **What went wrong.** The test that a 10,000-person file imports in under 10 seconds ran alongside every other test file. On a busy machine the import took about 11 seconds and the test failed, while alone it takes about 4.
+- **What changed.** Test files with a time limit are listed under `TIMED` in `vitest.config.ts`. `pnpm test` runs them after all the others, one at a time. The limit is still 10 seconds, and the test itself is unchanged.
+- **Checked:** the whole suite of 960 tests passed four times in a row on the machine where it had failed three times in a row.
+
+The app itself is unchanged.
+
 ### The FamilySearch Family Tree connector is dropped
 
 Commit [`cc50f86`](https://github.com/speedyrulz/rulz-ancestry/commit/cc50f86). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43510175998) passed.
