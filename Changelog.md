@@ -4,6 +4,39 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-13
 
+### Notes on people, events and sources (Phase 2d, first half)
+
+Commit [`bc9dbe2`](https://github.com/speedyrulz/rulz-ancestry/commit/bc9dbe2). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43421870245) passed.
+
+Part 2d is built in two halves. Notes came first, because the real export tried earlier today has its notes on source records, and because places wait on a download that has to be designed.
+
+Added:
+
+- **A note on a person, an event and a source.** A person's page has a "Note" section that shows the note with its lines as typed, and a form to add or change it. The event form and the source form each have a "Note" box, and an event's note shows under its details. A citation and a picture already had a note.
+- **GEDCOM both ways.** The first `NOTE` line that holds its own text, under a person record, an event or a source record, is read as that note and written back. An untouched import still exports line for line. An edited note changes its own lines only.
+- **Trees imported earlier are upgraded.** The tree file format is at version 7. The upgrade fills the notes in from the lines the tree kept, and a test compares the result with a fresh import of the same file. An earlier build cannot open a tree once this build has opened it; a copy is put in the backups folder first.
+- **A merge keeps both notes.** The person who is left keeps their own note, or takes the other's when they have none. A second note from an imported file stays as a line kept as written. Two notes typed in the app are joined with an empty line between.
+
+Found by an independent review of the change, and fixed, each with a test:
+
+- Merging two people dropped the lines that stood under the second person's note, such as a source.
+- Undo after the upgrade brought back an event or a source without its note, when it had been deleted before the upgrade. The upgrade now writes the note into the change log too.
+- The upgrade skipped the notes of the events of a record that had been merged into another.
+
+Tried on the real export from Ancestry: 85 source notes became fields, and the file still exports with no line changed.
+
+Tests: 709 unit tests (was 681) and 33 end-to-end tests (was 32).
+
+Not done:
+
+- **Places,** the second half of part 2d: the place table, the download of the GeoNames place list, and suggestions while typing.
+- **One note per thing.** A second note, and a note record that several things share, stay kept as written.
+- A family and a name have no note field. A family's note stays kept and is shown nowhere.
+- Clearing a note takes away the lines that stood under it in the file.
+- Notes are not in the search.
+- A note whose whole text looks like a pointer (`@X1@`) reads back as a pointer.
+- The upgrade was tested on trees built by the tests, not on a file saved by the earlier build. The new fields were looked at in light colours only.
+
 ### The first real export from Ancestry, and a fix for its empty file lines
 
 Commit [`06e40b8`](https://github.com/speedyrulz/rulz-ancestry/commit/06e40b8). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43370699884) passed.

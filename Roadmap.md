@@ -6,7 +6,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | --- | --- | --- | --- |
 | 0. Foundations | Repository, monorepo, CI, packaging, data-source manifests, access checklist | An installer builds and the packaged app opens a window | **Done** 2026-11-11 |
 | 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **Built; one check open.** Parts 1a to 1d done 2026-11-11. The test is met on a file written in Ancestry's style. A real export from Ancestry of 162 people was tried on 2026-11-13 and round-trips with no differences; a large real export has not been tried |
-| 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **In progress.** Parts 2a, 2b and 2c done 2026-11-12; two parts to go. The test is met for a scan added in the app |
+| 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **In progress.** Parts 2a, 2b and 2c done 2026-11-12, and the notes half of part 2d on 2026-11-13; places and part 2e to go. The test is met for a scan added in the app |
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | Planned |
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | Planned |
 | 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | Planned |
@@ -21,12 +21,24 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 2a | Sources and citations: the screens to add, cite, edit and remove them, GEDCOM both ways, and the upgrade of trees imported earlier | **Done** 2026-11-12 |
 | 2b | Pictures and documents: a store inside the tree folder, attaching a file to a person, a family, an event, a citation or a source, and a viewer with zoom | **Done** 2026-11-12 |
 | 2c | Pictures and documents in GEDCOM files: reading media records and the lines that point at them, writing both, the upgrade of trees imported earlier, GEDZip files | **Done** 2026-11-12 |
-| 2d | Notes and places: notes as fields, a place table, the gazetteer and place suggestions while typing | Next |
+| 2d | Notes and places: notes as fields, a place table, the gazetteer and place suggestions while typing | **Notes done** 2026-11-13; places next |
 | 2e | A map of a person's events, and the life timeline | Planned |
 
-The phase's test, "a scanned record can be attached, cited and viewed at full zoom", is met by parts 2a and 2b for a scan added in the app. Two open decisions affect parts 2d and 2e; see [Decisions](#decisions).
+The phase's test, "a scanned record can be attached, cited and viewed at full zoom", is met by parts 2a and 2b for a scan added in the app. One open decision, where map tiles come from, affects part 2e; see [Decisions](#decisions).
 
 Part 2b was first planned to include GEDCOM media records and GEDZip files. They became part 2c, so the phase has five parts instead of four. The store, the screens and the viewer are useful on their own. Reading media records needed the same three things together as sources did: an import, an upgrade for trees imported earlier, and a test that the two agree.
+
+### What part 2d has delivered so far: notes
+
+- **A note on a person, an event and a source,** each with a form. A person's note has its own section on the person's page; an event's note shows under its details.
+- **GEDCOM.** The first `NOTE` line with its own text under a person, an event or a source is that note, read and written. An untouched import still exports line for line.
+- **The tree file format is at version 7.** Trees imported earlier get their notes from the lines they kept. An earlier build cannot open a tree once this build has opened it. A copy is put in the backups folder first.
+- **A merge keeps both notes:** one as the note, and the other joined to it or kept as written.
+- 709 unit tests and 33 end-to-end tests.
+
+Limits: one note per thing; a family and a name have no note field; notes are not in the search. The full list is under "Phase 2d outcome: notes" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+
+Still to do in part 2d: the place table, the download of the GeoNames place list on first use, and place suggestions while typing.
 
 ### What part 2c delivered
 
@@ -338,7 +350,7 @@ Not done in Phase 0:
 | Keys for Geni, DPLA, Europeana, Trove, DigitalNZ | Not yet requested; terms still to confirm | Phase 5 |
 | Microsoft Store developer account | Not yet registered | Phase 6 |
 
-Nothing in Phases 1 and 2 depends on any of these. Parts 2d and 2e wait on two decisions of the project owner, listed below.
+Nothing in Phases 1 and 2 depends on any of these. Part 2e waits on one decision of the project owner, listed below.
 
 ## Decisions
 
