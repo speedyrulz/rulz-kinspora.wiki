@@ -16,7 +16,7 @@ If a site has no API and its terms bar automated access, it is link-only. There 
 
 ## The limit this creates
 
-No free source lets an outside app search a record collection the size of Ancestry's. FamilySearch holds the largest free collection, but its API does not let outside apps search or display historical records. For US census records from 1790 to 1930 and for most vital records, the app can only link to FamilySearch's own website.
+No free source lets an outside app search a record collection the size of Ancestry's. FamilySearch holds the largest free collection, but its API does not let outside apps search or display historical records, and FamilySearch gives access to that API only to businesses that market applications they alone own. This project applied and was given none (2026-11-13). For US census records from 1790 to 1930 and for most vital records, the app can only link to FamilySearch's own website.
 
 ## Sources defined so far
 
@@ -30,9 +30,7 @@ Each has a manifest in [`packages/connectors/src/sources`](https://github.com/sp
 | [Library of Congress](https://www.loc.gov), including Chronicling America | Full-text US newspapers, maps, photographs | No key | 20 requests per minute; a one-hour block if exceeded |
 | [US National Archives Catalog](https://catalog.archives.gov) | Military, immigration and naturalization record descriptions and scans | Free key requested by email; each user supplies their own | 10,000 queries per month per key |
 | [Open Archives](https://www.openarchieven.nl) | Dutch and Belgian civil and church records | No key | 4 requests per second |
-| [FamilySearch](https://www.familysearch.org) Family Tree | Shared tree: persons, relatives, sources, match summaries | OAuth sign-in. Production use needs FamilySearch's approval. **Optional** | Not published; the app limits itself to 1 request per second |
-
-FamilySearch conditions the app must follow: no searching or displaying historical records, no data kept after the session ends, sign-in through the system browser, and no FamilySearch pages shown inside a frame. The project's application was submitted on 2026-11-11.
+There is no connector for the FamilySearch Family Tree. It was planned as an optional one; the project's application of 2026-11-11 was answered on 2026-11-13 without access, and the connector was dropped. FamilySearch is reached only through the link below.
 
 ### Data packs
 
@@ -81,7 +79,7 @@ These are in the plan but have no manifest yet. Their terms must be confirmed be
 
 The planned AI assistant (Phase 4b) searches through the same connectors, under the same rate limits and quotas. It cannot fetch a website itself, and link-only sources stay link-only.
 
-A source's record text is sent to the AI only if that source's terms allow it. Each manifest will gain a field, `mayShareWithAi`, which stays false until the source's terms have been checked. FamilySearch stays false unless its terms allow it.
+A source's record text is sent to the AI only if that source's terms allow it. Each manifest will gain a field, `mayShareWithAi`, which stays false until the source's terms have been checked.
 
 ## How results will be treated
 

@@ -10,7 +10,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | **In progress:** parts 3a and 3b of five are done |
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | Planned |
 | 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | Planned |
-| 5. Data packs and more sources | Pack manager, 1950 US census name index, Open Archives dumps; Geni, regional newspapers, FamilySearch if approved | Packs install, search offline and uninstall cleanly | Planned |
+| 5. Data packs and more sources | Pack manager, 1950 US census name index, Open Archives dumps; Geni, regional newspapers | Packs install, search offline and uninstall cleanly | Planned |
 | 6. Release | Reports, accessibility, app icon, auto-update, MSIX package, Microsoft Store submission, user documentation | Installable from the Microsoft Store and GitHub Releases | Planned |
 | 7. DNA and extras | Local analysis of raw DNA files; transcription of record images, locally or through the AI assistant | Open-ended | Later |
 
@@ -383,8 +383,8 @@ Not done in Phase 0:
 
 | Item | State | Needed for |
 | --- | --- | --- |
-| FamilySearch developer application | Submitted 2026-11-11, awaiting a response | The optional FamilySearch connector in Phase 5 |
-| US National Archives Catalog API key | Not yet requested | Phase 3 |
+| FamilySearch developer application | Submitted 2026-11-11. Answered 2026-11-13: no access for an open-source project | Nothing: the connector is dropped |
+| US National Archives Catalog API key | The project owner has one since 2026-11-13 | Part 3e of Phase 3 |
 | Anthropic's confirmation that this app may start the user's own Claude Code | Not yet asked | Route B of the AI assistant only (Phase 4b) |
 | Each source's terms on sending its record text to an AI service | Not yet checked | Phase 4b |
 | Keys for Geni, DPLA, Europeana, Trove, DigitalNZ | Not yet requested; terms still to confirm | Phase 5 |
@@ -398,7 +398,7 @@ Nothing in Phases 1 and 2 depends on any of these.
 | --- | --- |
 | Stack | Electron, TypeScript, React, SQLite |
 | Open source or private | Public on GitHub under the MIT license (2026-11-11) |
-| Apply to FamilySearch | Applied (2026-11-11) |
+| Apply to FamilySearch | Applied (2026-11-11). No access was given, and the Family Tree connector was dropped (2026-11-13) |
 | AI assistant routes | Route A first, then C; B only if Anthropic confirms it (2026-11-11) |
 | Region priority, which sets the order connectors are built | The default stands (2026-11-13): United States, then Netherlands, United Kingdom and Ireland, Australia and New Zealand |
 | Whether the GeoNames place list is shipped with the app or downloaded by the user | Downloaded by the user on first use (2026-11-13), and built that way the same day. Its licence is CC BY 4.0, confirmed from GeoNames' own readme |

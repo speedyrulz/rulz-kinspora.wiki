@@ -4,6 +4,17 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-13
 
+### The FamilySearch Family Tree connector is dropped
+
+Commit [`cc50f86`](https://github.com/speedyrulz/rulz-ancestry/commit/cc50f86). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43510175998) passed.
+
+- **FamilySearch answered the project's application on 2026-11-13 without access.** It limits its API to businesses and developers who build and market applications that they alone own, and does not offer it to open-source or personal projects. This project is open source and free.
+- **The connector is dropped from the plan,** by the project owner's decision the same day, and its manifest is removed. The app now knows eight sources: four live, two downloadable and two link-only.
+- **What stays:** the button that opens FamilySearch's record search in your own browser, and the form that cites a page you find there. The app fetches nothing from FamilySearch.
+- **The project owner has a key for the US National Archives catalog** since 2026-11-13. It is kept outside the repository. Part 3e builds the search that uses it; every user of the app enters their own key.
+
+No behaviour of the app changes with this commit, apart from the count of sources on the start screen.
+
 ### The record search, attaching results and links to other sites (Phase 3a and 3b)
 
 Commit [`4da03b5`](https://github.com/speedyrulz/rulz-ancestry/commit/4da03b5). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43507641642) passed.
