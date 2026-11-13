@@ -2,7 +2,7 @@
 
 A Windows desktop app for building a family tree and researching it with free data sources. Everything is stored on your own PC. There is no account, no subscription and no server.
 
-> **Status: early development. Phase 1 is built with one check open, and Phase 2 has started.** You can create a family tree, add and edit people with their names, events, parents, partners and children, search the tree by name, and undo or redo every change. The app backs the tree up when it closes. You can bring in a tree from Ancestry or another program as a GEDCOM file, and write a tree out as one. You can draw four kinds of chart, ask how two people are related, and find and merge people who were entered twice. Since 2026-11-12 you can record the sources a tree rests on and say which names and events each one supports, and you can attach pictures and documents to people, events, families, citations and sources and look at a picture at full size. The pictures and documents a GEDCOM file names are read and written, and a GEDZip file takes the files themselves along. A real export from Ancestry was tried on 2026-11-13: 162 people, imported with nothing to report and written out again line for line. A large real export has not been tried. Since 2026-11-13 a person, an event and a source can each carry a note, and the notes of a GEDCOM file are read and written. Since later that day the app offers places while you type, and can link each place of a tree to where it lies on the map, from a list of the world's places that it downloads when you ask. A map and a timeline (part 2e) are next. There is no record search yet. See the [Roadmap](Roadmap).
+> **Status: early development. Phase 1 is built with one check open, and Phase 2 is complete.** You can create a family tree, add and edit people with their names, events, parents, partners and children, search the tree by name, and undo or redo every change. The app backs the tree up when it closes. You can bring in a tree from Ancestry or another program as a GEDCOM file, and write a tree out as one. You can draw four kinds of chart, ask how two people are related, and find and merge people who were entered twice. Since 2026-11-12 you can record the sources a tree rests on and say which names and events each one supports, and you can attach pictures and documents to people, events, families, citations and sources and look at a picture at full size. The pictures and documents a GEDCOM file names are read and written, and a GEDZip file takes the files themselves along. A real export from Ancestry was tried on 2026-11-13: 162 people, imported with nothing to report and written out again line for line. A large real export has not been tried. Since 2026-11-13 a person, an event and a source can each carry a note, and the notes of a GEDCOM file are read and written. Since later that day the app offers places while you type, and can link each place of a tree to where it lies on the map, from a list of the world's places that it downloads when you ask. Since later still that day a person's page tells their life as a timeline, with their age at each event, and marks its places on a map. There is no record search yet. See the [Roadmap](Roadmap).
 
 ## What it is for
 
@@ -116,7 +116,16 @@ Limits:
 - **Linking a place** says where it lies. "Places" lists every place of the tree, offers the entry of the list that fits each best, and links it with one press. Every event at that place then shares the link. A place picked from the list while typing is linked at once.
 - **A tree keeps the coordinates of its linked places,** so it does not need the place list on another PC.
 
-Links are not written to a GEDCOM file. There is no map yet. Places are linked one at a time. Churches, cemeteries and streets are not in the list.
+Links are not written to a GEDCOM file. Places are linked one at a time. Churches, cemeteries and streets are not in the list.
+
+## Timeline and map
+
+- **"Timeline and map" on a person's page** tells the life in order: the person's own events, their marriages, and the births and deaths close to them, with how old the person was at each.
+- **The age is as sure as the dates.** A date that names only a year gives "age 22 or 23". Events without a date are listed apart.
+- **The map marks every place that is linked to the place list,** with the number that stands beside it in the timeline. Places that lie far apart can be looked at one area at a time.
+- **The map is drawn from outlines that come with the app:** countries, and the states, provinces and counties of seven countries, from [Natural Earth](https://www.naturalearthdata.com/) (public domain). It asks nothing of the internet.
+
+The map shows borders and coasts, no roads or towns, and the borders are today's. A place that is not linked has no mark; "Places" links it.
 
 ## Pages
 

@@ -257,6 +257,27 @@ An event keeps its place as the text the user typed. A gazetteer is a list of pl
 - **GEDCOM is left alone.** A link is not written to a file. Coordinates a file gives under a place stay lines kept as written.
 - **Limits.** The six countries are fixed in the code. Texts that differ only in the case of a letter outside A to Z are two places. A place text of more than 500 characters can be listed but not linked.
 
+## The timeline and the map
+
+| File | Role |
+| --- | --- |
+| `packages/core/src/life.ts` | A person's age at an event, as a range of whole years, and its wording |
+| `packages/core/src/map.ts` | Gathers events into marks, groups marks that lie near each other, and finds the frame a set of marks needs |
+| `packages/db/src/life.ts` | `getPersonLife`: reads a life in one transaction |
+| `apps/desktop/src/renderer/src/components/life.tsx` | The timeline and the map on a person's page |
+| `apps/desktop/src/renderer/src/assets/world.json` | The outlines, as TopoJSON |
+| `tools/build-map.mjs` | Builds the outlines from Natural Earth's files |
+
+- **One call.** The page asks for a life with `getPersonLife`. It returns the person's own events, the events of their couples, and the births and deaths of close relatives, each with its linked place and the person's age.
+- **A life runs from the first day the birth can mean to the last day the death can mean.** Where one is not known, that side is open. A relative's event is left out only when its whole date lies before the life or after it. An event without a date is never guessed into place.
+- **No tiles and no request.** The outlines are a file of the app, 618 KB, loaded when a map is first shown. They are drawn in SVG with `d3-geo`, which stays within the content security policy.
+- **Two sets of outlines in one file.** Countries come from Natural Earth's 1:50 million set. Seven countries come from the states and provinces of its 1:10 million set and are left out of the country layer. The build keeps 30% of the points.
+- **The projection follows the frame.** A frame up to 110 degrees wide and not beyond 78 degrees of latitude is drawn in Mercator; a wider or more northerly one in Equal Earth.
+- **The frame goes the short way round the earth,** so places on both sides of the 180th meridian are framed together. One place alone gets a frame about the size of a state.
+- **Marks more than 700 km apart form groups,** and the map can show one group.
+- **A mark is known by its point,** not by its number, so an edit of the tree does not move a selection to another place.
+- **Limits.** The choice of projection has no unit test; the end-to-end test covers a wide frame and a narrow one. A border between a divided country and its neighbour is drawn twice. A mark cannot be reached with the keyboard; the list under the map has a button for each.
+
 ## Planned: the optional AI assistant
 
 Phase 4b adds an optional mode in which Claude proposes record matches. A planned package, `packages/ai`, will hold one set of tools that run in the main process. The tools can read the tree, search through the connectors and file a proposal for the user. None of them can edit the tree, read a file or fetch a URL. The user's own Claude app will reach these tools through a small local tool server (MCP) that forwards each call to the running app. See the [Roadmap](Roadmap#the-optional-ai-assistant-phase-4b) and [section 7 of the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#7-ai-assistant-optional).

@@ -4,6 +4,38 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-13
 
+### The life timeline and the map (Phase 2e)
+
+Commit [`556412a`](https://github.com/speedyrulz/rulz-ancestry/commit/556412a). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43443459614) passed.
+
+With this, Phase 2 is complete.
+
+Added:
+
+- **A timeline on a person's page.** "Timeline and map" tells the life in order: the person's own events, the events of the couples they are one of, and the births and deaths close to them while they lived. Each line gives the date as typed, how old the person was, the place and the relative it concerns. A tick box takes the births and deaths in the family away.
+- **An age that is as sure as the dates.** Two full dates give "age 23". A date that names only a year gives "age 22 or 23", a period gives "age 20 to 45", and an open-ended date such as "before 1850" gives none.
+- **Events without a date stand apart,** under "Date not known".
+- **A map of the life.** Every place that is linked to the place list gets a numbered mark, and the same number stands beside the place in the timeline. Several events at one place share a mark, and a list under the map names each mark with its events.
+- **Places far apart can be looked at alone.** Marks more than 700 km from each other form groups, each with its own button beside "Everything". "Zoom in" and "Zoom out" change the scale.
+- **Places without a link are counted** under the map, with a pointer to "Places".
+
+Decided while building:
+
+- **No map tiles.** The map is drawn from outlines the app ships with: every country, and the states, provinces and counties of the United States, Canada, the Netherlands, the United Kingdom, Ireland, Australia and New Zealand, from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain. A tile server would learn which area is being looked at, and where a family lived is private. The map asks nothing of the internet, and a test checks that. This was the last open decision of Phase 2, and the project owner made it.
+- **Drawn in SVG with d3-geo,** not MapLibre GL as the plan first had it. A map of a few dozen marks needs no tiles.
+- **The outlines are one file of 618 KB,** built by `tools/build-map.mjs` and read when a map is first shown.
+- **A relative's event counts when its date can lie within the person's life,** from the first day the birth can mean to the last day the death can mean.
+
+Reviewed by two helpers, OpenAI Codex and a Claude Opus subagent. Nine findings were fixed, among them a birth "before 1900" that shut out what happened before 1900, a mark that enlarging the map could push out of view, and three groups of small islands missing from the outlines. Three were left as they are, with reasons. All are listed under "Phase 2e outcome" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+
+Tests: unit tests went from 830 to 856. End-to-end tests are still 34; the places test now also covers the timeline and the map.
+
+Not done:
+
+- **Roads, towns and rivers** on the map; it shows borders and coasts.
+- **Borders of the time.** The outlines are today's.
+- **Dragging the map,** a map of a whole tree, and printing.
+
 ### Places: suggestions, the place list and links (Phase 2d, second half)
 
 Commit [`6cad494`](https://github.com/speedyrulz/rulz-ancestry/commit/6cad494). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43435735375) passed.

@@ -49,14 +49,22 @@ FamilySearch conditions the app must follow: no searching or displaying historic
 
 ## The place list
 
-The one outside source the app uses so far is [GeoNames](https://www.geonames.org/), for its list of the world's places.
+The one outside source the app fetches from so far is [GeoNames](https://www.geonames.org/), for its list of the world's places.
 
 - **Licence:** Creative Commons Attribution 4.0, confirmed from GeoNames' own readme on 2026-11-13. The credit, with links to GeoNames and to the licence, stands in the "Places" window, and each offered place says "From GeoNames".
 - **How it is reached:** the files GeoNames publishes for download, ten of them, about 100 MB. The app fetches them when the user presses "Download the place list", and at no other time.
 - **What is sent:** nothing about the user or the tree. The request names a file and nothing else.
 - **Where it is kept:** as one file in the app's profile folder. It can be removed from the "Places" window.
 
-It is not a connector and has no manifest: nothing is searched at GeoNames. How the download guards itself is described under [Architecture](Architecture#places-and-the-gazetteer).
+## The map outlines
+
+The map of a person's life is drawn from the outlines of [Natural Earth](https://www.naturalearthdata.com/), version 5.1.2.
+
+- **Licence:** public domain, confirmed from Natural Earth's own licence text on 2026-11-13. No credit is required; the map gives one all the same.
+- **How it is reached:** it is not. The outlines are a file of the app, built once from Natural Earth's files by `tools/build-map.mjs`. The app asks nothing of the internet for its map.
+- **What is in it:** every country, and the states, provinces and counties of the United States, Canada, the Netherlands, the United Kingdom, Ireland, Australia and New Zealand. Borders and coasts only, as they are today.
+
+Neither is a connector, and neither has a manifest: nothing is searched at GeoNames. How the download guards itself is described under [Architecture](Architecture#places-and-the-gazetteer).
 
 ## Planned sources
 
