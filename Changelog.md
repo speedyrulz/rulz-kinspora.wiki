@@ -4,6 +4,52 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-13
 
+### Places: suggestions, the place list and links (Phase 2d, second half)
+
+Commit [`6cad494`](https://github.com/speedyrulz/rulz-ancestry/commit/6cad494). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43435735375) passed.
+
+With this, part 2d is done.
+
+Added:
+
+- **Places offered while typing.** The place field of the event form and of the forms that add a person offers the places the tree already has, with how many events give each, and then places from a list of the world's places. The arrow keys move through them, Enter takes one, Escape puts them away.
+- **A list of the world's places, downloaded when the user asks.** "Places" on the tree screen has the button. The app fetches ten files from [GeoNames](https://www.geonames.org/), about 100 MB, and builds one file of 76 MB that holds 550,187 places: every town, village, township and county of the United States, the Netherlands, the United Kingdom, Ireland, Australia and New Zealand, and the towns of 500 people and more elsewhere. The list can be downloaded again and removed. GeoNames' licence is CC BY 4.0; the credit stands in the "Places" window.
+- **Finding a place.** A name is looked up by its start, without regard to case, accents and punctuation. Text after a comma narrows it to a county, a state or a country: "Springfield, Ill". A place is also found by its other names and without the words that say what it is ("Sangamon" for Sangamon County).
+- **Linking a place.** A place picked from the list is linked in the same undo step as the event. "Places" lists every place of the tree, offers the entry that fits each best with a button that links it, lets another be looked for by hand, and can take a link away.
+- **A linked place knows where it lies; its text does not change.** The tree keeps the entry's name and coordinates, so it does not need the list on another PC. Part 2e draws its map from this.
+
+Changed:
+
+- **The tree file format is at version 8.** An earlier build cannot open a tree once this build has opened it; a copy is put in the backups folder first. The upgrade adds a table and changes no row.
+- **The app now asks something of the internet, for the first time:** the ten files, from one host, when the user presses the download button, and at no other time. It sends nothing about the user or the tree.
+- **GEDCOM files are as before.** A link is not written to a file and not read from one.
+
+Decided while building:
+
+- **The link belongs to the text of the place, not to one event.** Every event with the same place shares it, and an event whose place is retyped follows its new text.
+- **The download refuses what it does not expect.** The addresses are fixed. No redirect is followed. Each file has a size limit, archives are checked, a list that arrives cut short is refused, and the new list replaces the old one only when it is complete.
+
+Two reviews, by a Claude Opus subagent and by OpenAI Codex, found no way to lose data. Nine of their findings were fixed, among them:
+
+- A redirect could have sent a request to another host.
+- Stopping the app while a new list replaced the old one lost the old one.
+- Listing the places of a tree looked up fifty entries in one go and could keep the app from answering. The entries are now asked for one place at a time.
+- One press could link a place to the middle of its state, when the list did not have its village. A region found only by leaving out the start of the text is no longer offered with a button.
+
+Tried on the real export from Ancestry: its events give 260 different places; 243 are offered an entry with a button, 12 more are found by hand, and the file still exports with no line changed after every one is linked.
+
+Tests: 830 unit tests (was 709) and 34 end-to-end tests (was 33). The tests never reach GeoNames; they answer the app's requests from sample files. The real download was done once, through the built app.
+
+Not done:
+
+- **The map and the timeline** (part 2e), and the decision on map tiles the map waits for.
+- **Coordinates in GEDCOM files** are neither written nor read. A tree that goes out as GEDCOM and comes back has lost its links.
+- **Places are linked one at a time.**
+- **Only the six countries are in the list down to their villages.** They are fixed in the code.
+- **Churches, cemeteries, farms and streets** are not in the list, and old names only where GeoNames gives them.
+- **Texts that differ only in the case of a letter outside A to Z** ("Ö" and "ö") are two places.
+- The full list is under "Phase 2d outcome: places" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+
 ### Notes on people, events and sources (Phase 2d, first half)
 
 Commit [`bc9dbe2`](https://github.com/speedyrulz/rulz-ancestry/commit/bc9dbe2). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43421870245) passed.

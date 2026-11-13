@@ -47,12 +47,23 @@ FamilySearch conditions the app must follow: no searching or displaying historic
 | --- | --- |
 | [Find a Grave](https://www.findagrave.com) | No public API. Governed by the Ancestry terms, which bar bulk or automated collection |
 
+## The place list
+
+The one outside source the app uses so far is [GeoNames](https://www.geonames.org/), for its list of the world's places.
+
+- **Licence:** Creative Commons Attribution 4.0, confirmed from GeoNames' own readme on 2026-11-13. The credit, with links to GeoNames and to the licence, stands in the "Places" window, and each offered place says "From GeoNames".
+- **How it is reached:** the files GeoNames publishes for download, ten of them, about 100 MB. The app fetches them when the user presses "Download the place list", and at no other time.
+- **What is sent:** nothing about the user or the tree. The request names a file and nothing else.
+- **Where it is kept:** as one file in the app's profile folder. It can be removed from the "Places" window.
+
+It is not a connector and has no manifest: nothing is searched at GeoNames. How the download guards itself is described under [Architecture](Architecture#places-and-the-gazetteer).
+
 ## Planned sources
 
 These are in the plan but have no manifest yet. Their terms must be confirmed before a connector is built.
 
 - **Live APIs:** Wikidata, Internet Archive, Geni, Digital Public Library of America, Europeana, Trove, DigitalNZ and Papers Past, Gallica.
-- **Data packs:** Open Archives dumps, Reclaim the Records indexes, the GeoNames place gazetteer, US Veterans Affairs gravesite data, Commonwealth War Graves data.
+- **Data packs:** Open Archives dumps, Reclaim the Records indexes, US Veterans Affairs gravesite data, Commonwealth War Graves data.
 - **Link only:** FamilySearch historical records, FreeBMD, FreeCEN, FreeREG, Ellis Island, JewishGen, IrishGenealogy.ie, Library and Archives Canada, ScotlandsPeople.
 
 ## Sources and the optional AI assistant

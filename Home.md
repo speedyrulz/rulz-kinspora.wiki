@@ -2,7 +2,7 @@
 
 A Windows desktop app for building a family tree and researching it with free data sources. Everything is stored on your own PC. There is no account, no subscription and no server.
 
-> **Status: early development. Phase 1 is built with one check open, and Phase 2 has started.** You can create a family tree, add and edit people with their names, events, parents, partners and children, search the tree by name, and undo or redo every change. The app backs the tree up when it closes. You can bring in a tree from Ancestry or another program as a GEDCOM file, and write a tree out as one. You can draw four kinds of chart, ask how two people are related, and find and merge people who were entered twice. Since 2026-11-12 you can record the sources a tree rests on and say which names and events each one supports, and you can attach pictures and documents to people, events, families, citations and sources and look at a picture at full size. The pictures and documents a GEDCOM file names are read and written, and a GEDZip file takes the files themselves along. A real export from Ancestry was tried on 2026-11-13: 162 people, imported with nothing to report and written out again line for line. A large real export has not been tried. Since 2026-11-13 a person, an event and a source can each carry a note, and the notes of a GEDCOM file are read and written. Places (the second half of part 2d) are next. There is no record search yet. See the [Roadmap](Roadmap).
+> **Status: early development. Phase 1 is built with one check open, and Phase 2 has started.** You can create a family tree, add and edit people with their names, events, parents, partners and children, search the tree by name, and undo or redo every change. The app backs the tree up when it closes. You can bring in a tree from Ancestry or another program as a GEDCOM file, and write a tree out as one. You can draw four kinds of chart, ask how two people are related, and find and merge people who were entered twice. Since 2026-11-12 you can record the sources a tree rests on and say which names and events each one supports, and you can attach pictures and documents to people, events, families, citations and sources and look at a picture at full size. The pictures and documents a GEDCOM file names are read and written, and a GEDZip file takes the files themselves along. A real export from Ancestry was tried on 2026-11-13: 162 people, imported with nothing to report and written out again line for line. A large real export has not been tried. Since 2026-11-13 a person, an event and a source can each carry a note, and the notes of a GEDCOM file are read and written. Since later that day the app offers places while you type, and can link each place of a tree to where it lies on the map, from a list of the world's places that it downloads when you ask. A map and a timeline (part 2e) are next. There is no record search yet. See the [Roadmap](Roadmap).
 
 ## What it is for
 
@@ -13,7 +13,7 @@ The goal is functionality similar to ancestry.com, using only free sources:
 - **Record search:** one search form across free services such as WikiTree, the Library of Congress newspaper archive and the US National Archives.
 - **Hints:** suggested matches for people in your tree, which you accept or reject. Nothing is merged automatically.
 - **AI assistant (optional, planned):** Claude suggests record matches with written reasons, and you confirm or reject each one. It works through your own Claude app or your own API key, and it is off by default.
-- **Privacy:** tree and DNA data stay on your PC. Living people are hidden in exports by default. No telemetry. The one exception is the optional AI assistant: while it is on, details of the people being researched are sent to Anthropic.
+- **Privacy:** tree and DNA data stay on your PC. Living people are hidden in exports by default. No telemetry. Today the only thing the app asks of the internet is the download of the place list, when you press its button; it sends nothing about you or your tree. The one exception is the optional AI assistant: while it is on, details of the people being researched are sent to Anthropic.
 
 ## What it cannot do
 
@@ -105,6 +105,18 @@ Limits:
 - **Zip files over 4 GB, or with more than 65,534 files, are not read or written.** A larger tree can still be copied as a folder.
 - **One file can be two entries** when an imported file lists the same picture in two records. A file added in the app is always one entry.
 - **One real export has been tried,** from Ancestry. It names no file for any picture, and its descriptions of pictures are kept but not shown. How other programs write pictures into a GEDCOM file was taken from the two standards. No GEDZip file made by another program has been read either. A file that names its pictures in an unexpected way loses nothing, but shows no picture.
+
+## Places
+
+- **The place of an event is the text you type.** The app never changes it.
+- **Places are offered while you type:** first the places your tree already has, then places from all over the world, once the place list is downloaded.
+- **The place list is downloaded when you ask,** with "Download the place list" under "Places" on the tree screen. It is about 100 MB, from [GeoNames](https://www.geonames.org/), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It becomes a file of about 76 MB in the app's own folder and can be removed again.
+- **What is in it:** 550,000 places. Every town, village, township and county of the United States, the Netherlands, the United Kingdom, Ireland, Australia and New Zealand, and the towns of 500 people and more elsewhere.
+- **Finding a place:** type the start of its name. A county, a state or a country after a comma narrows it down: "Springfield, Illinois".
+- **Linking a place** says where it lies. "Places" lists every place of the tree, offers the entry of the list that fits each best, and links it with one press. Every event at that place then shares the link. A place picked from the list while typing is linked at once.
+- **A tree keeps the coordinates of its linked places,** so it does not need the place list on another PC.
+
+Links are not written to a GEDCOM file. There is no map yet. Places are linked one at a time. Churches, cemeteries and streets are not in the list.
 
 ## Pages
 
