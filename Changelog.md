@@ -4,6 +4,29 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### An inbox: results kept for later, and results turned down (Phase 4, part 4.3)
+
+Commits [`c8cc644`](https://github.com/speedyrulz/rulz-ancestry/commit/c8cc644) and [`b5c0d2a`](https://github.com/speedyrulz/rulz-ancestry/commit/b5c0d2a). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43624512454) of the first failed in one new unit test: the test of the limit of 5,000 kept or turned-down results wrote its 5,000 rows one by one and took 6.1 seconds on the runner, where a test is given 5. The second commit changes that test only, to write the rows in one transaction. The run of the second passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app. ([CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43624973509).)
+
+A result of a search can now be kept to look at later, or turned down for the person it was found for. The project owner decided on 2026-11-14 that results may be stored on disk; they are stored only when the user presses a button for one result.
+
+- **"Keep for later" on every result.** The result is written into the tree's file for that person. A button "Inbox" in the bar at the top says how many are kept and opens the list.
+- **"Not this person" on every result** ("Not about this person" for a text). A later search for that person leaves the result out and says how many it left out. "Show" lists them, and "Allow again" takes the turning-down back. For another person the same record is shown as before.
+- **The inbox** lists what is kept, the latest first, for everyone or for the person whose page is open, and in a second list what was turned down. A kept result shows what the record says, the day it was read, the person it is for, and how well it fits that person as the tree has them now. It can be compared with the person, attached as a source, turned down or removed.
+- **Saved in the tree's file,** so it is in the tree's backups and goes where the tree's folder goes. Each keeping, turning down and removing is one step that Undo takes back. Nothing of it is written to a GEDCOM file.
+- **A kept result is the record as its source had it on the day it was kept.** Nothing is asked of a source from the inbox. A citation made from a kept result carries the day the record was read.
+- **Of a result of the US National Archives only the identifier is kept,** because their terms do not allow keeping more. The app makes the record's address from the identifier.
+- **What is read back from a tree's file is checked again,** since a tree's folder can come from anywhere: the shape of the record, its source and key, every text, its address, and the moment it was read. What fails the check is listed and can only be removed.
+- **When two people are merged,** what was kept or turned down for the one who goes moves to the one who stays.
+- **The buttons of a result now stand in a row under it,** and the bar at the top wraps onto a second row in a narrow window.
+- **The notice of the record search was reworded** to say that keeping and turning down are saved in the tree's file. It is not shown again to those who agreed before, because nothing more is sent than before.
+
+Two design views were asked for before building, from OpenAI Codex and a Claude Opus subagent, and both reviewed the result. Neither found a way for the app's page to supply what a record says, nor a request sent from the inbox. Their findings were in what is believed of a row of a tree's file, and in how the lists keep up; all but one were fixed. The line a result was shown under could name another record than the one that was cited. An address of the National Archives was believed from the file. A moment that is none could stop the inbox from being shown. A row of a crafted file could be listed and not be removable. A result that came again with a later page of a search was shown as it came first and acted on as it came last. "More results" in the inbox could land in the wrong list. A merge could lose a kept record where the person who stays had turned the same result down; it is now kept. One finding was turned down: the labels of the search window are not put right when keeping is undone, which cannot happen while that window is open. The two design views differed on whether the notice should be shown again to everyone; it is not, and the project owner can overrule that.
+
+Not done: a kept result is not read again from its source. Nothing puts a result into the inbox but the user; a search for several people in one go is part 4.4 and needs the owner's decision. Turning down is for one person, not for the whole tree. The inbox is not sorted by fit and has no search of its own.
+
+Tests: 1217 unit tests (1185 before) and 41 end-to-end tests (40 before).
+
 ### A result beside the person, and its facts taken over (Phase 4, part 4.2)
 
 Commit [`549999d`](https://github.com/speedyrulz/rulz-ancestry/commit/549999d). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43618867977) passed at the second attempt. The first failed in one test, the timed import of a 10,000-person file in the packaged app: 16.5 seconds where 10 are allowed, while the same run imported the file in 4.7 seconds in the built app. The second attempt took 7.4 seconds. This change does not touch importing.
