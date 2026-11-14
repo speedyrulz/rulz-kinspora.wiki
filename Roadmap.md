@@ -61,7 +61,7 @@ The phase's test is met for one source by parts 3a and 3b. Sources that need a k
 - **Nothing the Archives send is stored,** as their terms ask.
 - 1070 unit tests and 39 end-to-end tests.
 
-Limits of part 3e: the search was never tried against the real service; a description is cited by its identifier and address, without its title; scans are not shown.
+Limits of part 3e: the years of a description did not show when the project owner tried the search with their own key (the search itself works); a description is cited by its identifier and address, without its title; scans are not shown.
 
 Limits of part 3d: one record is not read in full (the other people it names, its scan); Wikidata's family links and places are not read; no search by place or kind of record.
 

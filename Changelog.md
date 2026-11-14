@@ -2,6 +2,17 @@
 
 Newest first. An entry is added after every push or merge to `main`.
 
+## 2026-11-14
+
+### The National Archives search was tried, and works
+
+Commit [`5a51b32`](https://github.com/speedyrulz/rulz-ancestry/commit/5a51b32). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43609339577) passed.
+
+- **What was open.** The search of the US National Archives was written from their documentation, without a key, and had never been tried against the service.
+- **What happened.** The project owner entered their own key in the app and searched. The Archives answered with several hundred results, each with its title and its level of description ("Item", "File unit"), and each can be attached as a source. The answer has the shape the connector was written for.
+- **What changed.** Only notes: the manifest, the connector, the plan and the access checklist no longer say that the search is untried.
+- **Still open.** No years stood with the results that were seen, and what the Archives answer to a wrong or used-up key is not known.
+
 ## 2026-11-13
 
 ### The Library of Congress gets 90 seconds to answer
