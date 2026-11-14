@@ -4,6 +4,12 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### A config for shipping changes
+
+Commit [`18d55e0`](https://github.com/speedyrulz/rulz-ancestry/commit/18d55e0). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43634973808) passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app.
+
+The repository now carries `.claude/ship.json`, which tells a Claude Code session how a change here is shipped: the checks to run before a push, the push to `main`, the CI run to watch, and the wiki pages to look at. The app does not read it, and nothing in the app changed. See [Development](Development#keeping-this-wiki-current).
+
 ### An inbox: results kept for later, and results turned down (Phase 4, part 4.3)
 
 Commits [`c8cc644`](https://github.com/speedyrulz/rulz-ancestry/commit/c8cc644) and [`b5c0d2a`](https://github.com/speedyrulz/rulz-ancestry/commit/b5c0d2a). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43624512454) of the first failed in one new unit test: the test of the limit of 5,000 kept or turned-down results wrote its 5,000 rows one by one and took 6.1 seconds on the runner, where a test is given 5. The second commit changes that test only, to write the rows in one transaction. The run of the second passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app. ([CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43624973509).)
