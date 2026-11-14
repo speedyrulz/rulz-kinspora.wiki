@@ -4,6 +4,30 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### A search for a person and their direct ancestors in one go (Phase 4, part 4.4)
+
+Commit [`2362c6f`](https://github.com/speedyrulz/rulz-ancestry/commit/2362c6f). The CI run passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app. ([CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43637492561).)
+
+One press can now search for several people: a person and their direct ancestors. The project owner decided on 2026-11-14 that one press may do so, and which services such a search asks. With this part Phase 4 is complete; the optional AI assistant (4b) is not started.
+
+- **A button "Search for ancestors" on a person's page.** Its window first lists who would be asked for, the nearest first, with the name and the years that would be sent for each. It also lists who is left out and why: a person who may be living, one without a given name or a surname, one without a year of birth or death.
+- **The user chooses how far back,** from the parents to five generations (three to begin with), and which services are asked. The window says how many requests the press sends at most, and to which service. Nothing is sent before "Start" is pressed.
+- **WikiTree and Open Archives only,** and only those ticked. WikiTree is ticked to begin with. The newspapers, the books, the National Archives and Wikidata stay with the search for one person.
+- **One request for each person at each ticked service,** for the first 20 results, with at least a second between two requests to one service. That is slower than either service allows.
+- **Nothing is asked twice.** A request that failed is not sent again. A service that answers "too many requests", or does not answer twice in a row, is asked no more in that search. When the internet cannot be reached the search ends.
+- **Each person is looked at again just before their request is sent.** If they were deleted, renamed, given other years or may now be living, nothing is sent for them, and the window says why.
+- **It never starts by itself and never runs without its window.** "Stop" ends it, and so do closing its window, closing the tree, putting a backup in the tree's place, loading the page again and quitting the app. An answer that comes after the end is dropped.
+- **The results stand person by person,** with the labels "Fits well", "May fit" and the others, and the buttons of a search for one person: compare, attach as a source, keep for later, not this person. A person with a result that fits is unfolded; the others are one press away.
+- **Nothing is written into the tree by the search.** A result reaches the tree only by a press for that result, and each such press is one step that Undo takes back. What the search found is in memory until its window closes.
+- **The notice of the record search is shown again** (version 5), because one press can now send the names and years of several people.
+- **A record found for two people can be kept or attached for each.** Until now the app remembered a result by its service and key alone, so it belonged to the person it was found for last.
+
+Two design views were asked for before building, from OpenAI Codex and a Claude Opus subagent, and both reviewed the result. Neither found a request sent before the notice or for a person who may be living, a request to a service such a search may not ask, a second request for one person at one service, or a write into the tree by the search. What they found, and what was done: when the look just before sending refused a person, the reason was lost and the window said only "not asked" (both; the reason is now kept, and a test changes a person while their request waits). Loading the page again left the search going with no window (Opus; the main process now ends it). Putting a backup in the tree's place did not end a search or clear what was found (both; restoring now tells the search, as closing does). An older answer about how the search stands could be shown after a newer one (both; the window leaves it aside). A refused start could leave the window at "Loading" (Codex). One test proved less than it said (Opus). Three findings were turned down: that a list can be started from twice, since that is what opening the window again does and the limits of each service are kept under it; that the limit of 5,000 remembered results could drop one a window still shows, since a full search brings 2,520 and its window is modal; and that a service left because the app's own count is used up is said to have asked for it, since the message in that case says otherwise.
+
+Not done: the search was not tried against WikiTree or Open Archives themselves, and their terms were not read again for this part. Direct ancestors only: no descendants, no brothers and sisters, and no way to untick one person of the list. The first 20 results of each service only. The app does not remember who was asked for, so a second search for the same people sends the same requests again unless the answers are still in memory. There is no "keep all that fit well". The window was checked by eye in two screenshots.
+
+Tests: 1230 unit tests (1217 before) and 44 end-to-end tests (41 before).
+
 ### A config for shipping changes
 
 Commit [`18d55e0`](https://github.com/speedyrulz/rulz-ancestry/commit/18d55e0). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43634973808) passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app.

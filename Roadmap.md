@@ -8,7 +8,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **Built; one check open.** Parts 1a to 1d done 2026-11-11. The test is met on a file written in Ancestry's style. A real export from Ancestry of 162 people was tried on 2026-11-13 and round-trips with no differences; a large real export has not been tried |
 | 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **Done.** Parts 2a, 2b and 2c on 2026-11-12, parts 2d and 2e on 2026-11-13. The test is met for a scan added in the app |
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | **Done** 2026-11-13 |
-| 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | **Started.** Parts 4.1, 4.2 and 4.3 done 2026-11-14 |
+| 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | **Done** 2026-11-14, in parts 4.1 to 4.4. Results are found by a search the user starts, for one person or for a person and their direct ancestors, and not by jobs in the background; how well the labels do was measured in part 4.1 |
 | 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | Planned |
 | 5. Data packs and more sources | Pack manager, 1950 US census name index, Open Archives dumps; Geni, regional newspapers | Packs install, search offline and uninstall cleanly | Planned |
 | 6. Release | Reports, accessibility, app icon, auto-update, MSIX package, Microsoft Store submission, user documentation | Installable from the Microsoft Store and GitHub Releases | Planned |
@@ -23,9 +23,9 @@ The parts are numbered 4.1 to 4.4, because "4b" is the AI assistant.
 | 4.1 | A score for how well a search result fits the person of the tree, shown in the search window and measured on a labelled set of made-up cases | **Done** 2026-11-14 |
 | 4.2 | A view that sets a result beside the person, and takes facts of the result over into the tree, each with its citation | **Done** 2026-11-14 |
 | 4.3 | An inbox: results kept to look at later, and results turned down that do not come back | **Done** 2026-11-14 |
-| 4.4 | A search for several people in one go, started by the user: direct ancestors first, within every source's limits, with a count of what will be asked | Needs a decision |
+| 4.4 | A search for several people in one go, started by the user: direct ancestors first, within every source's limits, with a count of what will be asked | **Done** 2026-11-14 |
 
-Part 4.4 needs a decision of the project owner. The plan has jobs in the background that ask the sources for each person; the rule of Phase 3 is that the app asks nothing of the internet unless the user presses a button for it. A way to keep the rule: one press starts a run that is bounded, can be seen and stopped, names the sources and how many requests it will send, and never starts by itself. Whether one press may cover many people, and which sources such a run may ask, is to be decided. Part 4.3 had a decision of its own, since results were kept in memory only and some sources' terms bar keeping what they return: the project owner decided on 2026-11-14 that results may be stored on disk.
+Part 4.4 needed a decision of the project owner. The plan has jobs in the background that ask the sources for each person; the rule of Phase 3 is that the app asks nothing of the internet unless the user presses a button for it. The rule was kept: one press starts a search that is bounded, can be seen and stopped, names the services and how many requests it will send, and never starts by itself. The project owner decided on 2026-11-14 that one press may cover a person and their direct ancestors, and that such a search asks WikiTree and Open Archives only. Part 4.3 had a decision of its own, since results were kept in memory only and some sources' terms bar keeping what they return: the project owner decided on 2026-11-14 that results may be stored on disk.
 
 ### What part 4.1 delivered
 
@@ -55,6 +55,17 @@ Limits of part 4.2: places are compared by their words, so two ways of writing o
 - 1217 unit tests and 41 end-to-end tests.
 
 Limits of part 4.3: a kept result is not read again from its source; only the user puts a result into the inbox; turning down is for one person and one result at a time; the inbox is not sorted by fit; a tree holds 5,000 kept or turned-down results at most.
+
+### What part 4.4 delivered
+
+- **"Search for ancestors" on a person's page:** a list of who would be asked for and what would be sent for each, who is left out and why, how far back (up to five generations) and which services (WikiTree, Open Archives), and how many requests the press sends at most.
+- **One request for each person at each ticked service,** at least a second apart, nothing asked twice, and a service left alone that says it is asked too often or fails twice in a row.
+- **Each person is looked at again just before their request is sent,** and nothing is sent for one who changed or may now be living.
+- **The search ends with "Stop", its window, its tree and the page,** and never starts by itself.
+- **The results person by person,** with the labels and buttons of a search for one person. Nothing is written into the tree but by a press for one result.
+- 1230 unit tests and 44 end-to-end tests.
+
+Limits of part 4.4: it was not tried against the services themselves; direct ancestors only, and no way to untick one person; the first 20 results of each service; the app does not remember who was asked for; results are kept or attached one at a time; no source of texts and not Wikidata.
 
 ## Phase 3 in parts
 
