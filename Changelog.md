@@ -4,6 +4,16 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-13
 
+### The Library of Congress gets 90 seconds to answer
+
+Commit [`7fb9765`](https://github.com/speedyrulz/rulz-ancestry/commit/7fb9765). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43551603920) passed.
+
+- **What went wrong.** When the project owner tried the search, the Library of Congress did not answer within the 20 seconds the app gives a service, and the window said "did not answer in time". A search of its newspapers can take a minute and more, above all for a common name over many years.
+- **What changed.** A source's manifest can name the time the source is given (`timeoutSeconds`). The Library's is 90 seconds, and while it searches the window says that this service can take a while.
+- **The trial of the National Archives.** In the same trial the owner's key was saved and three requests went out to the Archives, by the app's count. What the Archives answered is not yet confirmed.
+
+Tests: 1071 unit tests and 39 end-to-end tests.
+
 ### The US National Archives, and a key of your own (Phase 3e)
 
 Commit [`7c57370`](https://github.com/speedyrulz/rulz-ancestry/commit/7c57370). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43548340014) passed on its second try. On the first, the timed import of a 10,000-person file took 15 seconds in the packaged app, against its limit of 10; on the second it took 7, as in earlier runs. This part does not touch the import.

@@ -29,7 +29,7 @@ The US National Archives ask of every app that uses their API: that nothing the 
 | Source | Provides | Access | Limit |
 | --- | --- | --- | --- |
 | [WikiTree](https://www.wikitree.com) | Collaborative family-tree profiles, ancestors, descendants | No key. Read-only; edits go through the website | 200 requests per minute |
-| [Library of Congress](https://www.loc.gov), including Chronicling America | Full-text US newspapers, maps, photographs. Built: the search of newspaper pages | No key | 20 requests per minute; a one-hour block if exceeded |
+| [Library of Congress](https://www.loc.gov), including Chronicling America | Full-text US newspapers, maps, photographs. Built: the search of newspaper pages. It can take a minute and more to answer; the app waits up to 90 seconds | No key | 20 requests per minute; a one-hour block if exceeded |
 | [Internet Archive](https://archive.org) | Books and other texts: family and county histories, directories. Built: a search of titles, authors and descriptions, not of the text inside | No key | None published; the app limits itself to 30 requests per minute |
 | [US National Archives Catalog](https://catalog.archives.gov) | Military, immigration and naturalization record descriptions and scans. Built: the search of descriptions for words | Free key requested by email; each user types their own into the app, which keeps it encrypted by Windows | 10,000 queries per month per key; the app stops at 9,000 |
 | [Open Archives](https://www.openarchieven.nl) | Dutch and Belgian civil and church records. Built: the search for a person by name and a span of years | No key | 4 requests per second |

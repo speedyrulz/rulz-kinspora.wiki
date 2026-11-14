@@ -41,7 +41,7 @@ Run these from the repository root.
 
 ## Tests
 
-- **Unit tests** sit beside the code as `*.test.ts` and run under plain Node.js, including the database tests. To run one folder or file, pass its path: `pnpm test packages/db`. There are 1070.
+- **Unit tests** sit beside the code as `*.test.ts` and run under plain Node.js, including the database tests. To run one folder or file, pass its path: `pnpm test packages/db`. There are 1071.
 - **A test that measures time runs apart.** A test file with a time limit is listed under `TIMED` in `vitest.config.ts`. `pnpm test` runs those files after all the others, one at a time, so that the limit measures the code and not how busy the machine is with the other tests.
 - **The main process is unit-tested too.** `apps/desktop/src/main/session.ts` and `handlers.ts` do not import Electron, so their tests run under plain Node.js. The handler tests send a set of malformed calls and confirm each is refused with the `invalid` code. They also confirm that every function of the contract has a handler.
 - **The 10,000-person test** in `packages/db` loads a large tree and compares the time for the first half with the second half. It fails when writes get slower as the tree grows, whatever the speed of the machine.
