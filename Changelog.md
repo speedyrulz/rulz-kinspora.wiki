@@ -4,6 +4,15 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### A second trial: the Library answers in time, and a wrong key is refused
+
+Commit [`60f3f24`](https://github.com/speedyrulz/rulz-ancestry/commit/60f3f24). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43610654406) passed.
+
+- **The Library of Congress answered** within the 90 seconds it is now given. With 20 it had not.
+- **A key that is none was refused by the National Archives,** and the window said that the Archives did not accept the key, without a word of the key itself. Until now nobody knew how the Archives answer to a wrong key.
+- **What changed.** Only notes, in the plan and in the two sources' manifests.
+- **Still open.** What the Archives answer to a key that is over its monthly limit. That was not tried, and should not be.
+
 ### The National Archives search was tried, and works
 
 Commit [`5a51b32`](https://github.com/speedyrulz/rulz-ancestry/commit/5a51b32). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43609339577) passed.
