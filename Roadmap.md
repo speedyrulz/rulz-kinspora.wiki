@@ -8,11 +8,33 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **Built; one check open.** Parts 1a to 1d done 2026-11-11. The test is met on a file written in Ancestry's style. A real export from Ancestry of 162 people was tried on 2026-11-13 and round-trips with no differences; a large real export has not been tried |
 | 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **Done.** Parts 2a, 2b and 2c on 2026-11-12, parts 2d and 2e on 2026-11-13. The test is met for a scan added in the app |
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | **Done** 2026-11-13 |
-| 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | Planned |
+| 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | **Started.** Part 4.1 done 2026-11-14 |
 | 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | Planned |
 | 5. Data packs and more sources | Pack manager, 1950 US census name index, Open Archives dumps; Geni, regional newspapers | Packs install, search offline and uninstall cleanly | Planned |
 | 6. Release | Reports, accessibility, app icon, auto-update, MSIX package, Microsoft Store submission, user documentation | Installable from the Microsoft Store and GitHub Releases | Planned |
 | 7. DNA and extras | Local analysis of raw DNA files; transcription of record images, locally or through the AI assistant | Open-ended | Later |
+
+## Phase 4 in parts
+
+The parts are numbered 4.1 to 4.4, because "4b" is the AI assistant.
+
+| Part | Scope | Status |
+| --- | --- | --- |
+| 4.1 | A score for how well a search result fits the person of the tree, shown in the search window and measured on a labelled set of made-up cases | **Done** 2026-11-14 |
+| 4.2 | A view that sets a result beside the person, and takes facts of the result over into the tree, each with its citation | Planned |
+| 4.3 | An inbox: results kept to look at later, and results turned down that do not come back | Planned |
+| 4.4 | A search for several people in one go, started by the user: direct ancestors first, within every source's limits, with a count of what will be asked | Needs a decision |
+
+Part 4.4 needs a decision of the project owner. The plan has jobs in the background that ask the sources for each person; the rule of Phase 3 is that the app asks nothing of the internet unless the user presses a button for it. A way to keep the rule: one press starts a run that is bounded, can be seen and stopped, names the sources and how many requests it will send, and never starts by itself. Whether one press may cover many people, and which sources such a run may ask, is to be decided. Part 4.3 has a decision of its own: results are kept in memory only until now, and some sources' terms bar keeping what they return.
+
+### What part 4.1 delivered
+
+- **A label on each result that is a person or a record of one:** "Fits well", "May fit", "Little to go by", "Some details conflict" or "Does not fit", with what agrees and what speaks against it.
+- **Worked out on the user's PC** from the tree and from what the source already sent. Nothing is stored and nothing is sent.
+- **A measurement on labelled cases of made-up people,** which fails when a later change makes the labels worse.
+- 1101 unit tests and 39 end-to-end tests.
+
+Limits of part 4.1: the measurement says nothing of how often a label is right for real records; relatives are not compared; places are compared by the town's name only; the app does not know how common a name is; results are not sorted by fit.
 
 ## Phase 3 in parts
 

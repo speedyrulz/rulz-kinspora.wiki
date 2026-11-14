@@ -4,6 +4,28 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### How well a search result fits the person (Phase 4, part 4.1)
+
+Commit [`4e32fe4`](https://github.com/speedyrulz/rulz-ancestry/commit/4e32fe4). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43614279462) passed.
+
+Phase 4 has started. A source answers a search with everyone of a name; the app now says which of them may be the person of the tree.
+
+- **A label on each result that is a person or a record of one:** "Fits well", "May fit", "Little to go by", "Some details conflict" or "Does not fit", and under the name what agrees and what speaks against it. No number is shown.
+- **What a result is held against** is the person as the tree has them: every name, the years of birth and death, the places, the sex. It is done on the user's PC, and nothing is sent to anyone for it. What was typed into the search form plays no part.
+- **Names, as sources write them.** A title before a name and a suffix after it are set aside, and so are the small words of a surname ("van", "de"). A middle name that only begins like the surname is no surname.
+- **Dates, as far as either side knows them.** "Before 1840" is not 1840: a date that is open to one side can speak against a fit and never for it. A date of the tree that spans many years agrees with any of them and counts for little.
+- **A record of an event is read by the part the person has in it.** Only the record of a person's own birth or death can "fit well". A marriage or a witness's name says that someone of that name lived then.
+- **Newspapers, books and archive descriptions get no label.** They are found by their words.
+- **A measurement on made-up cases.** A generator makes people who do not exist, with results that are theirs and results of namesakes. Of 846 results shown as a strong fit in the second of two sets, 840 are right; the six others are two people of one name, born in one year in one town, which nothing in a record tells apart. The test fails when a strong fit is wrong although the record could have told.
+- **What the measurement does not show:** how often a label is right for real records. The cases are made by the same hand as the scoring.
+- **The end-to-end tests no longer take the screen.** They open the app's window beyond the edge of the screen, without focus and without a button on the taskbar. `RULZ_E2E_SHOW=1` shows it again.
+
+Two design views were asked for before building, from OpenAI Codex and a Claude Opus subagent, and both reviewed the result. Their reviews found a dozen ways in which the first version claimed too much, and the reading of names, dates and places was rewritten: a date given as "before" a year read as that year, a wide date of the tree counted as "the same year", a reckoned end of a life worded as a known death, a middle name passing for a surname, a suffix or a title making a name another name, a neighbouring town counted as the same place, a child in a record held to be an adult, and a test that could let a wrong strong fit pass. One finding was left: a label is not worked out again if the tree changes while the search window is open, which the window does not allow.
+
+Not done: relatives are not compared (a result carries none yet), places are compared by the town's name only, and the app does not know how common a name is. Whether one press may search for many people at once (part 4.4) is for the project owner to decide.
+
+Tests: 1101 unit tests (1071 before) and 39 end-to-end tests.
+
 ### A second trial: the Library answers in time, and a wrong key is refused
 
 Commit [`60f3f24`](https://github.com/speedyrulz/rulz-ancestry/commit/60f3f24). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43610654406) passed.
