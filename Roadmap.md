@@ -9,7 +9,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **Done.** Parts 2a, 2b and 2c on 2026-11-12, parts 2d and 2e on 2026-11-13. The test is met for a scan added in the app |
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | **Done** 2026-11-13 |
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | **Done** 2026-11-14, in parts 4.1 to 4.4. Results are found by a search the user starts, for one person or for a person and their direct ancestors, and not by jobs in the background; how well the labels do was measured in part 4.1 |
-| 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | Planned |
+| 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | Part 4b.1 of six done |
 | 5. Data packs and more sources | Pack manager, 1950 US census name index, Open Archives dumps; Geni, regional newspapers | Packs install, search offline and uninstall cleanly | Planned |
 | 6. Release | Reports, accessibility, app icon, auto-update, MSIX package, Microsoft Store submission, user documentation | Installable from the Microsoft Store and GitHub Releases | Planned |
 | 7. DNA and extras | Local analysis of raw DNA files; transcription of record images, locally or through the AI assistant | Open-ended | Later |
@@ -448,7 +448,30 @@ Anthropic does not allow an app to offer its own Claude sign-in or to use a pers
 | B. The user's own Claude Code, started by this app | Installs Claude Code and signs in to it themselves | The user's plan today; Anthropic may change this | Built only if Anthropic confirms it is permitted |
 | C. The user's own API key | Enters a key from Claude Console | Pay-per-use API billing | Built second |
 
-Limits on the AI: its tools can read and propose but cannot edit the tree; every reason it gives must quote the record, and the app checks the quote; searches go through the same connectors and rate limits as everything else; living people are masked unless the user opts in; DNA data is never sent. Details are in [section 7 of the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#7-ai-assistant-optional).
+Limits on the AI: its tools can read and propose but cannot edit the tree; every reason it gives must quote the record, and the app checks the quote; searches go through the same connectors and rate limits as everything else; living people are always masked; notes, media and DNA data are never sent. Details are in [section 7 of the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#7-ai-assistant-optional).
+
+### The parts of Phase 4b
+
+Planned on 2026-11-14.
+
+| Part | What it is | Status |
+| --- | --- | --- |
+| 4b.1 | The rules, with no screen: what the AI's tools read of a tree and of a record, which sources may be passed on, and the check of a quote and of a proposal | Done 2026-11-14 |
+| 4b.2 | An AI session the user starts, for chosen people and services, with a count of requests and an end; proposals held in memory; an activity log | To do |
+| 4b.3 | The screens: the consent notice, the window that starts a session and shows what it does, with Stop, and the AI's proposals in the inbox | To do |
+| 4b.4 | Route A: the connection between the app and Claude Desktop or Claude Code | To do |
+| 4b.5 | Measuring the AI on the made-up cases of part 4.1, beside the app's own labels | To do |
+| 4b.6 | Route C: the user's own API key | To do |
+
+Part 4b.1 is a package that nothing calls yet. It holds the readers of a tree for the AI's tools (a person who may be living is never given, and no free text of the user), the form a record is passed on in, the field that says which services may be passed on (Open Archives and Wikidata so far), and the checks of a quote and of a proposal.
+
+Decided by the project owner on 2026-11-14:
+
+- **Services at first:** Open Archives and Wikidata. WikiTree follows once its rules on use by an AI have been read by a person: its policy pages refuse automated readers.
+- **The user starts every session** in the app, for one person or up to three generations, with 10 requests per service (30 at most) and a Stop button.
+- **The AI may choose search words** within limits, and every question is shown as it is asked.
+- **Proposals stay in memory** until the user keeps one.
+- **The activity log** holds what was asked and which records were read, not their text, for 90 days.
 
 ## What Phase 0 delivered
 
@@ -472,7 +495,7 @@ Not done in Phase 0:
 | US National Archives Catalog API key | The project owner has one since 2026-11-13. Every user of the app enters their own | Nothing more |
 | An answer from the US National Archives on whether a citation may keep a description's title | Not yet asked | A fuller citation of an Archives result |
 | Anthropic's confirmation that this app may start the user's own Claude Code | Not yet asked | Route B of the AI assistant only (Phase 4b) |
-| Each source's terms on sending its record text to an AI service | Not yet checked | Phase 4b |
+| WikiTree's rules on passing its profile data to an AI service | Its policy pages refuse automated readers; the project owner has to read them or ask WikiTree. Open Archives and Wikidata were read on 2026-11-14 and allow it | WikiTree in the AI assistant (Phase 4b) |
 | Keys for Geni, DPLA, Europeana, Trove, DigitalNZ | Not yet requested; terms still to confirm | Phase 5 |
 | Microsoft Store developer account | Not yet registered | Phase 6 |
 

@@ -4,6 +4,37 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### The rules of the optional AI assistant (Phase 4b, part 4b.1)
+
+Commit [`c908ac7`](https://github.com/speedyrulz/rulz-ancestry/commit/c908ac7). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43647054939) passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app.
+
+Phase 4b, the optional AI assistant, was planned in six parts (see the [Roadmap](Roadmap#the-optional-ai-assistant-phase-4b)), and the first is built. It is a new package, `packages/ai`, that nothing in the app calls yet: there is no screen, no session and no connection to Claude. It holds what an AI's tools will be allowed to read, and the checks of what an AI sends back.
+
+- **Reading the tree:** a search by name, a person with their names and own events, and their parents, brothers and sisters, partners and children.
+  - A person who may be living is never given: no name, id, date, place or sex. As a relative they stand as "Living person", after the relatives who are named. A search leaves them out without a count. Asked for by id, they get the same answer as someone who is not in the tree.
+  - No note and no description of an event is given. A date is written anew by the app from what it reads in the text, so words typed beside a date do not go along.
+  - An event of a couple is not given while the other partner may be living.
+- **A record as it is passed on:** its texts under their names, with the service's credit line and the address of the record. Only for a service whose rules were read and allow it.
+- **Which services may be passed on:** Open Archives (its page for AI agents invites them) and Wikidata (its structured data is in the public domain). WikiTree's policy pages refuse automated readers, so no tool could read them; it stays out until the project owner has read them or asked. The Library of Congress, the Internet Archive and the US National Archives stay out for now.
+- **The check of a quote:** every reason an AI gives must quote the record. A quote counts when it is the whole of one text of the record, or whole words of it of at least four characters. Where the check cannot be sure it says no.
+- **The check of a proposal:** a verdict, a confidence, and reasons that each quote the record. A reason whose quote is not found is dropped. A proposal with no reason left is refused, and so is a verdict that no kept reason stands behind.
+
+Decided by the project owner the same day: the AI reads Open Archives and Wikidata at first; the user starts every session in the app, for chosen people, with a cap on requests; proposals stay in memory until the user keeps one; and there is no way to switch the masking of living people off.
+
+A Claude Opus subagent and Codex each reviewed the change. Their findings were checked against the code and fixed:
+
+- A date could carry free text ("INT 1881 (told by …)", or a date of a calendar the app cannot read).
+- The search of the tree looked at the first 500 matches before leaving the living out, so many living people of one name could push others out of the answer.
+- A quote could start or end inside a character that stands for several, so "1851" was found in "185½".
+- Two different answers, "not in the tree" and "may be living", told of an id that a living person has it.
+- A word at the place where a text was cut counted as a whole word, and the place of a living brother or sister in a list told about when they were born.
+
+Turned down: the order of the matches of a search is worked out over all names of the tree, which could shift the order of the others by a little; nothing of a living person can be read from it in practice.
+
+Not done: nothing uses these rules yet, and no AI has tried them; they were tried by tests with made-up people only. Places and names are given as the user typed them, so a remark typed into a place field would be passed on.
+
+Tests: 1287 unit tests (1231 before) and 44 end-to-end tests.
+
 ### The results that fit a person best stand first
 
 Commit [`40ed958`](https://github.com/speedyrulz/rulz-ancestry/commit/40ed958). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43640172541) passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app.

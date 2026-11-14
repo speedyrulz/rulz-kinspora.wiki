@@ -41,7 +41,7 @@ Run these from the repository root.
 
 ## Tests
 
-- **Unit tests** sit beside the code as `*.test.ts` and run under plain Node.js, including the database tests. To run one folder or file, pass its path: `pnpm test packages/db`. There are 1231.
+- **Unit tests** sit beside the code as `*.test.ts` and run under plain Node.js, including the database tests. To run one folder or file, pass its path: `pnpm test packages/db`. There are 1287.
 - **The end-to-end tests do not take the screen.** They start the app with `--background-window`, which opens its window beyond the edge of the screen, without focus and without a button on the taskbar, so a run does not interrupt work at the PC. Set `RULZ_E2E_SHOW=1` to watch a run.
 - **The fit of a search result is measured, not only tested.** `packages/core/src/recordmatch.test.ts` scores two sets of labelled cases that `recordmatch.labelled.ts` makes from made-up people, and keeps the figures in the test file. It fails when a result is shown as a strong fit, is someone else, and something in the record could have told.
 - **A test that measures time runs apart.** A test file with a time limit is listed under `TIMED` in `vitest.config.ts`. `pnpm test` runs those files after all the others, one at a time, so that the limit measures the code and not how busy the machine is with the other tests.
