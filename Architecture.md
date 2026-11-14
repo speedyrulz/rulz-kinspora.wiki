@@ -307,6 +307,7 @@ One shared HTTP client (`packages/connectors/src/http.ts`) reads these values an
 | `packages/connectors/src/sources/wikidata/search.ts` | The search for a person at Wikidata, as one question to its Query Service |
 | `packages/connectors/src/sources/loc/search.ts` | The search for words in the newspaper pages of the Library of Congress |
 | `packages/connectors/src/sources/internet-archive/search.ts` | The search for words in what is written about the books of the Internet Archive |
+| `packages/connectors/src/sources/nara-catalog/search.ts` | The search for words in the catalog of the US National Archives |
 | `packages/connectors/src/links.ts` | Builds the search address for a site the app never fetches. It does not import the client |
 | `apps/desktop/src/main/records.ts` | The rules: the notice, living people, one search per source at a time, and which results may be attached |
 | `apps/desktop/src/renderer/src/components/records.tsx` | The search window |
@@ -316,6 +317,9 @@ One shared HTTP client (`packages/connectors/src/http.ts`) reads these values an
 - **The form and the notice say what each source is sent,** from one list in the main process (`ASKS`). A source that is not in the list is not offered.
 - **The notice has a number.** An agreement to an earlier wording does not count.
 - **What the client knows about a host outlasts the app:** until when it must be left alone, and when it was last asked. It is kept with the app's settings and is not trusted when read: a pause ends a day from now at the latest. A source that names its own pause is left alone for that long when it answers "too many requests", "forbidden", or with a web page in place of an answer.
+- **A key of the user's own.** A source that needs one names the header it goes in. The key is typed into the window once and handed to the main process, which has Windows encrypt it for the user's account (Electron `safeStorage`) and keeps that in the app's settings. No call hands the key back to a page. The HTTP client asks for it just before a request, sends it in the header, and keeps it nowhere; a connector never sees it. When the PC cannot encrypt, no key is saved.
+- **A count of the month.** For a source that allows so many requests a month, the client counts every request that goes out, keeps the count in the settings, and stops at nine tenths. It does not ask when it cannot keep count, takes a count it cannot read for a month that is used up, and never goes back to an earlier month.
+- **A source whose terms bar keeping what it returns** (`mayStoreText: false` in its manifest) gets no cache, and a citation of its result holds the identifier and the address only.
 - **No living people of others.** A connector leaves out a result that may be a living person and counts it. The span is the tree's own, 110 years (`isLongAgo` in `packages/core/src/records.ts`): an event must lie more than that far back on whatever day of its year it was, and a birth counts by the last year it can lie in.
 - **Nothing typed is a command to a source.** Quotes, brackets and the other signs of a query language are taken out before words are sent.
 - **A session of its own.** The search asks through an Electron session that lives in memory only, so no cookie and no answer reaches the disk.

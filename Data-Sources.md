@@ -20,7 +20,9 @@ No free source lets an outside app search a record collection the size of Ancest
 
 ## Sources defined so far
 
-Each has a manifest in [`packages/connectors/src/sources`](https://github.com/speedyrulz/rulz-ancestry/tree/main/packages/connectors/src/sources). The terms below were checked against each source's own pages on 2026-11-11. The app searches WikiTree (since 2026-11-13), the Library of Congress and the Internet Archive (since 2026-11-13), and Open Archives and Wikidata (since later that day); no other connector fetches data yet.
+Each has a manifest in [`packages/connectors/src/sources`](https://github.com/speedyrulz/rulz-ancestry/tree/main/packages/connectors/src/sources). The terms below were checked against each source's own pages on 2026-11-11. The app searches WikiTree (since 2026-11-13), the Library of Congress and the Internet Archive (since 2026-11-13), and Open Archives, Wikidata and the US National Archives (since later that day).
+
+The US National Archives ask of every app that uses their API: that nothing the API returns is cached or stored, that keys are not shared, and that the app shows this sentence: "This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration." The app keeps no answer of theirs, cites a description by its identifier and address alone, and shows the sentence with their results.
 
 ### Live APIs
 
@@ -29,7 +31,7 @@ Each has a manifest in [`packages/connectors/src/sources`](https://github.com/sp
 | [WikiTree](https://www.wikitree.com) | Collaborative family-tree profiles, ancestors, descendants | No key. Read-only; edits go through the website | 200 requests per minute |
 | [Library of Congress](https://www.loc.gov), including Chronicling America | Full-text US newspapers, maps, photographs. Built: the search of newspaper pages | No key | 20 requests per minute; a one-hour block if exceeded |
 | [Internet Archive](https://archive.org) | Books and other texts: family and county histories, directories. Built: a search of titles, authors and descriptions, not of the text inside | No key | None published; the app limits itself to 30 requests per minute |
-| [US National Archives Catalog](https://catalog.archives.gov) | Military, immigration and naturalization record descriptions and scans | Free key requested by email; each user supplies their own | 10,000 queries per month per key |
+| [US National Archives Catalog](https://catalog.archives.gov) | Military, immigration and naturalization record descriptions and scans. Built: the search of descriptions for words | Free key requested by email; each user types their own into the app, which keeps it encrypted by Windows | 10,000 queries per month per key; the app stops at 9,000 |
 | [Open Archives](https://www.openarchieven.nl) | Dutch and Belgian civil and church records. Built: the search for a person by name and a span of years | No key | 4 requests per second |
 | [Wikidata](https://www.wikidata.org) | Entries for people of some note. Built: the search for a person by name, through the Query Service | No key | A share of processing time, no number of requests; the app limits itself to 30 requests per minute |
 There is no connector for the FamilySearch Family Tree. It was planned as an optional one; the project's application of 2026-11-11 was answered on 2026-11-13 without access, and the connector was dropped. FamilySearch is reached only through the link below.

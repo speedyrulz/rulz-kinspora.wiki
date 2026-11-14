@@ -4,6 +4,34 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-13
 
+### The US National Archives, and a key of your own (Phase 3e)
+
+Commit [`7c57370`](https://github.com/speedyrulz/rulz-ancestry/commit/7c57370). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43548340014) passed on its second try. On the first, the timed import of a 10,000-person file took 15 seconds in the packaged app, against its limit of 10; on the second it took 7, as in earlier runs. This part does not touch the import.
+
+With this, Phase 3 is complete: six services are searched from a person's page, two more are opened in the browser, and every result attaches as a source with one click.
+
+Added:
+
+- **The catalog of the [US National Archives](https://catalog.archives.gov/)** under the form for words, now called "Newspapers, books and archives". A result is the description of something the Archives hold, with what kind of thing it is and the years it covers.
+- **A field for a key of your own.** The Archives give a key out for free by email. You type it in once; Windows encrypts it for your account, and the app keeps only that. The app never shows the key again, and tells its own window only whether one is saved.
+- **The key goes to the Archives with every search and nowhere else.** It tells them whose search it is; the notice says so, and is shown again before the first search.
+- **A count of the month.** A key allows 10,000 searches a month. The app counts its own and stops at 9,000, and the window shows the count.
+
+Decided while building:
+
+- **Nothing the Archives send is stored.** Their terms ask for that. The app keeps no answer of theirs, and a description you attach is cited by its identifier and address alone.
+- **The connector was written without a key and was never tried against the service.** The key is the project owner's, and no tool that builds the app may see it. The tests use a made-up key and look for it wherever it must not be.
+- **A month starts when its first day has begun everywhere on Earth,** because the Archives do not say by which clock they count.
+- **Only the words are sent,** not the years or the state.
+
+Reviewed by two helpers, OpenAI Codex and a Claude Opus subagent. Neither found a way for the key to leak. Five findings were fixed, all about the count or the wording of an error: a count that could not be read started again at nought, and setting the clock forward and back gave a fresh month. Two were left with reasons. All are listed under "Phase 3e outcome" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+
+Not verified: the search itself, against the real service. If the Archives answer otherwise than their guide shows, the window says that it cannot read the answer.
+
+This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration.
+
+Tests: 1070 unit tests (1036 before) and 39 end-to-end tests (38 before).
+
 ### Archive records and Wikidata (Phase 3d)
 
 Commit [`3739efa`](https://github.com/speedyrulz/rulz-ancestry/commit/3739efa). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43541858824) passed.

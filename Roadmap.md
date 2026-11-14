@@ -7,7 +7,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 0. Foundations | Repository, monorepo, CI, packaging, data-source manifests, access checklist | An installer builds and the packaged app opens a window | **Done** 2026-11-11 |
 | 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **Built; one check open.** Parts 1a to 1d done 2026-11-11. The test is met on a file written in Ancestry's style. A real export from Ancestry of 162 people was tried on 2026-11-13 and round-trips with no differences; a large real export has not been tried |
 | 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **Done.** Parts 2a, 2b and 2c on 2026-11-12, parts 2d and 2e on 2026-11-13. The test is met for a scan added in the app |
-| 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | **In progress:** four of five parts are done; the US National Archives are left |
+| 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | **Done** 2026-11-13 |
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | Planned |
 | 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | Planned |
 | 5. Data packs and more sources | Pack manager, 1950 US census name index, Open Archives dumps; Geni, regional newspapers | Packs install, search offline and uninstall cleanly | Planned |
@@ -22,7 +22,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 3b | Attaching a result as a citation (a web address and the day consulted on a citation), the clip form, and links to sites the app never fetches | **Done** 2026-11-13 |
 | 3c | Library of Congress and Internet Archive: search by text, results that are not people | **Done** 2026-11-13 |
 | 3d | Open Archives and Wikidata | **Done** 2026-11-13 |
-| 3e | The US National Archives catalog: the user's own key and its monthly quota | Planned |
+| 3e | The US National Archives catalog: the user's own key and its monthly quota | **Done** 2026-11-13 |
 
 The phase's test is met for one source by parts 3a and 3b. Sources that need a key come last.
 
@@ -52,6 +52,16 @@ The phase's test is met for one source by parts 3a and 3b. Sources that need a k
 - **A record of an event** as a kind of result of its own, beside a person and a text.
 - **Nobody who may be living is shown,** by the tree's own span of 110 years.
 - 1036 unit tests and 38 end-to-end tests.
+
+### What part 3e delivered
+
+- **The catalog of the US National Archives,** searched for words.
+- **A key of the user's own,** typed in once and kept encrypted by Windows for the user's account.
+- **A count of the month** that stops below the Archives' limit.
+- **Nothing the Archives send is stored,** as their terms ask.
+- 1070 unit tests and 39 end-to-end tests.
+
+Limits of part 3e: the search was never tried against the real service; a description is cited by its identifier and address, without its title; scans are not shown.
 
 Limits of part 3d: one record is not read in full (the other people it names, its scan); Wikidata's family links and places are not read; no search by place or kind of record.
 
@@ -406,7 +416,8 @@ Not done in Phase 0:
 | Item | State | Needed for |
 | --- | --- | --- |
 | FamilySearch developer application | Submitted 2026-11-11. Answered 2026-11-13: no access for an open-source project | Nothing: the connector is dropped |
-| US National Archives Catalog API key | The project owner has one since 2026-11-13 | Part 3e of Phase 3 |
+| US National Archives Catalog API key | The project owner has one since 2026-11-13. Every user of the app enters their own | Nothing more |
+| An answer from the US National Archives on whether a citation may keep a description's title | Not yet asked | A fuller citation of an Archives result |
 | Anthropic's confirmation that this app may start the user's own Claude Code | Not yet asked | Route B of the AI assistant only (Phase 4b) |
 | Each source's terms on sending its record text to an AI service | Not yet checked | Phase 4b |
 | Keys for Geni, DPLA, Europeana, Trove, DigitalNZ | Not yet requested; terms still to confirm | Phase 5 |
