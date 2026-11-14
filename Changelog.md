@@ -4,6 +4,30 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-13
 
+### Archive records and Wikidata (Phase 3d)
+
+Commit [`3739efa`](https://github.com/speedyrulz/rulz-ancestry/commit/3739efa). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43541858824) passed.
+
+Added:
+
+- **Two more services under "People".** A search for a person now asks WikiTree, Open Archives and Wikidata, and shows the results under each one's name.
+- **[Open Archives](https://www.openarchieven.nl/en/)** indexes the records of Dutch and Belgian archives. A result is a record of an event that names the person in a role: the child of a birth record, the bride or a witness of a marriage. It shows the role, the event with its date and place, the kind of record and the archive that holds it.
+- **[Wikidata](https://www.wikidata.org/)** has entries for people of some note. A result shows the name, a few words about the person, and the birth and death as exactly as Wikidata knows them.
+- **The form says which service is sent what.** Open Archives is sent the name and a span of years from two years before the birth to two years after the death (with only one of the two years, 110 years from it). Wikidata is sent the name only. The notice is at its third wording and is shown again before anything is sent.
+- **Either kind of result attaches as a source with one click,** like a WikiTree result.
+
+Decided while building:
+
+- **Nobody who may be living is shown.** An archive record is shown when it is the record of the person's own death, or when its event lies more than 110 years back. An entry of Wikidata is shown when it gives a death, or a birth whose latest possible year lies more than 110 years back. The window says how many results it left out.
+- **Wikidata is asked in one question,** through its Query Service. The other way, two requests to the wiki's own API, was measured: five entries with all their claims came to 533 KB, against a few KB for the one question.
+- **Nothing typed can be a command to either service.** For Open Archives digits are taken out of the name too, because after a name they mean years to it.
+
+Reviewed by two helpers, OpenAI Codex and a Claude Opus subagent. Six findings were fixed, four of them on the rule for living people: the 110 years were a year too short, a birth known only to the century counted from its first year, the earlier of two births counted, and a text that only began like a date counted as a death. One was left with a reason. All are listed under "Phase 3d outcome" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+
+Not verified: the terms of reuse of each archive behind Open Archives were not read; a result names its archive.
+
+Tests: 1036 unit tests (1005 before) and 38 end-to-end tests. The five checks against the services themselves passed.
+
 ### Newspapers and books, searched for words (Phase 3c)
 
 Commit [`7dfe391`](https://github.com/speedyrulz/rulz-ancestry/commit/7dfe391). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43527326778) passed.
