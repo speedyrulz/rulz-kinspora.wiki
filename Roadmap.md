@@ -8,7 +8,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 1. Core tree | Database schema, person and family editing, charts, own-tree search, GEDCOM 5.5.1 and 7.0 import and export, undo, backups | A 10,000-person GEDCOM exported from Ancestry imports in under 10 seconds and round-trips with no differences | **Built; one check open.** Parts 1a to 1d done 2026-11-11. The test is met on a file written in Ancestry's style. A real export from Ancestry of 162 people was tried on 2026-11-13 and round-trips with no differences; a large real export has not been tried |
 | 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **Done.** Parts 2a, 2b and 2c on 2026-11-12, parts 2d and 2e on 2026-11-13. The test is met for a scan added in the app |
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | **Done** 2026-11-13 |
-| 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | **Started.** Part 4.1 done 2026-11-14 |
+| 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | **Started.** Parts 4.1 and 4.2 done 2026-11-14 |
 | 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | Planned |
 | 5. Data packs and more sources | Pack manager, 1950 US census name index, Open Archives dumps; Geni, regional newspapers | Packs install, search offline and uninstall cleanly | Planned |
 | 6. Release | Reports, accessibility, app icon, auto-update, MSIX package, Microsoft Store submission, user documentation | Installable from the Microsoft Store and GitHub Releases | Planned |
@@ -21,7 +21,7 @@ The parts are numbered 4.1 to 4.4, because "4b" is the AI assistant.
 | Part | Scope | Status |
 | --- | --- | --- |
 | 4.1 | A score for how well a search result fits the person of the tree, shown in the search window and measured on a labelled set of made-up cases | **Done** 2026-11-14 |
-| 4.2 | A view that sets a result beside the person, and takes facts of the result over into the tree, each with its citation | Planned |
+| 4.2 | A view that sets a result beside the person, and takes facts of the result over into the tree, each with its citation | **Done** 2026-11-14 |
 | 4.3 | An inbox: results kept to look at later, and results turned down that do not come back | Planned |
 | 4.4 | A search for several people in one go, started by the user: direct ancestors first, within every source's limits, with a count of what will be asked | Needs a decision |
 
@@ -35,6 +35,16 @@ Part 4.4 needs a decision of the project owner. The plan has jobs in the backgro
 - 1101 unit tests and 39 end-to-end tests.
 
 Limits of part 4.1: the measurement says nothing of how often a label is right for real records; relatives are not compared; places are compared by the town's name only; the app does not know how common a name is; results are not sorted by fit.
+
+### What part 4.2 delivered
+
+- **"Compare" on a result that is a person or a record of one:** the dates and places of the person's birth, baptism, death and burial, as the tree has them and as the record says, and how the two stand.
+- **Ticks, and one press.** The user ticks what to take over; nothing is ticked at the start. One press writes it and cites the record for the person and for each event, as one step that one Undo takes back.
+- **What says less is not offered,** and a baptism is not written as a birth, nor a burial as a death. Nothing is taken from a record that only names the person.
+- **The app's page sends choices, never values,** and a press is refused when the tree is no longer as the window showed it.
+- 1185 unit tests and 40 end-to-end tests.
+
+Limits of part 4.2: places are compared by their words, so two ways of writing one place are not known to be the same; a cremation is not set beside a burial; a second event of a type cannot be added; names, the sex and marriages are not taken over.
 
 ## Phase 3 in parts
 

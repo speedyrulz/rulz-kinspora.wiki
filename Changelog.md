@@ -4,6 +4,28 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### A result beside the person, and its facts taken over (Phase 4, part 4.2)
+
+Commit [`549999d`](https://github.com/speedyrulz/rulz-ancestry/commit/549999d). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43618867977) passed at the second attempt. The first failed in one test, the timed import of a 10,000-person file in the packaged app: 16.5 seconds where 10 are allowed, while the same run imported the file in 4.7 seconds in the built app. The second attempt took 7.4 seconds. This change does not touch importing.
+
+A result of a search can now be set beside the person it was found for, and what it says can be taken over into the tree.
+
+- **"Compare" on a result that is a person or a record of one.** A window shows, for the person's birth, baptism, death and burial, the date and place the tree has, what the record says, and how the two stand: "The record is more exact", "Your tree is more exact", "They differ", "Only the record has it".
+- **The user ticks what to take over.** Nothing is ticked at the start, and date and place are ticked apart. A line says what the event will read.
+- **One press, one step.** The dates, the places, an event the tree did not have, and the citation of the record for the person and for each event are written together, and one Undo takes all of it back. A press that is refused writes nothing.
+- **What says less is not offered:** a year where the tree has the day, a place whose parts are all in the tree's already, a shorter place that begins as the tree's does.
+- **A record is read by the part the person has in it.** A baptism is not written as a birth, nor a burial as a death. Nothing is taken from a record in which the person is a bride, a groom, a parent or a witness.
+- **Names and the sex are shown for reading** and are not taken over.
+- **The tree must still be as it was shown.** If it changed meanwhile, the press is refused and the window shows the comparison as it stands now.
+- **Nothing is sent to the internet** for any of it. The page of the app never supplies what a record says: it names the result and says what to take, and the values are those the app read from the source.
+- **The labels of the list are worked out again** after facts were taken over. That closes the one finding left open in part 4.1.
+
+Two design views were asked for before building, from OpenAI Codex and a Claude Opus subagent, and both reviewed the result. Neither found a fault in the write itself. Their findings were in how places and dates are compared, and that part was rewritten: two towns of one name were called "the same town", a shorter place could be offered over a longer one that begins alike, a record could be offered as the source of an event whose date it contradicts, a christening of the tree was not seen beside a record of a baptism, "about 12 March 1850" beside "1850" was called more exact, a long place was shown whole and written cut, and the notice said "taken over" after a press that only cited. One finding was turned down: the list is not put right when a take is undone, which cannot happen while the search window is open.
+
+Not done: places are compared by their words, so "VT" and "Vermont" are not known to be the same, and the window then says only that two places begin alike. A cremation is not set beside a burial. A second event of a type cannot be added where the tree has one. Names, the sex and marriages are not taken over.
+
+Tests: 1185 unit tests (1101 before) and 40 end-to-end tests (39 before).
+
 ### How well a search result fits the person (Phase 4, part 4.1)
 
 Commit [`4e32fe4`](https://github.com/speedyrulz/rulz-ancestry/commit/4e32fe4). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43614279462) passed.
