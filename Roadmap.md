@@ -463,11 +463,11 @@ Planned on 2026-11-14.
 | 4b.5 | Measuring the AI on the made-up cases of part 4.1, beside the app's own labels | To do |
 | 4b.6 | Route C: the user's own API key | To do |
 
-Part 4b.1 is a package that nothing calls yet. It holds the readers of a tree for the AI's tools (a person who may be living is never given, and no free text of the user), the form a record is passed on in, the field that says which services may be passed on (Open Archives and Wikidata so far), and the checks of a quote and of a proposal.
+Part 4b.1 is a package that nothing calls yet. It holds the readers of a tree for the AI's tools (a person who may be living is never given, and no free text of the user), the form a record is passed on in, the field that says which services may be passed on (WikiTree, Open Archives and Wikidata so far), and the checks of a quote and of a proposal.
 
 Decided by the project owner on 2026-11-14:
 
-- **Services at first:** Open Archives and Wikidata. WikiTree follows once its rules on use by an AI have been read by a person: its policy pages refuse automated readers.
+- **Services at first:** Open Archives, Wikidata and WikiTree. Open Archives' page for AI agents allows it in words, and Wikidata's structured data is in the public domain. WikiTree's policy pages refuse automated readers; the project owner read them in a browser, found no rule on use by an AI, for it or against it, and decided later the same day to allow it. WikiTree itself was not asked.
 - **The user starts every session** in the app, for one person or up to three generations, with 10 requests per service (30 at most) and a Stop button.
 - **The AI may choose search words** within limits, and every question is shown as it is asked.
 - **Proposals stay in memory** until the user keeps one.
@@ -495,7 +495,6 @@ Not done in Phase 0:
 | US National Archives Catalog API key | The project owner has one since 2026-11-13. Every user of the app enters their own | Nothing more |
 | An answer from the US National Archives on whether a citation may keep a description's title | Not yet asked | A fuller citation of an Archives result |
 | Anthropic's confirmation that this app may start the user's own Claude Code | Not yet asked | Route B of the AI assistant only (Phase 4b) |
-| WikiTree's rules on passing its profile data to an AI service | Its policy pages refuse automated readers; the project owner has to read them or ask WikiTree. Open Archives and Wikidata were read on 2026-11-14 and allow it | WikiTree in the AI assistant (Phase 4b) |
 | Keys for Geni, DPLA, Europeana, Trove, DigitalNZ | Not yet requested; terms still to confirm | Phase 5 |
 | Microsoft Store developer account | Not yet registered | Phase 6 |
 

@@ -4,6 +4,22 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### WikiTree may be passed on to the optional AI assistant
+
+Commit [`c0a050a`](https://github.com/speedyrulz/rulz-ancestry/commit/c0a050a). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43649641368) passed.
+
+A decision of the project owner, recorded in the code and the plan. Nothing in the app uses the AI assistant's rules yet, so nothing is sent to an AI by this change.
+
+- **What was read:** WikiTree's app policies refuse automated readers, so no tool could read them. The project owner read them in a browser and found no rule on use by an AI, for it or against it.
+- **What was decided:** to allow it on that reading. Open Archives allows it in words and Wikidata's data is in the public domain; WikiTree's pages are silent, and its manifest says so. WikiTree itself was not asked. If it states a rule against it, the setting is taken out again.
+- **What is passed on of a profile:** its name, its sex, and the dates and places of its birth and death, with WikiTree's credit line and the address of the profile. The app asks WikiTree for no biography, and shows only a profile that WikiTree calls public or open and not living. Nothing more is asked of WikiTree for the AI than a search of the user already fetched.
+- **Names and places are as members of WikiTree typed them,** so a remark typed into one of them goes along. Dates are written anew by the app, and the sex and the address cannot carry other text.
+- **For the next part:** only a result of a search may be passed on, never a record that was kept in a tree and read back from its file, which nothing checks again. The code does not tell the two apart yet; the AI session of part 4b.2 has to.
+
+A Claude Opus subagent reviewed the change. Taken from it: the two points above, a test that goes through the WikiTree connector (a living and a private profile are not passed on, and a biography that came unasked is not read), and more exact wording on Wikidata, whose licence allows any use but does not name AI. Nothing was turned down.
+
+Tests: 1288 unit tests (1287 before).
+
 ### The rules of the optional AI assistant (Phase 4b, part 4b.1)
 
 Commit [`c908ac7`](https://github.com/speedyrulz/rulz-ancestry/commit/c908ac7). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43647054939) passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app.
