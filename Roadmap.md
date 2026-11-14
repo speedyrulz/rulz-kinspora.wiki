@@ -34,7 +34,7 @@ Part 4.4 needed a decision of the project owner. The plan has jobs in the backgr
 - **A measurement on labelled cases of made-up people,** which fails when a later change makes the labels worse.
 - 1101 unit tests and 39 end-to-end tests.
 
-Limits of part 4.1: the measurement says nothing of how often a label is right for real records; relatives are not compared; places are compared by the town's name only; the app does not know how common a name is; results are not sorted by fit.
+Limits of part 4.1: the measurement says nothing of how often a label is right for real records; relatives are not compared; places are compared by the town's name only; the app does not know how common a name is; there is no filter that hides what does not fit. Since later on 2026-11-14 the results of one answer of a service stand by their label, those that fit well first; they are not ordered across the pages of "More results".
 
 ### What part 4.2 delivered
 

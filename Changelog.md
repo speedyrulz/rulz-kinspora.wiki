@@ -4,6 +4,24 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### The results that fit a person best stand first
+
+Commit [`40ed958`](https://github.com/speedyrulz/rulz-ancestry/commit/40ed958). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43640172541) passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app.
+
+The results of a service stood in the order the service gave them, so a result labelled "Fits well" could stand below one that only may fit. That was seen when the search for ancestors was tried against WikiTree (the entry below), and the project owner asked for it to be changed.
+
+- **By label:** first the results that fit well, then those that may fit, those with little to go by, and last those that do not fit.
+- **Within one label** the order of the service is kept. An answer without labels, as from a service that searches texts, is left as it came.
+- **In both searches:** the search for one person, and the search for a person and their direct ancestors.
+- **"More results"** in the search for one person: each further page is ordered by itself and added below what is already shown.
+- **A result keeps its place** when its label changes after facts were taken over from it, until the next search.
+
+A Claude Opus subagent reviewed the change. It found nothing in the app that goes by the order of a service, and two sentences of the plan that the change made untrue; both are corrected. It also asked for a result with little to go by in the new test, which was added.
+
+Not done: results are not ordered across the pages of "More results", the inbox is not ordered by fit, and there is no filter that hides what does not fit.
+
+Tests: 1231 unit tests (1230 before) and 44 end-to-end tests.
+
 ### The search for ancestors, tried against WikiTree once
 
 Commit [`301ff27`](https://github.com/speedyrulz/rulz-ancestry/commit/301ff27), a note in the plan only. The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43638648566) passed.
