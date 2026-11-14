@@ -4,6 +4,18 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### The search for ancestors, tried against WikiTree once
+
+Commit [`301ff27`](https://github.com/speedyrulz/rulz-ancestry/commit/301ff27), a note in the plan only. The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43638648566) passed.
+
+The entry below says the search was not tried against the services themselves. With the project owner's go-ahead it was then tried against WikiTree, once: the built app, a tree of three people of public history who died more than 150 years ago (a person and both parents), and WikiTree alone.
+
+- **Three requests were announced and three were sent,** 1.3 and 1.2 seconds apart. Each was answered.
+- **Every person had a result labelled "Fits well",** with the right dates and places. One person had four more results, labelled "May fit" and "Does not fit". One profile was counted as not shown.
+- **Seen in this:** the results of a person stand in the order WikiTree gives them, so one that fits well can stand below one that may fit. The search for one person does the same.
+
+Still not tried: Open Archives, and a service that answers "too many requests" or not at all. Those are covered by the tests only.
+
 ### A search for a person and their direct ancestors in one go (Phase 4, part 4.4)
 
 Commit [`2362c6f`](https://github.com/speedyrulz/rulz-ancestry/commit/2362c6f). The CI run passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app. ([CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43637492561).)

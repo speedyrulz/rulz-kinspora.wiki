@@ -65,7 +65,7 @@ Limits of part 4.3: a kept result is not read again from its source; only the us
 - **The results person by person,** with the labels and buttons of a search for one person. Nothing is written into the tree but by a press for one result.
 - 1230 unit tests and 44 end-to-end tests.
 
-Limits of part 4.4: it was not tried against the services themselves; direct ancestors only, and no way to untick one person; the first 20 results of each service; the app does not remember who was asked for; results are kept or attached one at a time; no source of texts and not Wikidata.
+Limits of part 4.4: it was tried against WikiTree once (three people, three requests, each answered) and not against Open Archives; direct ancestors only, and no way to untick one person; the first 20 results of each service; the app does not remember who was asked for; results are kept or attached one at a time; no source of texts and not Wikidata.
 
 ## Phase 3 in parts
 
