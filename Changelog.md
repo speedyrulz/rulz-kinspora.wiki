@@ -4,6 +4,30 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### A session of the optional AI assistant (Phase 4b, part 4b.2)
+
+Commit [`9fbd9d2`](https://github.com/speedyrulz/rulz-ancestry/commit/9fbd9d2). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43655264876) passed.
+
+The second of six parts of the AI assistant. It has no screen and no connection to an AI yet, and nothing in the app starts a session, so the app behaves as before and nothing is sent to an AI by this change.
+
+- **A session** is the time during which an AI may use the assistant's tools. It starts only from a list the user saw (a person, their ancestors up to three generations, who is left out as living, and the services to ask), after the user agreed to two notices. It ends when the user stops it, after 15 minutes without a call, when the tree closes, when the assistant is turned off, after 500 calls, or when its log cannot be written. Outside a session no tool gives anything.
+- **Eight tools:** `get_session`, `list_sources`, `search_tree`, `get_person`, `get_relatives`, `search_records`, `get_record` and `propose_match`. None edits the tree, reads a file or fetches an address.
+- **What an AI may ask a service** is limited, so that it cannot send words of its own choosing under the user's name. A name must be one the tree has for the person, or another spelling that differs by a letter or two, with nothing added. A year must lie within 10 years of the tree's. The question is checked when it is asked and again just before it is sent.
+- **10 questions per service in a session,** one after the other, a second apart. A question that left counts, whatever became of it; one that never left is given back.
+- **Records** are passed on only from a search of the session, under a reference that holds within it. A record kept in a tree is never read back for the AI.
+- **Proposals** are checked (every reason must quote the record) and held in memory until the user decides. Nothing is written to the tree.
+- **An activity log** in the app's own database holds what was asked and which records were given, never the text of a record or of a reason. It keeps 90 days, is pruned at each start of the app, and can be cleared. It does hold the words an AI asked with.
+
+Three reviewers read the change, each without the others' views: a Claude Opus subagent, Codex and Antigravity. Every finding was checked against the code.
+
+- **Fixed:** the check of a name let an AI's own text through (letters hung onto a word, an initial of the tree standing for any word, strung punctuation, rows of marks); a question on its way when the session ended was shown as not sent and left out of the log; a waiting question could be sent after the session had run out of time; an answer was handed over although the person had come to count as living meanwhile; the check of the years could be stretched; a reference kept its number when the record behind it read otherwise; text an AI sent in place of an id went into the log; old log entries stayed until the next entry was written.
+- **Fixed after a second reading** of the check of a name, which was written anew after the reviews: characters that are not seen and letters of other scripts counted as one changed letter each, so a name could carry something hidden. Another spelling is now taken in Latin, Greek or Cyrillic letters only; in any other script a name is asked for as the tree writes it. The check as it stands now was read by nobody but the primary agent; its tests hold every case the reviews gave.
+- **Turned down:** refusing a session that is started from a living person (starting from oneself is the usual case; the generations are no longer told instead); a PC clock set far ahead emptying the log; the user's own page keeping the name of someone who came to count as living.
+
+Decided while building, open to change by the project owner: during a session an AI may read every person of the open tree who is not living, while questions to a service are for the people of the session only.
+
+Tests: 1401 unit tests (1288 before), and the 44 end-to-end tests. The session was tried by tests only, with made-up people and made-up answers. No AI has used it yet.
+
 ### WikiTree may be passed on to the optional AI assistant
 
 Commit [`c0a050a`](https://github.com/speedyrulz/rulz-ancestry/commit/c0a050a). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43649641368) passed.

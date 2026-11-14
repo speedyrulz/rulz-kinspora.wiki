@@ -81,7 +81,7 @@ These are in the plan but have no manifest yet. Their terms must be confirmed be
 
 ## Sources and the optional AI assistant
 
-The planned AI assistant (Phase 4b) searches through the same connectors, under the same rate limits and quotas. It cannot fetch a website itself, and link-only sources stay link-only.
+The planned AI assistant (Phase 4b) searches through the same connectors, under the same rate limits and quotas. It cannot fetch a website itself, and link-only sources stay link-only. A search by the AI happens only within a session the user started, at most 10 times per source in a session, and only under a name the tree has for the person or a close spelling of it.
 
 A source's record text is sent to the AI only if that source's terms allow it. Each manifest has a field for it, `mayShareWithAi`, which is absent until the source's own pages have been read for this. It is set for Open Archives, whose page for AI agents invites them, and for Wikidata, whose structured data is in the public domain (both read on 2026-11-14). WikiTree's policy pages refuse automated readers; the project owner read them in a browser on 2026-11-14, found no rule on use by an AI, for it or against it, and decided to allow it, so it is set for WikiTree too. Of a WikiTree profile only the name, the sex, and the dates and places of birth and death are passed on; names and places are as its members typed them. The Library of Congress, the Internet Archive and the US National Archives are left out for now.
 
