@@ -4,6 +4,17 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### Installing the connector file in Claude Desktop
+
+Commit [`bdc3b8c`](https://github.com/speedyrulz/rulz-ancestry/commit/bdc3b8c). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43669629621) passed.
+
+Found by the project owner on first use: a double click on the connector file did nothing, since Windows knew no program for it (the packaged Claude Desktop had registered none).
+
+- **The window of the AI assistant now names the ways that work from inside Claude Desktop:** drag the file into its window, or choose it under Settings, Extensions, Advanced settings, "Install Extension".
+- **The connector can find a copy of the app that keeps its data in another folder,** such as a copy that is not installed. It has one optional setting, "Data folder", and the window of such a copy names the folder to choose. An installed copy leaves it empty.
+
+Not tried: whether Claude Desktop accepts the connector with that setting left empty. 1524 unit tests (1521 before).
+
 ### The command for Claude Code is put right
 
 Commit [`e20720c`](https://github.com/speedyrulz/rulz-ancestry/commit/e20720c). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43668530340) passed.
