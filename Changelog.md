@@ -4,6 +4,18 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-15
 
+### Phase 6 planned: a GitHub-only release
+
+Commit [`66097f9`](https://github.com/speedyrulz/rulz-ancestry/commit/66097f9). A change to the plan only; no code changed.
+
+- **The app will be released on GitHub only.** The project owner decided on 2026-11-15 that there is no Microsoft Store build for now. What was found about a Store build is kept in the plan for later.
+- **Six parts:** 6.0 the installer and release groundwork (an app icon, one version number, draft releases built on a tag, and a test that an update and an uninstall keep your trees, settings and packs); 6.1 the groundwork for reports and the family group sheet; 6.2 saving the four charts, and the Ahnentafel; 6.3 accessibility; 6.4 updates; 6.5 the user guide, a privacy statement and the first release.
+- **Living people stay out of every report** unless you ask for them. A living person keeps their place as "Living" with nothing else; what is said of a couple goes when either partner is living; notes, citation texts and pictures are left out, since they may name someone living; and a report about a living person is refused.
+- **Found while planning:** letting the installer choose its folder could put the app inside the folder where trees are kept, so that an uninstall removes them. Part 6.0 tries this and closes it.
+- **No signature removes the Windows SmartScreen warning at once,** so the installer stays unsigned for now and the guide explains the warning. While it is unsigned, the plan recommends that the app only says a new version exists and links to it.
+- **Decisions waiting on the owner:** signing, the first version number, which reports come first, how a living person is shown, how updates behave, and the name.
+- **How it was planned:** design views from Codex and a Claude Sonnet agent, a check of the facts against Microsoft's and Electron's documentation, and a read by Claude Fable 5.2, whose findings were checked against the code and taken.
+
 ### Part 5.4: Papers Past, Trove and a link to Geni
 
 Commit [`3b19a8d`](https://github.com/speedyrulz/rulz-ancestry/commit/3b19a8d). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43772319570) passed.

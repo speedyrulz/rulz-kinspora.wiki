@@ -375,7 +375,7 @@ One shared HTTP client (`packages/connectors/src/http.ts`) reads these values an
 
 - **Build:** `electron-vite` produces three bundles in `apps/desktop/out`: main (ES module), preload (one CommonJS file, as the sandbox requires) and renderer.
 - **Installer:** `electron-builder` produces an NSIS installer for 64-bit Windows. The app code is packed into an `asar` archive; the SQLite binary is kept outside it, because native binaries cannot load from inside the archive.
-- **Signing:** none yet. The planned Microsoft Store package (MSIX) is signed by the Store.
+- **Signing:** none yet. The app is released on GitHub only (decided 2026-11-15); whether to sign the installer is the project owner’s decision.
 
 ## Decisions worth knowing
 

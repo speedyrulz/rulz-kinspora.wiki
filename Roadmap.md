@@ -10,8 +10,8 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | **Done** 2026-11-13 |
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | **Done** 2026-11-14, in parts 4.1 to 4.4. Results are found by a search the user starts, for one person or for a person and their direct ancestors, and not by jobs in the background; how well the labels do was measured in part 4.1 |
 | 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | All six parts built; parts 4b.5 and 4b.6 not yet tried by the project owner |
-| 5. Data packs and more sources | Pack manager, 1950 US census areas, Open Archives dumps; Geni, regional newspapers | Packs install, search offline and uninstall cleanly | In progress: parts 5.0 to 5.4 done 2026-11-15 |
-| 6. Release | Reports, accessibility, app icon, auto-update, MSIX package, Microsoft Store submission, user documentation | Installable from the Microsoft Store and GitHub Releases | Planned |
+| 5. Data packs and more sources | Pack manager, 1950 US census areas, Open Archives dumps; Geni, regional newspapers | Packs install, search offline and uninstall cleanly | **Done.** Parts 5.0 to 5.4 on 2026-11-15 |
+| 6. Release | Reports, accessibility, app icon, updates, user documentation. GitHub only: no Microsoft Store build for now (decided 2026-11-15) | The installer from GitHub Releases installs, updates and uninstalls, keeping trees, settings and packs | Planned in six parts on 2026-11-15 |
 | 7. DNA and extras | Local analysis of raw DNA files; transcription of record images, locally or through the AI assistant | Open-ended | Later |
 
 ## Phase 4 in parts
@@ -513,7 +513,7 @@ Decided by the project owner on 2026-11-14:
 
 Not done in Phase 0:
 
-- The installer has no app icon and is unsigned, so Windows SmartScreen warns when it is run. Signing comes with the Microsoft Store package in Phase 6.
+- The installer has no app icon and is unsigned, so Windows SmartScreen warns when it is run. Phase 6 adds an icon; signing is a decision of the project owner, since no signature removes the warning at once.
 - There is no published release yet. To try the app, build it from source (see [Development](Development)).
 
 ## Waiting on outside parties
@@ -525,7 +525,7 @@ Not done in Phase 0:
 | An answer from the US National Archives on whether a citation may keep a description's title | Not yet asked | A fuller citation of an Archives result |
 | Anthropic's confirmation that this app may start the user's own Claude Code | Not yet asked | Route B of the AI assistant only (Phase 4b) |
 | Keys for Trove and DigitalNZ | Each user applies for their own, if they want one; the app works with Papers Past without a key. Geni is a link only; DPLA and Europeana were left out | Phase 5 (part 5.4) |
-| Microsoft Store developer account | Not yet registered | Phase 6 |
+| Microsoft Store developer account | Not needed: no Store build for now (decided 2026-11-15) | Later, if ever |
 
 Nothing in Phases 1 and 2 depends on any of these.
 
