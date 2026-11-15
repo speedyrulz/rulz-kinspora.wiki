@@ -4,6 +4,30 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### The screens of the optional AI assistant (Phase 4b, part 4b.3)
+
+Commit [`940c407`](https://github.com/speedyrulz/rulz-ancestry/commit/940c407). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43659566952) passed.
+
+The third of six parts of the AI assistant. The assistant can now be turned on, and a session started, watched and stopped. **No AI can be connected yet:** the bridge to an AI app is the next part, and until then nothing but a test calls a tool. The windows say so, and nothing is sent to an AI by this change.
+
+- **A button "AI assistant" on a person's page** opens the assistant's window. Until the user agrees, it shows a notice: what an AI can read and ask and of whom, where that goes, when, what an AI cannot do, and what is kept.
+- **Before a session starts** the window lists who it would be for, who is left out as possibly living, and the services an AI may ask. No service is ticked to begin with.
+- **A session goes on when its window is closed.** A line above the tree says that one is under way, with "Show" and "Stop". The window shows every question that went to a service, as it was asked. A session ends when the page is loaded again, and says that this is why.
+- **The AI's proposals are a third list of the inbox.** An entry shows the record as the AI was given it, the app's own label, the AI's verdict, and each reason with the words of the record it quotes. A reason that did not pass the check is counted and not shown. A proposed record can be compared, kept for later, attached as a source, turned down or forgotten.
+- **A proposed record that is kept takes the AI's reasons along** into the tree's file (a new column, `record_mark.ai_json`, schema version 11), as one step that Undo takes back. When it is read back, every quote is looked up again in the kept record, so a file written by something else cannot put words beside a record as if the record said them.
+- **Keeping, attaching and comparing act on the record as the AI was given it,** whatever a later search reads of the same record.
+- **Proposals of earlier sessions stay** until the tree closes or the assistant is turned off (the latest 1,000 of sessions before the last one).
+- **The activity log can be read on screen,** each entry as a sentence, and cleared. "Turn the assistant off" ends a session and forgets the proposals that were not kept.
+
+Two design views were asked for before building (a Claude Opus subagent and Codex), and both reviewed the result, each without the other's view. A Claude Opus subagent wrote the windows against a contract; the primary agent wrote the rest and read the windows afterwards. Every finding was checked against the code.
+
+- **Fixed:** a proposal about a record the tree already kept offered no way to keep what the AI said of it; a session ended by loading the page again said "You stopped the session"; the line about reasons that are not shown gave one cause where there are two; the limit of 1,000 earlier proposals was said nowhere; the list said that attaching a record keeps a proposal; the notice said the log holds "the names an AI asked with" when it also holds what an AI searched the tree for; "More" in the log could stay for good over a damaged entry.
+- **Turned down:** the end of a session is logged with the count of proposals it still holds, not of those it made; the count on the "Inbox" button could differ from the list for a record whose source the app no longer knows, which a proposal cannot be about.
+
+Decided while building, open to change by the project owner: the assistant is visible now, with the plain statement that no AI can be connected yet (one design view was for hiding it until the next part); a reason that did not pass the check is counted and its words are not shown; a proposal for someone who has come to count as living is still listed, and nothing is sent for it.
+
+Tests: 1449 unit tests (1401 before) and 47 end-to-end tests (44 before). The wording of the notice was written by the primary agent and is for the project owner to read before an AI can connect.
+
 ### A session of the optional AI assistant (Phase 4b, part 4b.2)
 
 Commit [`9fbd9d2`](https://github.com/speedyrulz/rulz-ancestry/commit/9fbd9d2). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43655264876) passed.

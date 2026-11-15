@@ -9,7 +9,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 2. Sources, media, places | Citations, media store and deep-zoom viewer, place gazetteer, map, timeline | A scanned record can be attached, cited and viewed at full zoom | **Done.** Parts 2a, 2b and 2c on 2026-11-12, parts 2d and 2e on 2026-11-13. The test is met for a scan added in the app |
 | 3. Federated search | Shared HTTP client with rate limiting and caching; WikiTree, Wikidata, Library of Congress, Open Archives, US National Archives, Internet Archive; link-only sources and the clip form | A search returns results grouped by source, and one click attaches a record as a citation | **Done** 2026-11-13 |
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | **Done** 2026-11-14, in parts 4.1 to 4.4. Results are found by a search the user starts, for one person or for a person and their direct ancestors, and not by jobs in the background; how well the labels do was measured in part 4.1 |
-| 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | Parts 4b.1 and 4b.2 of six done |
+| 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | Parts 4b.1 to 4b.3 of six done |
 | 5. Data packs and more sources | Pack manager, 1950 US census name index, Open Archives dumps; Geni, regional newspapers | Packs install, search offline and uninstall cleanly | Planned |
 | 6. Release | Reports, accessibility, app icon, auto-update, MSIX package, Microsoft Store submission, user documentation | Installable from the Microsoft Store and GitHub Releases | Planned |
 | 7. DNA and extras | Local analysis of raw DNA files; transcription of record images, locally or through the AI assistant | Open-ended | Later |
@@ -458,7 +458,7 @@ Planned on 2026-11-14.
 | --- | --- | --- |
 | 4b.1 | The rules, with no screen: what the AI's tools read of a tree and of a record, which sources may be passed on, and the check of a quote and of a proposal | Done 2026-11-14 |
 | 4b.2 | An AI session the user starts, for chosen people and services, with a count of requests and an end; proposals held in memory; an activity log | Done 2026-11-14 |
-| 4b.3 | The screens: the consent notice, the window that starts a session and shows what it does, with Stop, and the AI's proposals in the inbox | To do |
+| 4b.3 | The screens: the consent notice, the window that starts a session and shows what it does, with Stop, and the AI's proposals in the inbox | Done 2026-11-14 |
 | 4b.4 | Route A: the connection between the app and Claude Desktop or Claude Code | To do |
 | 4b.5 | Measuring the AI on the made-up cases of part 4.1, beside the app's own labels | To do |
 | 4b.6 | Route C: the user's own API key | To do |
@@ -466,6 +466,15 @@ Planned on 2026-11-14.
 Part 4b.1 is a package that nothing calls yet. It holds the readers of a tree for the AI's tools (a person who may be living is never given, and no free text of the user), the form a record is passed on in, the field that says which services may be passed on (WikiTree, Open Archives and Wikidata so far), and the checks of a quote and of a proposal.
 
 Part 4b.2 is the session, which nothing in the app starts yet. An AI may use the tools only within a session the user started, for a person and up to three generations of their ancestors and for the services the user ticked. A session has 10 questions for each service and 500 calls in all, and it ends on Stop, after 15 minutes without a call, when the tree closes or when the assistant is turned off. A question to a service must be under a name the tree has for the person, or another spelling that differs by a letter or two, with years within 10 of the tree's. Proposals stay in memory, and every call is written to an activity log that keeps 90 days.
+
+Part 4b.3 is the screens. A button "AI assistant" on a person's page opens a window that shows the notice until the user agrees, then lists who a session would be for and which services it may ask, and shows a session while it is under way, with every question as it was asked. A session goes on when the window is closed, with a line above the tree, and ends when the page is loaded again. The AI's proposals are a third list of the inbox, each with the reasons whose quotes the app found in the record; a proposed record that is kept takes those reasons along into the tree's file, where they are checked again whenever they are read back. The activity log can be read and cleared on screen. No AI can be connected before part 4b.4, and the windows say so.
+
+Decided while building part 4b.3, open to change by the project owner:
+
+- **The assistant is visible before an AI can be connected,** with the plain statement that none can be yet.
+- **Proposals of earlier sessions stay** until the tree closes or the assistant is turned off.
+- **A reason whose quote the app did not find is counted, and its words are not shown.**
+- **No service is ticked to begin with** when a session is set up.
 
 Decided while building part 4b.2, open to change by the project owner:
 
