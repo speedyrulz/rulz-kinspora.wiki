@@ -4,6 +4,17 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### Calls from Claude Code reach a session
+
+Commits [`5e2712c`](https://github.com/speedyrulz/rulz-ancestry/commit/5e2712c) and [`f926111`](https://github.com/speedyrulz/rulz-ancestry/commit/f926111) (documents only). The CI run of the first was cancelled by the second push; the [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43678490490) of the second, which holds both, passed.
+
+The connector that the app's command added to Claude Code was called from a Claude Code session while the project owner had a session under way in a copy of the app started from its source code. `docs/PLAN.md` (part 4b.4, "Tried with Claude Code") and the README say what was seen:
+
+- **The seven tools that read answered as the rules say.** A child who may be living stood as "Living person" and nothing more, and the search of the tree did not list them.
+- **`search_records` refused** a name unlike the tree's, a person the session is not for, a year far from the tree's and a source the session does not ask, each with its reason and none of them counted.
+- **Questions were counted once each,** and the same question asked again came from the earlier answer without being counted.
+- **Not tried:** `propose_match` from Claude Code, how the window of the session showed the connection, and the research instructions, which Claude Code did not hand to the session as a tool.
+
 ### Two lines of the plan brought in step
 
 Commit [`a3d7d16`](https://github.com/speedyrulz/rulz-ancestry/commit/a3d7d16) (documents only). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43677446038) passed.
