@@ -40,7 +40,8 @@ There is no connector for the FamilySearch Family Tree. It was planned as an opt
 
 | Source | Provides | Notes |
 | --- | --- | --- |
-| 1950 US Census (National Archives) | A name index and page images | Over 165 TB in full, so a pack holds only the name index; images load one at a time. The index was machine-read from handwriting and contains errors |
+| 1950 US Census (National Archives) | Page images, maps, enumeration district descriptions | Over 165 TB in full. It has no name index to download (checked 2026-11-15); the National Archives' name search is on its website only. A pack will hold the census areas, and images load one at a time |
+| Open Archives dumps | Records of Dutch and Belgian archives, one archive at a time | CC0. About 9-10 GB compressed for all archives; a built pack is about 1.4 times its unpacked file. Archives that forbid republication are left out |
 | 1940 US Census (National Archives) | Page images, maps, enumeration district descriptions | About 15 TB. No name index was found, so browsing is by enumeration district |
 
 ### Link only

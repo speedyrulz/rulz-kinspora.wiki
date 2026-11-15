@@ -4,6 +4,18 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-15
 
+### Phase 5 planned: data packs
+
+Commit [`f92ddbe`](https://github.com/speedyrulz/rulz-ancestry/commit/f92ddbe). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43720315933) passed.
+
+A plan, no code. Phase 5 adds data packs: open datasets you choose to download, built into an index on your own PC and searched with no internet.
+
+- **The 1950 US census has no name list to download.** The National Archives' public copy holds the page images, maps and a list of enumeration districts per state; its name search is on its website only. So the 1950 pack will hold the census areas, to browse by state, county and district and open a page's image when you ask, and a button will open the National Archives' own name search for the selected person.
+- **Open Archives packs** are picked one archive at a time, with the download size and an estimate of the pack's size shown first. Their dumps are CC0. The live Open Archives search stays, and a record found both ways counts as one.
+- **How packs work:** each is its own database file, built on your PC from the source's files (the project hosts nothing), kept apart from your tree and searched in the background so the app does not stall. Free space is checked before and during a build, an update replaces a pack only once the new one is checked, and a citation keeps its own text and link, so it still reads after its pack is removed.
+- **Part 5.0, a test on two small real Open Archives files,** showed that a dump's record is the same record the live search returns, that its files hold one line per record rather than per person, and that a name search in a pack takes a millisecond or two. The largest archives may make packs of tens of gigabytes.
+- **Reviews:** design views by Codex and Grok, facts checked by a Claude Sonnet agent, the plan read by Claude Fable 5.2, which found eight changes, all taken.
+
 ### Part 4b.6: route C, your own Anthropic API key
 
 Commit [`ed38634`](https://github.com/speedyrulz/rulz-ancestry/commit/ed38634). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43714898599) passed.
