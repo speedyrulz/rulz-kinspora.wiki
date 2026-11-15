@@ -4,6 +4,17 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### Two lines of the plan brought in step
+
+Commit [`a3d7d16`](https://github.com/speedyrulz/rulz-ancestry/commit/a3d7d16) (documents only). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43677446038) passed.
+
+Under "Not done" of part 4b.4, `docs/PLAN.md` still said that the bridge was never tried with Claude Desktop or Claude Code, and that the connector file finds an installed copy only. Later lines of the same list said otherwise. The two lines now say what is known:
+
+- **Tried:** Claude Desktop takes the connector with its "Data folder" left empty and reaches a copy of the app started from its source code.
+- **Still open:** whether a call from Claude Code reaches a session, which Node.js Claude Desktop runs the bridge with, and how either app shows the research instructions.
+
+No other page of this wiki carried the old wording.
+
 ### The connection was tried with Claude Desktop
 
 Commit [`aeb0b75`](https://github.com/speedyrulz/rulz-ancestry/commit/aeb0b75) (documents only). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43671438072) passed.
