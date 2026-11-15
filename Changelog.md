@@ -4,6 +4,17 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-15
 
+### Part 5.2: Open Archives packs
+
+Commit [`eba53a1`](https://github.com/speedyrulz/rulz-ancestry/commit/eba53a1). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43736280445) passed.
+
+You can now add a data pack: an archive of Open Archives, downloaded once and searched on your PC with no internet.
+
+- **"Add a pack" in the Packs window.** Nothing is asked of the internet until you press "Look up Open Archives' archives". The list holds only the archives Open Archives offers under CC0. Choosing one shows its files and their sizes, the download size, about how large the pack will be once built, and the free space, then Install, Update, or "up to date". The window says which two addresses are asked (`openarchieven.nl`, and its file host for the sizes); nothing about you or your tree is sent.
+- **What you saw is what is installed.** An archive's description is held for 15 minutes and is the only thing that can be installed; after that the window asks you to look again. A file that changed since it was listed stops the install and keeps the pack you had. An archive's page must say CC0 in every licence link on it.
+- **One record, found two ways.** A record you kept or turned down online counts as kept or turned down when the same record turns up in a pack, and the other way round, for that person of your tree only. Merging two people keeps the marks of both forms.
+- **Reviews:** the build plan read by Claude Fable 5.2 (thirteen changes, all taken); built by a Claude Sonnet agent, Codex and Antigravity; reviewed by Codex (six findings) and Grok (six findings, one shared), all fixed. 1,801 unit tests and the end-to-end tests pass, including an install in the packaged app with the network stood in for. Not yet tried: a real download from Open Archives, and clicking through "Add a pack" in the app.
+
 ### Part 5.1: the pack manager
 
 Commit [`68b89a1`](https://github.com/speedyrulz/rulz-ancestry/commit/68b89a1). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43729887015) passed.

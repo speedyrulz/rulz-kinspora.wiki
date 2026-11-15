@@ -269,12 +269,16 @@ A data pack is an open dataset the user chooses, built into its own SQLite file 
 | `apps/desktop/src/main/packs.ts` | `PackManager`: the packs folder and its marker file, install, swap, cancel, remove, and the sweep at start |
 | `apps/desktop/src/main/packbuild.ts`, `packbuild.worker.ts` | The build, in a worker thread |
 | `apps/desktop/src/main/packsearch.ts`, `packsearch.worker.ts` | The search, in a second worker thread that holds one read-only connection per pack |
+| `packages/connectors/src/sources/open-archives/catalogue.ts` | Reads Open Archives' catalogue (CC0 archives only) and an archive's page for its CSV files and licence links |
+| `apps/desktop/src/main/packoffers.ts` | `PackOffers`: the list of archives, one archive described (page and file sizes, held 15 minutes), and install from that description only |
 
 - **Never attached.** A pack is opened `readonly` and `fileMustExist` on its own connection, never through the tree's database code, and never written once built.
 - **Every query is bounded.** `better-sqlite3` cannot interrupt a query, and ending a worker waits for the query under way, so every pack query has a limit and calls a function that throws as soon as a shared stop flag is set.
 - **Stage, check, switch.** A pack is built as `<id>.pack.new`, checked, and swapped in while searches of it wait and the search worker has let go of the old file; on any failure the old pack is put back. A `job.lock` marks a job under way.
 - **Only its own files.** The manager works only in a folder that holds its marker file, touches only names it makes, and never follows or deletes a link.
 - **Identity and route.** In the record search a pack is the route `pack:<id>`; what is kept or cited from it is kept under the source it came from (`open-archives`), so that a record is one source whether it was found in a pack or online.
+- **One record, two keys.** A live result is keyed `archive:identifier/<pid>`, a pack result `archive:identifier/_SLOT`. A result's own mark counts first; without one, a mark of the same record in the other form counts for that person, kept winning (`recordmarks.ts`).
+- **What was shown is what is installed.** The window passes only an archive's code; the main process installs from the description it holds, and the manager checks each file's length and ETag on the download.
 
 ## The timeline and the map
 
