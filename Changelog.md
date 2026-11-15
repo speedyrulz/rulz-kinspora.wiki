@@ -4,6 +4,31 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### The bridge from an AI app to the optional AI assistant (Phase 4b, part 4b.4)
+
+Commit [`217150a`](https://github.com/speedyrulz/rulz-ancestry/commit/217150a). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43664631814) passed.
+
+The fourth of six parts of the AI assistant. Claude Desktop and Claude Code on the same PC can now reach a session the user started. **This was tried with tests that stand in for an AI app, and not yet with Claude Desktop or Claude Code themselves.**
+
+- **A bridge program** ships with the app: a small local tool server (Model Context Protocol, over standard input and output) that an AI app starts. It lists the eight tools and the research instructions, and hands every call to the app. It holds no tree, no record and no rule of its own.
+- **The app listens only while a session is under way,** on a named pipe of the PC with a new random name and a new key for each session. Both are in a file in the app's data folder for as long as the session lasts. Outside a session there is no pipe, no key and no file.
+- **Each side proves that it holds the key, and the key never crosses the pipe** (HMAC-SHA256 over the side, the name of the pipe and a fresh random number of each side). The app says nothing on a connection before it was sent a greeting; the bridge sends no call to anything that has not proved itself.
+- **For Claude Desktop** the assistant's window hands out a connector file (`.mcpb`) that the user opens once. **For Claude Code** it shows a command to copy, which needs Node.js 18 or later on the PC.
+- **The window of a session shows which program is connected,** by the name it gave itself, and the activity log notes each connection.
+- **A session now ends after two hours at the latest** and when the app is closed, and a call that names no tool or sends what its tool does not take no longer keeps a session from ending for want of calls.
+- **The notice is at version 2,** so it is shown again. It says how an AI app connects, and that another program running under the same Windows account could read the key during a session.
+
+Two design views were asked for before building (a Claude Opus subagent and Codex). Three helpers reviewed the result, each without the others' views: a Claude Opus subagent, Codex and Antigravity (whose first run ended at its time limit with nothing; its second read the bridge and the pipe only). Every finding was checked against the code.
+
+- **Fixed:** an account that can only open the pipe could hold every place to wait and keep the bridge out; the command for Claude Code had a bare `--`, which Windows PowerShell takes away before some installs of Claude Code see it; one call with an over-long name ended the connection and every other call with it; a connection that was turned away was still read; a session ended for time only when something asked, so the pipe could outlast it for a while; a program that reads none of its answers could make the app hold them without end; the connector file does not find a copy of the app that keeps its data in another folder, and the window did not say so; the bridge said "no session" when something else was the matter.
+- **Turned down:** a write to the activity log can fail when the app is quitting (it is caught, and nothing depends on it); an unknown tool called outside a session is answered "no session".
+
+Decided while building, open to change by the project owner: the app listens only during a session, with a new key each time (one design view was for listening whenever the assistant is on); Claude Code needs Node.js on the PC (no Node.js is shipped, and the app's own program is not the bridge); a session lasts two hours at the most; the switch that let a test call the tools is gone, and the end-to-end tests go through the real bridge.
+
+Not done: nothing was tried with a real AI app, so whether Claude Desktop takes the connector file as it is is not known. Windows lets every account open such a pipe for reading, and Node.js gives no say over that; an account that only reads is told nothing. The wording of the notice and of the research instructions is for the project owner to read.
+
+Tests: 1517 unit tests (1449 before) and 47 end-to-end tests.
+
 ### The screens of the optional AI assistant (Phase 4b, part 4b.3)
 
 Commit [`940c407`](https://github.com/speedyrulz/rulz-ancestry/commit/940c407). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43659566952) passed.
