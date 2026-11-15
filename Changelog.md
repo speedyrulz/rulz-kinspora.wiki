@@ -2,6 +2,18 @@
 
 Newest first. An entry is added after every push or merge to `main`.
 
+## 2026-11-15
+
+### Proposals from Claude Code reach the inbox
+
+Commit [`aeefa4d`](https://github.com/speedyrulz/rulz-ancestry/commit/aeefa4d) (documents only). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43679349308) passed.
+
+`propose_match` was called from Claude Code in a second session, for three people. `docs/PLAN.md` (part 4b.4, "Tried with Claude Code") and the README now say so:
+
+- **Refused, each with its reason:** a proposal whose every quote was made up, a verdict "fits" with only a reason against, a reference no answer gave, a person the session is not for, and a record found for another person of the session.
+- **Filed:** two proposals. From one, a made-up quote was dropped and its other reasons kept. A second proposal for the same record took the place of the first. The project owner saw both in the inbox as filed.
+- **Seen on the way:** WikiTree's search of a common name is loose. It gave given names that only look alike, 335 results in all, so an AI has many results that do not fit to weigh.
+
 ## 2026-11-14
 
 ### Calls from Claude Code reach a session
