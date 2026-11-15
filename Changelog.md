@@ -4,6 +4,20 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-15
 
+### Part 5.4: Papers Past, Trove and a link to Geni
+
+Commit [`3b19a8d`](https://github.com/speedyrulz/rulz-ancestry/commit/3b19a8d). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43772319570) passed.
+
+The words search of a person's record search window now also asks two newspaper archives: Papers Past (New Zealand) and Trove (Australia). A new link opens Geni's search in your browser.
+
+- **Papers Past,** through the DigitalNZ API, works without a key. Without one, it is asked through an allowance that DigitalNZ shares among everyone who sends no key, so the app sends at most 200 such requests a day from one PC. You can add a free key of your own; it is kept encrypted by Windows, sent only in a request header, and never shown back to the window. A saved key that cannot be read stops the search rather than falling back to the shared allowance.
+- **Trove** needs a key of your own, which the National Library of Australia gives out for free on application (it takes about a week). Until a key is added Trove is off, and the window links to where to apply. Trove's credit links to its own site.
+- **Citations keep no article text:** the heading, the newspaper, the date, the page and the link. A Trove result shows a short snippet, which is never kept, also not when a result is kept for later or turned down. A Test button tries a saved key with one fixed word, which sends nothing about anyone.
+- **What is sent:** the words and the years, and your key where one is saved. The US state of the form goes to the Library of Congress only. Nothing is sent for anyone who may be living, and neither source is used by searches of several people or by the AI assistant. A range of years in which an archive holds nothing is refused with a message instead of searching every year. The record search notice is now version 7.
+- **Geni** is a link only: the app never asks Geni. It sends the first and last name to Geni's own search in your browser, and is refused for anyone who may be living.
+- **Left out:** Europeana, Gallica and the Digital Public Library of America.
+- **Reviews:** the build plan read by Claude Fable 5.2 (all changes taken); built by Claude Sonnet agents (the key handling, Papers Past and the Geni link, the main process), Codex (Trove) and Grok (the window); reviewed by Codex and Grok. All five findings were real and fixed, one found by both. 1,954 unit tests and the end-to-end tests pass in the built and the packaged app, with the network stood in for. Not yet tried: a live call to either archive (the request and answer shapes come from their documentation), and Geni's search page for a visitor who is not logged in.
+
 ### Part 5.3: the 1950 census areas pack
 
 Commit [`2bf0efb`](https://github.com/speedyrulz/rulz-ancestry/commit/2bf0efb). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43748948135) passed.

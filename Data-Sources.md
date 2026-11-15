@@ -34,6 +34,8 @@ The US National Archives ask of every app that uses their API: that nothing the 
 | [US National Archives Catalog](https://catalog.archives.gov) | Military, immigration and naturalization record descriptions and scans. Built: the search of descriptions for words | Free key requested by email; each user types their own into the app, which keeps it encrypted by Windows | 10,000 queries per month per key; the app stops at 9,000 |
 | [Open Archives](https://www.openarchieven.nl) | Dutch and Belgian civil and church records. Built: the search for a person by name and a span of years | No key | 4 requests per second |
 | [Wikidata](https://www.wikidata.org) | Entries for people of some note. Built: the search for a person by name, through the Query Service | No key | A share of processing time, no number of requests; the app limits itself to 30 requests per minute |
+| [Papers Past](https://paperspast.natlib.govt.nz) (National Library of New Zealand), through [DigitalNZ](https://digitalnz.org) | New Zealand newspapers. Built: the search of articles for words, asking only the heading, newspaper, date and link | No key needed: requests without one share an allowance among everyone, so the app sends at most 200 a day from one PC. A free key of your own is optional, kept encrypted by Windows | 10,000 requests a day per key; the app asks at most once every two seconds |
+| [Trove](https://trove.nla.gov.au) (National Library of Australia) | Australian newspapers. Built: the search of articles for words, with a short snippet shown and never kept | A free key of your own, by application (about a week); the terms keep a key to whoever obtained it. Off until a key is added | 200 requests a minute; the app asks at most once a second |
 There is no connector for the FamilySearch Family Tree. It was planned as an optional one; the project's application of 2026-11-11 was answered on 2026-11-13 without access, and the connector was dropped. FamilySearch is reached only through the link below.
 
 ### Data packs
@@ -50,6 +52,7 @@ There is no connector for the FamilySearch Family Tree. It was planned as an opt
 | --- | --- |
 | [Find a Grave](https://www.findagrave.com) | No public API. Governed by the Ancestry terms, which bar bulk or automated collection |
 | [FamilySearch](https://www.familysearch.org) record search | FamilySearch does not let an outside app search or show its historical records |
+| [Geni](https://www.geni.com) people search | Every call to its API needs the user’s own Geni login and a registered app, and its terms bar keeping what it returns. The link carries the first and last name only, and is refused for anyone who may be living (part 5.4) |
 
 Both are built since 2026-11-13: a button in the search window opens a search for the person's name and years at the site, in your own browser, and "Cite a page you found there" turns the address of a page into a source. The app fetches neither site. The form of each search address was taken from what is publicly written about the site and has not been tried against it.
 
@@ -76,7 +79,7 @@ Neither is a connector, and neither has a manifest: nothing is searched at GeoNa
 
 These are in the plan but have no manifest yet. Their terms must be confirmed before a connector is built.
 
-- **Live APIs:** Geni, Digital Public Library of America, Europeana, Trove, DigitalNZ and Papers Past, Gallica.
+- **Live APIs:** none for now. Digital Public Library of America, Europeana and Gallica were left out in part 5.4.
 - **Data packs:** Open Archives dumps, Reclaim the Records indexes, US Veterans Affairs gravesite data, Commonwealth War Graves data.
 - **Link only:** FreeBMD, FreeCEN, FreeREG, Ellis Island, JewishGen, IrishGenealogy.ie, Library and Archives Canada, ScotlandsPeople.
 
