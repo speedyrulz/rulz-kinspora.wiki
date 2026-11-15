@@ -4,6 +4,25 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### The connection was tried with Claude Desktop
+
+Commit [`aeb0b75`](https://github.com/speedyrulz/rulz-ancestry/commit/aeb0b75) (documents only). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43671438072) passed.
+
+After the three fixes below, the project owner connected Claude Desktop to a session and used it: the connector installed from the app's file, with its "Data folder" left empty, reached a session of a copy of the app started from its source code. The README and the plan no longer say that the connection was never tried with Claude itself.
+
+Still not tried: calls from Claude Code (its command added the connector). Which tools were called, and how the research instructions showed in Claude Desktop, was not written down.
+
+### The connector finds a copy started from the source code
+
+Commit [`0e79977`](https://github.com/speedyrulz/rulz-ancestry/commit/0e79977). Its own CI run was cancelled by the next push; the [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43671438072) of the commit after it, which holds the same code, passed.
+
+Found by the project owner on first use with Claude Desktop: the connector was installed with its "Data folder" left empty while the app ran from its source code. The bridge looked in the folder of an installed copy only, and told Claude that no session was under way though one was.
+
+- **Told no folder, the bridge now looks in two places:** where an installed copy keeps its data, and then where a copy started from the source code does. It takes the first session that takes it; a file left by another copy does not stand in the way.
+- **Where both copies have a session at once,** the installed one is taken. The "Data folder" setting of the connector, and the folder the command for Claude Code names, decide otherwise.
+
+This first use also showed that Claude Desktop installs the connector with the setting left empty, lists its tools and starts the bridge. A Claude Opus subagent reviewed the change and found nothing serious. 1526 unit tests (1524 before).
+
 ### Installing the connector file in Claude Desktop
 
 Commit [`bdc3b8c`](https://github.com/speedyrulz/rulz-ancestry/commit/bdc3b8c). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43669629621) passed.
