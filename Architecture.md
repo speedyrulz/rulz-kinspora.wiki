@@ -271,6 +271,9 @@ A data pack is an open dataset the user chooses, built into its own SQLite file 
 | `apps/desktop/src/main/packsearch.ts`, `packsearch.worker.ts` | The search, in a second worker thread that holds one read-only connection per pack |
 | `packages/connectors/src/sources/open-archives/catalogue.ts` | Reads Open Archives' catalogue (CC0 archives only) and an archive's page for its CSV files and licence links |
 | `apps/desktop/src/main/packoffers.ts` | `PackOffers`: the list of archives, one archive described (page and file sizes, held 15 minutes), and install from that description only |
+| `packages/connectors/src/sources/nara-1950-census/census.ts` | The 1950 census bucket's listing and one state's metadata file: path checks, limits, and the image address built from the app's own bucket constant |
+| `apps/desktop/src/main/censusoffers.ts` | The bucket's list of states, and install from a listing held 15 minutes |
+| `apps/desktop/src/main/censuspages.ts` | `CensusService`: browsing a census pack, one page image on demand (never stored), and the citation of the page last served |
 
 - **Never attached.** A pack is opened `readonly` and `fileMustExist` on its own connection, never through the tree's database code, and never written once built.
 - **Every query is bounded.** `better-sqlite3` cannot interrupt a query, and ending a worker waits for the query under way, so every pack query has a limit and calls a function that throws as soon as a shared stop flag is set.
@@ -278,6 +281,8 @@ A data pack is an open dataset the user chooses, built into its own SQLite file 
 - **Only its own files.** The manager works only in a folder that holds its marker file, touches only names it makes, and never follows or deletes a link.
 - **Identity and route.** In the record search a pack is the route `pack:<id>`; what is kept or cited from it is kept under the source it came from (`open-archives`), so that a record is one source whether it was found in a pack or online.
 - **One record, two keys.** A live result is keyed `archive:identifier/<pid>`, a pack result `archive:identifier/_SLOT`. A result's own mark counts first; without one, a mark of the same record in the other form counts for that person, kept winning (`recordmarks.ts`).
+- **Each kind its own builder.** A pack kind names its build and its space factor: Open Archives packs are records searched by name; a 1950 census pack is one row per enumeration district, browsed by county through bounded `distinct`, `list` and `get` reads, and never a route of the person search.
+- **One pack generation.** The manager raises a pack's generation when it is replaced or removed. Every census district reference carries it, and a reference of another generation is refused, so a page image or citation never mixes two versions of a pack.
 - **What was shown is what is installed.** The window passes only an archive's code; the main process installs from the description it holds, and the manager checks each file's length and ETag on the download.
 
 ## The timeline and the map

@@ -4,6 +4,19 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-15
 
+### Part 5.3: the 1950 census areas pack
+
+Commit [`2bf0efb`](https://github.com/speedyrulz/rulz-ancestry/commit/2bf0efb). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43748948135) passed.
+
+You can now install a state of the 1950 US census as a pack, browse its enumeration districts on your PC, and look at and cite a census page.
+
+- **"1950 US census" under "Add a pack".** Nothing is asked until you press its button. It lists the states and territories in the National Archives' public bucket (`nara-1950-census.s3.us-east-2.amazonaws.com`) with the download size, about how large the pack will be (about 1.5 times the download) and Install, Update or "up to date". As with Open Archives, what you saw is what is installed, and the listing is held 15 minutes.
+- **A "1950 census" panel in a person's record search window.** Choose a state, a county, then a district from a list you can filter by its description and page through; a district shows its full description and its pages. Browsing reads only the pack on your PC.
+- **Viewing a page** asks the bucket for that one image and nothing about the person, after the search notice is agreed (now version 6, which names the bucket). The image is shown in the app and never saved. Browsing, viewing and citing work for every person of the tree, including someone who may be living, since nothing about them is sent.
+- **"Cite this page"** cites only the page on screen: the 1950 census as the source, a page reading state, county, district, image and roll, and the image's own address. If the pack was replaced or removed meanwhile, the app asks you to choose the district again rather than mix two versions.
+- **NARA's name search** is a new link to the National Archives' 1950 census site, which the app never asks itself. It sends only the name, is listed only for someone born in 1950 or earlier or with no known birth year, and is refused for anyone who may be living. An "Open at NARA" button opens a district there.
+- **Reviews:** the build plan read by Claude Fable 5.2 (nine changes, all taken); built by a Claude Sonnet agent (pack, browsing, page image, citing), Grok (the name-search link) and Codex (the window); reviewed by Codex, Grok and a Claude Sonnet agent, with a second round on the fixes. Every finding was checked against the code; those turned down are explained in the plan. 1,893 unit tests and the end-to-end tests pass, including install, browse, a page and a citation in the packaged app with the network stood in for. Not yet tried: a real state file from the bucket, the two NARA addresses (read from the site's code, not tested), and clicking through the panel in the app.
+
 ### Part 5.2: Open Archives packs
 
 Commit [`eba53a1`](https://github.com/speedyrulz/rulz-ancestry/commit/eba53a1). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43736280445) passed.
