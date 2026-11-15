@@ -4,6 +4,14 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-14
 
+### The command for Claude Code is put right
+
+Commit [`e20720c`](https://github.com/speedyrulz/rulz-ancestry/commit/e20720c). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43668530340) passed.
+
+The command the AI assistant shows for Claude Code had the name of the server after `--env`. That option takes several values, so Claude Code read the name as one more of them and refused the command ("Invalid environment variable format"). Every copy of the app that keeps its data outside the usual folder has `--env` in its command, which is every copy that is not installed. The project owner found it on first use; no review had, and no test had run the command.
+
+The name now stands before the options: `claude mcp add rulz-ancestry --scope user --transport stdio "--" node "<path>\bridge.cjs"`, as tried with Claude Code 2.1.323. The command is made by a function of its own with unit tests. 1521 unit tests (1517 before).
+
 ### The bridge from an AI app to the optional AI assistant (Phase 4b, part 4b.4)
 
 Commit [`217150a`](https://github.com/speedyrulz/rulz-ancestry/commit/217150a). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43664631814) passed.
