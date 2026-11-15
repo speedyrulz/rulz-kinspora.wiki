@@ -4,6 +4,19 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-15
 
+### Part 5.1: the pack manager
+
+Commit [`68b89a1`](https://github.com/speedyrulz/rulz-ancestry/commit/68b89a1). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43729887015) passed.
+
+The machinery for data packs: open datasets built into an index on your PC and searched with no internet. There is no button to add a pack yet; the list of Open Archives' archives to choose from comes in part 5.2.
+
+- **A pack is its own file,** apart from your tree, opened read-only and searched in the background so the app does not stall. Each search has a limit and can be stopped at once.
+- **Installing a pack** checks the free space before and after the download, builds the pack in the background, checks it, and only then puts it in place of the old one; if anything fails, the old one stays. Removing a pack never waits on a search. At start the app clears what an interrupted job left behind, touching only its own files in the packs folder.
+- **The packs folder** is in the app's own profile while the app is not installed, and in the local (not roaming) application data folder once it is.
+- **A pack is a source in the record search,** searched on your PC with nothing sent anywhere. Of a record it shows only the person whose name fits, and, like the live search, nobody from a record of the last 110 years. A result you keep, turn down or cite is kept under Open Archives, cited with the day the pack was downloaded, so the citation still reads once the pack is gone. Searches of several people at once and the AI assistant do not use packs.
+- **A "Packs" window** lists the packs on this PC with their size and licence, the folder and its free space, and a job under way, which can be cancelled; a pack can be removed.
+- **Reviews:** the build plan read by Claude Fable 5.2 (twelve changes, all taken); built by Claude Sonnet agents and Antigravity; reviewed by Codex (nine findings) and Grok (three findings), all fixed with a test each. 1,747 unit tests and the end-to-end tests pass, including a pack search in the packaged app. Not yet tried: a real download, quitting during a job, the installed app's folder.
+
 ### Phase 5 planned: data packs
 
 Commit [`f92ddbe`](https://github.com/speedyrulz/rulz-ancestry/commit/f92ddbe). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43720315933) passed.

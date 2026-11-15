@@ -8,7 +8,7 @@ RulZ Ancestry is a local-first desktop app. There is no server and no account: t
 | --- | --- |
 | `apps/desktop` | The Electron app: main process, preload script, React user interface, end-to-end tests, installer configuration |
 | `packages/core` | Domain logic with no Electron dependency. Today: record ids, date parsing and wording, life-span formatting, the lists of allowed values (sex, name types, event types), reading and writing GEDCOM text, including source records, citation lines, media records and the lines that name a file, chart layout, relationship names, the scoring of possible duplicates, telling the kind of a file from its first bytes, and the folding, wording and ranking of place names. Later: matching against records from outside sources |
-| `packages/db` | The tree database: SQLite access through `better-sqlite3`, schema migrations, typed functions for people, names, families and events, undo and redo, search, backup and restore, GEDCOM and GEDZip import and export, the rule for who may be living, the people a chart needs, the relationship search, the duplicate scan and merging, sources and citations, the media folder with the files attached to records, a reader and writer for zip archives, the places of a tree with their links, and the gazetteer file, which it builds from GeoNames' lists and searches. Also the app database that holds settings and the recent-tree list |
+| `packages/db` | The tree database: SQLite access through `better-sqlite3`, schema migrations, typed functions for people, names, families and events, undo and redo, search, backup and restore, GEDCOM and GEDZip import and export, the rule for who may be living, the people a chart needs, the relationship search, the duplicate scan and merging, sources and citations, the media folder with the files attached to records, a reader and writer for zip archives, the places of a tree with their links, and the gazetteer file, which it builds from GeoNames' lists and searches, and the data pack file (`pack.ts`). Also the app database that holds settings and the recent-tree list |
 | `packages/connectors` | One folder per data source, each with a manifest of its limits and terms; the shared HTTP client; the WikiTree search; and the builder of search links for sites the app never fetches |
 | `packages/ai` | The rules of the optional AI assistant: what its tools may read of a tree and of a record, the tools and what each takes, the limits on what may be asked of a source, and the checks of a quote and of a proposal. Also a tool that measures an AI's proposals on made-up cases (`scripts/measure.mjs`), which the app does not use |
 | `docs` | The project plan and the access checklist |
@@ -257,6 +257,24 @@ An event keeps its place as the text the user typed. A gazetteer is a list of pl
 - **The fetch is handed in.** `GazetteerService` takes the function that fetches as an argument: Electron's `net.fetch` in the app, a function that serves sample files in the tests.
 - **GEDCOM is left alone.** A link is not written to a file. Coordinates a file gives under a place stay lines kept as written.
 - **Limits.** The six countries are fixed in the code. Texts that differ only in the case of a letter outside A to Z are two places. A place text of more than 500 characters can be listed but not linked.
+
+### Data packs
+
+A data pack is an open dataset the user chooses, built into its own SQLite file on their PC. The design is in the [Phase 5 breakdown of the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#phase-5-breakdown).
+
+| File | What it does |
+| --- | --- |
+| `packages/db/src/pack.ts` | The pack file: `PackWriter` and `PackReader`, the source's columns as its header gives them, an indexed year, and an FTS5 index over names and places |
+| `packages/connectors/src/sources/open-archives/pack.ts` | Turns a row of an Open Archives dump into one record per person whose name fits, keyed `archive:identifier/_SLOT`, with the live search's address |
+| `apps/desktop/src/main/packs.ts` | `PackManager`: the packs folder and its marker file, install, swap, cancel, remove, and the sweep at start |
+| `apps/desktop/src/main/packbuild.ts`, `packbuild.worker.ts` | The build, in a worker thread |
+| `apps/desktop/src/main/packsearch.ts`, `packsearch.worker.ts` | The search, in a second worker thread that holds one read-only connection per pack |
+
+- **Never attached.** A pack is opened `readonly` and `fileMustExist` on its own connection, never through the tree's database code, and never written once built.
+- **Every query is bounded.** `better-sqlite3` cannot interrupt a query, and ending a worker waits for the query under way, so every pack query has a limit and calls a function that throws as soon as a shared stop flag is set.
+- **Stage, check, switch.** A pack is built as `<id>.pack.new`, checked, and swapped in while searches of it wait and the search worker has let go of the old file; on any failure the old pack is put back. A `job.lock` marks a job under way.
+- **Only its own files.** The manager works only in a folder that holds its marker file, touches only names it makes, and never follows or deletes a link.
+- **Identity and route.** In the record search a pack is the route `pack:<id>`; what is kept or cited from it is kept under the source it came from (`open-archives`), so that a record is one source whether it was found in a pack or online.
 
 ## The timeline and the map
 
