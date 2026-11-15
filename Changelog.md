@@ -4,6 +4,20 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-15
 
+### Part 4b.6: route C, your own Anthropic API key
+
+Commit [`ed38634`](https://github.com/speedyrulz/rulz-ancestry/commit/ed38634). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43714898599) passed.
+
+The last of six parts of the AI assistant. The app can now run a session itself with Anthropic's Messages API, under a key you paste, over the same eight tools and the same session rules as a connected Claude app. **It has not yet been tried with a real key.**
+
+- **Starting a session** you pick "An AI app on this PC" or "My own Anthropic API key". A session with your own key never opens the connection Claude Desktop and Claude Code use, so no other program can reach it.
+- **The key** is kept encrypted for your Windows account, never shown again, and can be removed. It goes only to `https://api.anthropic.com`: the app refuses any other address and sets the key itself, so no environment variable on the PC can redirect it or swap in another key.
+- **Model, effort and cap:** Opus 5.5 (default), Sonnet 5.5 or Haiku 5.5; effort low, medium or high; a cap from $0.25 to $10. Before each request the app adds the most that request could cost to what was spent, and stops if that would pass the cap. A run also stops at 30 responses or 20 minutes. No request is retried.
+- **On screen:** tokens and an estimated cost from a dated price table, and "the cost may be higher" when a request was cut off after it was sent. The AI's words are shown as plain text.
+- **Every tool call** goes through the same checks as before; the first message to the model holds nothing of the tree. The activity log notes when a run starts (before anything is sent) and how it ended, never its text or the key. The notice is version 3, so it must be agreed to again.
+- **Reviews:** planned with design views from a Claude Sonnet agent, Codex and Grok; the plan read by Claude Fable 5.2 before building, which found six holes, all closed. Built by Sonnet, Codex and Antigravity; reviewed by Codex, Grok and Antigravity, no part by its author's provider. Fixed from their findings: a variable on the PC could replace the key header, Stop did not reach a search waiting for its turn, removing the key did not stop a run, a run's last log entry could be lost on quit, and more (see part 4b.6 of the plan).
+- **Not done:** a first run with a real key, Haiku 5.5 and a cap of $0.25. 1648 unit tests (1550 before).
+
 ### Part 4b.5: the AI measured beside the engine
 
 Commit [`724f7d9`](https://github.com/speedyrulz/rulz-ancestry/commit/724f7d9). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43682650389) passed.
