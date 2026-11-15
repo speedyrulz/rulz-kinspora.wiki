@@ -4,6 +4,25 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-15
 
+### Part 4b.5: the AI measured beside the engine
+
+Commit [`724f7d9`](https://github.com/speedyrulz/rulz-ancestry/commit/724f7d9). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43682650389) passed.
+
+The fifth of six parts of the AI assistant. A tool in `packages/ai` measures how well an AI judges whether a record is of a person, on made-up cases, beside the app's own matching engine. Nothing in the app uses it.
+
+- **`node packages/ai/scripts/measure.mjs export <folder>`** writes `blind.md`: 90 records of 30 made-up people drawn from the labelled cases of part 4.1, shown as the AI's tools show them, with instructions and the form of the answer. The labels go into `key.json`, which the AI must not see.
+- **`score <folder> <answers file>`** holds every answer to the app's own check of a proposal (a made-up quote is dropped, a verdict nothing stands behind is refused) and writes the AI's figures beside the engine's on the same records.
+- **First run, Claude Sonnet 5.5** as a subagent that saw only `blind.md`:
+
+| Level | AI right of shown | Engine right of shown |
+| --- | --- | --- |
+| "fits" / strong | 27 of 29 | 22 of 24 |
+| "fits" or "may fit" / possible | 46 of 57 | 46 of 48 |
+
+  Both find every record of the person at the second level. The wrong strong fits of both are two namesakes born in one year in one town, which nothing in a record tells apart. The AI says "fits" more often where it is right, and "may fit" to more records of other people (brothers and sisters, people of the same given name).
+- **Reviews:** built by a Claude Sonnet subagent, reviewed by Codex and Grok. Fixed from their findings: the answer list was read up to the last bracket of the whole answer, so text after it could break the scoring or be scored in its place; answers that name the person as `personId`, as the app's tool does, were not read; the first proposal for a record counted where the app keeps the later one; missing answers were counted as disagreements; the instructions lacked the rule on texts that seem to give orders; a small set could come out larger than asked. Turned down: that some kinds of made-up record always carry the same label. That is a limit of the set, and the judge does not see the generator.
+- **Not done:** the project owner's run in Claude Desktop with the same file. One run on 90 made-up records shows little about real records. 1550 unit tests (1526 before).
+
 ### Proposals from Claude Code reach the inbox
 
 Commit [`aeefa4d`](https://github.com/speedyrulz/rulz-ancestry/commit/aeefa4d) (documents only). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43679349308) passed.

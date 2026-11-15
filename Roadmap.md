@@ -460,7 +460,7 @@ Planned on 2026-11-14.
 | 4b.2 | An AI session the user starts, for chosen people and services, with a count of requests and an end; proposals held in memory; an activity log | Done 2026-11-14 |
 | 4b.3 | The screens: the consent notice, the window that starts a session and shows what it does, with Stop, and the AI's proposals in the inbox | Done 2026-11-14 |
 | 4b.4 | Route A: the connection between the app and Claude Desktop or Claude Code | Done 2026-11-14 |
-| 4b.5 | Measuring the AI on the made-up cases of part 4.1, beside the app's own labels | To do |
+| 4b.5 | Measuring the AI on the made-up cases of part 4.1, beside the app's own labels | Done 2026-11-15 |
 | 4b.6 | Route C: the user's own API key | To do |
 
 Part 4b.1 is a package that nothing calls yet. It holds the readers of a tree for the AI's tools (a person who may be living is never given, and no free text of the user), the form a record is passed on in, the field that says which services may be passed on (WikiTree, Open Archives and Wikidata so far), and the checks of a quote and of a proposal.
@@ -470,6 +470,8 @@ Part 4b.2 is the session, which nothing in the app starts yet. An AI may use the
 Part 4b.3 is the screens. A button "AI assistant" on a person's page opens a window that shows the notice until the user agrees, then lists who a session would be for and which services it may ask, and shows a session while it is under way, with every question as it was asked. A session goes on when the window is closed, with a line above the tree, and ends when the page is loaded again. The AI's proposals are a third list of the inbox, each with the reasons whose quotes the app found in the record; a proposed record that is kept takes those reasons along into the tree's file, where they are checked again whenever they are read back. The activity log can be read and cleared on screen.
 
 Part 4b.4 is the connection. A bridge program that ships with the app is a local tool server for an AI app on the same PC: Claude Desktop gets it as a connector file the app hands out, Claude Code through a command the app shows. The bridge hands each call to the app over a named pipe that is there only while a session is under way, with a new name and a new key for each session; each side proves that it holds the key, and the key is never sent. The window of a session shows which program is connected. The build was tried with tests that stand in for an AI app. On first use the project owner found three faults, which are fixed, and then connected Claude Desktop to a session and used it. Claude Code, with the connector its command added, then called all eight tools against a session, and the proposals it filed reached the inbox.
+
+Part 4b.5 is the measurement. A tool writes 90 records of 30 made-up people from the cases of part 4.1, shown as the AI's tools show them, for an AI to judge offline, and scores the answers with the app's own check of a proposal, beside the matching engine on the same records. In a first run with Claude Sonnet 5.5, made by the primary agent with a subagent that saw only the file of cases, the AI called 29 records a fit and 27 were right; the engine called 24 strong and 22 were right. The wrong ones of both are two namesakes that nothing in a record tells apart. The AI said "may fit" to 11 records of other people, the engine to 2. The project owner can repeat the run in Claude Desktop with the same file; one run on 90 made-up records shows little about real records.
 
 Decided while building part 4b.4, open to change by the project owner:
 
