@@ -4,6 +4,17 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-16
 
+### A new look: the RulZ design guide
+
+Commit [`e2cf3e6`](https://github.com/speedyrulz/rulz-kinspora/commit/e2cf3e6).
+
+- **The whole app follows the RulZ design guide,** the look all RulZ apps share: black and red, the guide's colours, 14 px Segoe UI text, buttons in its variants with one red button for the main action of each screen, badges that always carry a word, chips, progress bars and Lucide icons.
+- **Dark by default, light when you want it.** A Sun or Moon button in the top bar and on the start screen switches the theme. The choice is kept, and the window's title bar follows it.
+- **A slim top bar** holds the tree's name, the search field (Ctrl F) and Undo, Redo, updates and theme buttons; the other commands sit in a bar under it. The start screen opens with the guide's banner.
+- **Dialogs** have a title bar with a close button, a body that scrolls and their buttons at the bottom. Escape on a dialog opened over another now closes only the top one, and a dialog cannot be closed while it is saving.
+- **App updates** open from a button in the top bar; a thin notice shows only when a new version is out.
+- **Still accessible.** Where the guide's colours would fall below WCAG AA, the app uses stronger ones: firmer edges on fields, checkboxes and chart boxes, a darker red under the pointer, a darker green and amber in the light theme. The accessibility test now really runs in the dark theme too (before, the test tool forced the light one). 2,089 unit tests and 64 end-to-end tests pass. A review by Codex found two problems, both fixed.
+
 ### Accessibility (part 6.3)
 
 Commit [`9aabe6f`](https://github.com/speedyrulz/rulz-kinspora/commit/9aabe6f). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43868488492) passed, including the installer test.
