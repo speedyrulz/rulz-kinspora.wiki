@@ -83,7 +83,7 @@ Every finished change is released: a patch number for a fix, a minor number for 
 1. In the pull request, set the version in `package.json` and `apps/desktop/package.json`, and add a `## <version>` section at the top of `docs/RELEASE-NOTES.md`. `node tools/ship/check-version.mjs v<version>` checks the versions agree.
 2. Merge once CI passes.
 3. Tag the merge commit `v<version>` and push the tag on its own.
-4. [`release.yml`](https://github.com/speedyrulz/rulz-kinspora/blob/main/.github/workflows/release.yml) builds the installer and publishes the release with the notes. Installed copies offer it as an update from then on, so check the release has the installer, its `.blockmap` and `latest.yml`.
+4. [`release.yml`](https://github.com/speedyrulz/rulz-kinspora/blob/main/.github/workflows/release.yml) creates the draft, builds the installer, checks that one release holds the installer, its `.blockmap` and `latest.yml`, and publishes it with the notes. Installed copies offer it as an update from then on, so check the release has the installer, its `.blockmap` and `latest.yml`.
 
 The end-to-end tests point the update check at a dead local address, so they never ask GitHub; `--rulz-update-feed` works in the built app only, and the packaged app ignores it.
 

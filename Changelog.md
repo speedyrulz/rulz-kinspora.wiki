@@ -4,6 +4,14 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-16
 
+### Release 0.9.1: every file of a release on one release
+
+Pull request [#2](https://github.com/speedyrulz/rulz-kinspora/pull/2), merged as [`992d6e7`](https://github.com/speedyrulz/rulz-kinspora/commit/992d6e7). Released as [0.9.1](https://github.com/speedyrulz/rulz-kinspora/releases/tag/v0.9.1).
+
+- **The problem.** electron-builder uploads the installer, its `.blockmap` and `latest.yml` in parallel, and each upload that finds no release for the tag makes one. 0.9.0 got two: the published release without its `.blockmap`, and a hidden draft holding it. The `.blockmap` was copied onto the published release by hand.
+- **The fix.** The release workflow now creates the draft release, with its title and notes, before electron-builder uploads, so every upload finds it. Before publishing it checks that exactly one release for the tag holds the installer, its `.blockmap` and `latest.yml`, and otherwise stops without publishing.
+- **The app is unchanged.** 0.9.1 is the first version an installed 0.9.0 can update to with one click.
+
 ### Release 0.9.0: help, a privacy statement and one-click updates (part 6.5)
 
 Pull request [#1](https://github.com/speedyrulz/rulz-kinspora/pull/1), merged as [`46c6845`](https://github.com/speedyrulz/rulz-kinspora/commit/46c6845). Released as [0.9.0](https://github.com/speedyrulz/rulz-kinspora/releases/tag/v0.9.0), the first public release.
