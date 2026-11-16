@@ -12,7 +12,7 @@ No compiler or Visual Studio build tools are needed: the one native dependency s
 
 ```bash
 git clone https://github.com/speedyrulz/rulz-kinspora.git
-cd rulz-ancestry
+cd rulz-kinspora
 pnpm install
 pnpm dev
 ```
