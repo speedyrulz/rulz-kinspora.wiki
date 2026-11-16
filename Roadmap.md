@@ -11,7 +11,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | **Done** 2026-11-14, in parts 4.1 to 4.4. Results are found by a search the user starts, for one person or for a person and their direct ancestors, and not by jobs in the background; how well the labels do was measured in part 4.1 |
 | 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | All six parts built; parts 4b.5 and 4b.6 not yet tried by the project owner |
 | 5. Data packs and more sources | Pack manager, 1950 US census areas, Open Archives dumps; Geni, regional newspapers | Packs install, search offline and uninstall cleanly | **Done.** Parts 5.0 to 5.4 on 2026-11-15 |
-| 6. Release | Reports, accessibility, app icon, updates, user documentation. GitHub only: no Microsoft Store build for now (decided 2026-11-15) | The installer from GitHub Releases installs, updates and uninstalls, keeping trees, settings and packs | Planned in six parts on 2026-11-15. Parts 6.0 and 6.1 done 2026-11-15; parts 6.2 (charts and the Ahnentafel), 6.3 (accessibility) and 6.4 (a new-version notice) done 2026-11-16; 6.5 (the guide and the first release) to do |
+| 6. Release | Reports, accessibility, app icon, updates, user documentation. GitHub only: no Microsoft Store build for now (decided 2026-11-15) | The installer from GitHub Releases installs, updates and uninstalls, keeping trees, settings and packs | Planned in six parts on 2026-11-15. Parts 6.0 and 6.1 done 2026-11-15; parts 6.2 (charts and the Ahnentafel), 6.3 (accessibility) and 6.4 (a new-version notice) done 2026-11-16; 6.5 (help, a privacy statement, one-click update and the first release, [0.9.0](https://github.com/speedyrulz/rulz-kinspora/releases/tag/v0.9.0)) done 2026-11-16 |
 | 7. DNA and extras | Local analysis of raw DNA files; transcription of record images, locally or through the AI assistant | Open-ended | Later |
 
 ## Phase 4 in parts
@@ -514,7 +514,7 @@ Decided by the project owner on 2026-11-14:
 Not done in Phase 0:
 
 - The installer is unsigned, so Windows SmartScreen warns when it is run. It has the RulZ icon since part 6.0; signing is a decision of the project owner, since no signature removes the warning at once.
-- There is no published release yet. To try the app, build it from source (see [Development](Development)).
+- No release was published in Phase 0. The first, [0.9.0](https://github.com/speedyrulz/rulz-kinspora/releases/tag/v0.9.0), came with part 6.5 on 2026-11-16.
 
 ## Waiting on outside parties
 
@@ -539,4 +539,7 @@ Nothing in Phases 1 and 2 depends on any of these.
 | AI assistant routes | Route A first, then C; B only if Anthropic confirms it (2026-11-11) |
 | Region priority, which sets the order connectors are built | The default stands (2026-11-13): United States, then Netherlands, United Kingdom and Ireland, Australia and New Zealand |
 | Whether the GeoNames place list is shipped with the app or downloaded by the user | Downloaded by the user on first use (2026-11-13), and built that way the same day. Its licence is CC BY 4.0, confirmed from GeoNames' own readme |
+| Signing the installer | Unsigned for now (2026-11-16). SmartScreen warns on first install; the help and the release notes say what to do |
+| How updates are installed | With one click (2026-11-16, which changed the earlier rule of only linking to the release): the app downloads the installer from GitHub, checks it against the release's checksum, backs up the tree, installs and reopens. The user can say "Not now" or turn the check at start off |
+| Version numbers | The first release is 0.9.0 (2026-11-16). From then on every finished change is released: a patch number for a fix, a minor number for a feature |
 | Where map tiles come from | Nowhere (2026-11-13). The map is drawn from Natural Earth's public-domain outlines, which the app ships with, and asks nothing of the internet. A detailed map can be added later as a download, never as a service that is asked while the user looks |

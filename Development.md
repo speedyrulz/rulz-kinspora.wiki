@@ -72,8 +72,20 @@ Run these from the repository root.
 3. Production build, then end-to-end tests against it
 4. Installer build, then end-to-end tests against the packaged app
 5. Upload of the installer as a workflow artifact, kept for 7 days
+6. The installer test (`tools/ship/installer-test.ps1`): installs the build silently, upgrades to a second build with a higher version using the updater's own arguments, checks that the app reopened, that a stand-in profile, tree and packs kept every byte, and that uninstalling leaves them
 
-A full run takes four to seven minutes.
+A full run takes about fifteen minutes. On CI (`CI=true`) a unit test may take 30 seconds and a hook 60 before it counts as failed, because GitHub's Windows runners sometimes stall on the disk; locally vitest's defaults of 5 and 10 seconds stay, so a test that really became slow still shows.
+
+## Releases
+
+Every finished change is released: a patch number for a fix, a minor number for a feature. A change that touches only docs or `.claude` files is merged without one.
+
+1. In the pull request, set the version in `package.json` and `apps/desktop/package.json`, and add a `## <version>` section at the top of `docs/RELEASE-NOTES.md`. `node tools/ship/check-version.mjs v<version>` checks the versions agree.
+2. Merge once CI passes.
+3. Tag the merge commit `v<version>` and push the tag on its own.
+4. [`release.yml`](https://github.com/speedyrulz/rulz-kinspora/blob/main/.github/workflows/release.yml) builds the installer and publishes the release with the notes. Installed copies offer it as an update from then on, so check the release has the installer, its `.blockmap` and `latest.yml`.
+
+The end-to-end tests point the update check at a dead local address, so they never ask GitHub; `--rulz-update-feed` works in the built app only, and the packaged app ignores it.
 
 ## Conventions
 

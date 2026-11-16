@@ -4,6 +4,20 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-16
 
+### Release 0.9.0: help, a privacy statement and one-click updates (part 6.5)
+
+Pull request [#1](https://github.com/speedyrulz/rulz-kinspora/pull/1), merged as [`46c6845`](https://github.com/speedyrulz/rulz-kinspora/commit/46c6845). Released as [0.9.0](https://github.com/speedyrulz/rulz-kinspora/releases/tag/v0.9.0), the first public release.
+
+- **The first release on GitHub.** Download `RulZ-Kinspora-Setup-0.9.0.exe` from the release page. The installer is unsigned, so Windows SmartScreen warns the first time: choose More info, then Run anyway.
+- **One-click update.** At start the app says when a newer release is out, with "Update now", "Not now" and a switch to stop checking at start; "Check now" is in the App updates panel. Update now downloads that release's installer from GitHub only, checks its size and SHA-512 against the release's `latest.yml` (and again just before it runs), waits while an import, a pack install, an AI session, a place-list download or a record run is under way, backs up the open tree, then installs and reopens the app. A failed backup stops the update. Only an installed copy updates itself. The next start says whether the update went in.
+- **Help in the app.** A Help button in the top bar and on the start screen: starting out, importing from Ancestry, what leaves your PC, living people, packs, the AI assistant, backups, updates, uninstalling, the SmartScreen warning and privacy.
+- **A privacy statement**, [`docs/PRIVACY.md`](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PRIVACY.md), naming every host the app asks and every link it opens. A test fails when a source's manifest or a fixed address of the app names a host the statement does not.
+- **Release notes** in [`docs/RELEASE-NOTES.md`](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/RELEASE-NOTES.md), and screenshots of a made-up family in the README.
+- **Releases are now made by the tag.** The release workflow builds the installer, uploads it with its `.blockmap` and `latest.yml`, and publishes the release with that version's section of the release notes. From now on every finished change is released as a new version.
+- **Tests no longer ask GitHub.** The end-to-end tests point the update check at a dead local address; since part 6.4 they had sent a real check to GitHub. Unit tests get 30 seconds each on CI instead of 5, since GitHub's Windows runners sometimes stall.
+- **Checked:** 2,187 unit tests and 69 end-to-end tests pass, and the CI installer test installs 0.9.0, upgrades to a test 0.9.1 with the updater's own arguments, sees the app reopen by itself, keeps the profile, a tree and packs byte for byte, and uninstalls. Codex and a Sonnet agent reviewed the change; every real finding was fixed.
+- **Not yet tried:** a real update from one installed release to the next, first possible from 0.9.0 to 0.9.1.
+
 ### A new look: the RulZ design guide
 
 Commit [`e2cf3e6`](https://github.com/speedyrulz/rulz-kinspora/commit/e2cf3e6).
