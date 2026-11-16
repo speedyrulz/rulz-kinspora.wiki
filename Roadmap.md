@@ -1,6 +1,6 @@
 # Roadmap
 
-The work is split into phases. Each phase has a test that decides when it is done. The full plan, with the reasoning behind each choice, is in [docs/PLAN.md](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+The work is split into phases. Each phase has a test that decides when it is done. The full plan, with the reasoning behind each choice, is in [docs/PLAN.md](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md).
 
 | Phase | Scope | Done when | Status |
 | --- | --- | --- | --- |
@@ -120,7 +120,7 @@ Limits of part 3d: one record is not read in full (the other people it names, it
 
 Limits of part 3c: no search inside the text of books; a result does not say where on a newspaper page the words stand; the state is the only place a search can be kept to.
 
-Limits of parts 3a and 3b: WikiTree is the only source searched for people; a result is cited for the person as a whole and its facts are not taken over into the tree; the search addresses of the two link-only sites were not tried against the sites; two sources cannot be merged. The full list is under "Phase 3a outcome" and "Phase 3b outcome" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+Limits of parts 3a and 3b: WikiTree is the only source searched for people; a result is cited for the person as a whole and its facts are not taken over into the tree; the search addresses of the two link-only sites were not tried against the sites; two sources cannot be merged. The full list is under "Phase 3a outcome" and "Phase 3b outcome" in [the plan](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md).
 
 ## Phase 2 in parts
 
@@ -143,7 +143,7 @@ Part 2b was first planned to include GEDCOM media records and GEDZip files. They
 - **The tree file format is at version 7.** Trees imported earlier get their notes from the lines they kept. An earlier build cannot open a tree once this build has opened it. A copy is put in the backups folder first.
 - **A merge keeps both notes:** one as the note, and the other joined to it or kept as written.
 
-Limits: one note per thing; a family and a name have no note field; notes are not in the search. The full list is under "Phase 2d outcome: notes" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+Limits: one note per thing; a family and a name have no note field; notes are not in the search. The full list is under "Phase 2d outcome: notes" in [the plan](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md).
 
 ### What part 2e delivered
 
@@ -152,7 +152,7 @@ Limits: one note per thing; a family and a name have no note field; notes are no
 - **Outlines that ship with the app,** from [Natural Earth](https://www.naturalearthdata.com/) (public domain): every country, and the states, provinces and counties of seven countries. One file of 618 KB. The map asks nothing of the internet.
 - 856 unit tests and 34 end-to-end tests.
 
-Limits: borders and coasts only, and today's borders; the map cannot be dragged; there is no map of a whole tree. The full list is under "Phase 2e outcome" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+Limits: borders and coasts only, and today's borders; the map cannot be dragged; there is no map of a whole tree. The full list is under "Phase 2e outcome" in [the plan](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md).
 
 ### What part 2d delivered: places
 
@@ -163,7 +163,7 @@ Limits: borders and coasts only, and today's borders; the map cannot be dragged;
 - **The tree file format is at version 8.** An earlier build cannot open a tree once this build has opened it. A copy is put in the backups folder first.
 - 830 unit tests and 34 end-to-end tests.
 
-Limits: links are not written to GEDCOM files; places are linked one at a time; only six countries are in the list down to their villages. The full list is under "Phase 2d outcome: places" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+Limits: links are not written to GEDCOM files; places are linked one at a time; only six countries are in the list down to their villages. The full list is under "Phase 2d outcome: places" in [the plan](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md).
 
 ### What part 2c delivered
 
@@ -448,7 +448,7 @@ Anthropic does not allow an app to offer its own Claude sign-in or to use a pers
 | B. The user's own Claude Code, started by this app | Installs Claude Code and signs in to it themselves | The user's plan today; Anthropic may change this | Built only if Anthropic confirms it is permitted |
 | C. The user's own API key | Enters a key from Claude Console | Pay-per-use API billing | Built second |
 
-Limits on the AI: its tools can read and propose but cannot edit the tree; every reason it gives must quote the record, and the app checks the quote; searches go through the same connectors and rate limits as everything else; living people are always masked; notes, media and DNA data are never sent. Details are in [section 7 of the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#7-ai-assistant-optional).
+Limits on the AI: its tools can read and propose but cannot edit the tree; every reason it gives must quote the record, and the app checks the quote; searches go through the same connectors and rate limits as everything else; living people are always masked; notes, media and DNA data are never sent. Details are in [section 7 of the plan](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md#7-ai-assistant-optional).
 
 ### The parts of Phase 4b
 

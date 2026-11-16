@@ -11,7 +11,7 @@ No compiler or Visual Studio build tools are needed: the one native dependency s
 ## First run
 
 ```bash
-git clone https://github.com/speedyrulz/rulz-ancestry.git
+git clone https://github.com/speedyrulz/rulz-kinspora.git
 cd rulz-ancestry
 pnpm install
 pnpm dev
@@ -65,7 +65,7 @@ Run these from the repository root.
 
 ## Continuous integration
 
-[`.github/workflows/ci.yml`](https://github.com/speedyrulz/rulz-ancestry/blob/main/.github/workflows/ci.yml) runs on every push to `main` and on every pull request, on a Windows runner. In order:
+[`.github/workflows/ci.yml`](https://github.com/speedyrulz/rulz-kinspora/blob/main/.github/workflows/ci.yml) runs on every push to `main` and on every pull request, on a Windows runner. In order:
 
 1. `pnpm install --frozen-lockfile`
 2. Format check, lint, type check, unit tests
@@ -113,14 +113,14 @@ A full run takes four to seven minutes.
 
 The wiki is updated after every push or merge to `main`: a new entry at the top of the [Changelog](Changelog), plus edits to any page the change makes out of date.
 
-The repository carries a [Claude Code](https://claude.com/claude-code) hook that prompts for this. [`.claude/settings.json`](https://github.com/speedyrulz/rulz-ancestry/blob/main/.claude/settings.json) runs [`.claude/hooks/wiki-reminder.cjs`](https://github.com/speedyrulz/rulz-ancestry/blob/main/.claude/hooks/wiki-reminder.cjs) after each shell command of a Claude Code session in the project. When the command was `git push` or `gh pr merge`, the script reminds the session to update the wiki. It stays silent for dry runs and for pushes of the wiki itself.
+The repository carries a [Claude Code](https://claude.com/claude-code) hook that prompts for this. [`.claude/settings.json`](https://github.com/speedyrulz/rulz-kinspora/blob/main/.claude/settings.json) runs [`.claude/hooks/wiki-reminder.cjs`](https://github.com/speedyrulz/rulz-kinspora/blob/main/.claude/hooks/wiki-reminder.cjs) after each shell command of a Claude Code session in the project. When the command was `git push` or `gh pr merge`, the script reminds the session to update the wiki. It stays silent for dry runs and for pushes of the wiki itself.
 
-[`.claude/ship.json`](https://github.com/speedyrulz/rulz-ancestry/blob/main/.claude/ship.json) describes the same routine for a Claude Code session that ships a change: the checks run before a push (`pnpm lint`, `pnpm typecheck`, `pnpm test`), the push to `main`, the CI run to watch afterwards, and which wiki pages to look at for which changed files. The app does not read it. `pnpm format:check` covers it, so keep it formatted with Prettier.
+[`.claude/ship.json`](https://github.com/speedyrulz/rulz-kinspora/blob/main/.claude/ship.json) describes the same routine for a Claude Code session that ships a change: the checks run before a push (`pnpm lint`, `pnpm typecheck`, `pnpm test`), the push to `main`, the CI run to watch afterwards, and which wiki pages to look at for which changed files. The app does not read it. `pnpm format:check` covers it, so keep it formatted with Prettier.
 
 The hook only sees commands that a Claude Code session runs. A push from your own terminal, or a pull request merged on github.com, does not trigger it, so update the wiki by hand in those cases:
 
 ```bash
-git clone https://github.com/speedyrulz/rulz-ancestry.wiki.git
+git clone https://github.com/speedyrulz/rulz-kinspora.wiki.git
 ```
 
 Edit the pages, commit, and push to the `master` branch.

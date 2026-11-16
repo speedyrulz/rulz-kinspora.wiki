@@ -20,7 +20,7 @@ No free source lets an outside app search a record collection the size of Ancest
 
 ## Sources defined so far
 
-Each has a manifest in [`packages/connectors/src/sources`](https://github.com/speedyrulz/rulz-ancestry/tree/main/packages/connectors/src/sources). The terms below were checked against each source's own pages on 2026-11-11. The app searches WikiTree (since 2026-11-13), the Library of Congress and the Internet Archive (since 2026-11-13), and Open Archives, Wikidata and the US National Archives (since later that day). A search for a person and their direct ancestors in one go (since 2026-11-14) asks WikiTree and Open Archives only, one request for each person, at least a second apart.
+Each has a manifest in [`packages/connectors/src/sources`](https://github.com/speedyrulz/rulz-kinspora/tree/main/packages/connectors/src/sources). The terms below were checked against each source's own pages on 2026-11-11. The app searches WikiTree (since 2026-11-13), the Library of Congress and the Internet Archive (since 2026-11-13), and Open Archives, Wikidata and the US National Archives (since later that day). A search for a person and their direct ancestors in one go (since 2026-11-14) asks WikiTree and Open Archives only, one request for each person, at least a second apart.
 
 The US National Archives ask of every app that uses their API: that nothing the API returns is cached or stored, that keys are not shared, and that the app shows this sentence: "This product uses the National Archives Catalog API but is not endorsed or certified by the National Archives and Records Administration." The app keeps no answer of theirs, cites a description by its identifier and address alone, and shows the sentence with their results.
 

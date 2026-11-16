@@ -4,11 +4,19 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-15
 
+### The repository is renamed rulz-kinspora
+
+Commit [`39cc7ff`](https://github.com/speedyrulz/rulz-kinspora/commit/39cc7ff).
+
+- **The repository and its wiki moved to `speedyrulz/rulz-kinspora`.** GitHub forwards the old address, so old links and clones keep working; a clone can be pointed at the new address with `git remote set-url origin https://github.com/speedyrulz/rulz-kinspora.git`.
+- **What changed in the code:** the draft releases upload to the new repository, and the link the app sends with its requests to record sources names the new address. The links in the README and in this wiki point to the new address.
+- **Kept on purpose:** the names the app and the AI connector use to talk to each other on your PC, so a connector set up before the rename keeps working.
+
 ### RulZ Kinspora: the new name, part 6.0 and part 6.1
 
-Commit [`60641cd`](https://github.com/speedyrulz/rulz-ancestry/commit/60641cd), with two fixes found by CI: [`bb498ca`](https://github.com/speedyrulz/rulz-ancestry/commit/bb498ca) formats a test, and [`27ab070`](https://github.com/speedyrulz/rulz-ancestry/commit/27ab070) makes the installer test pass its options to electron-builder, which had ignored "publish never" and tried to publish. The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43785573453) passed, including the first run of the installer test: version 0.1.0 installed, 0.1.1 installed over it, and the uninstall all kept the stand-in profile, tree and packs.
+Commit [`60641cd`](https://github.com/speedyrulz/rulz-kinspora/commit/60641cd), with two fixes found by CI: [`bb498ca`](https://github.com/speedyrulz/rulz-kinspora/commit/bb498ca) formats a test, and [`27ab070`](https://github.com/speedyrulz/rulz-kinspora/commit/27ab070) makes the installer test pass its options to electron-builder, which had ignored "publish never" and tried to publish. The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43785573453) passed, including the first run of the installer test: version 0.1.0 installed, 0.1.1 installed over it, and the uninstall all kept the stand-in profile, tree and packs.
 
-- **The app is now called RulZ Kinspora.** Your settings, trees and data packs carry over. The settings folder is renamed at the first start; if the old app still has it open, the old folder is used and the rename is tried again at the next start. Trees are never moved: if `Documents\RulZ Ancestry` exists, new trees still go there. Nothing is copied, merged or deleted. An AI connector set up before the rename still finds the app. The GitHub repository keeps its old name for now.
+- **The app is now called RulZ Kinspora.** Your settings, trees and data packs carry over. The settings folder is renamed at the first start; if the old app still has it open, the old folder is used and the rename is tried again at the next start. Trees are never moved: if `Documents\RulZ Ancestry` exists, new trees still go there. Nothing is copied, merged or deleted. An AI connector set up before the rename still finds the app. The GitHub repository was renamed to match afterwards (see the entry above).
 - **The RulZ look:** the RulZ logo on the start screen, the RulZ icon on the window, the taskbar and the installer, and black and red colours in a dark and a light theme that follow Windows. Red text is a little lighter on dark and darker on light, so it stays easy to read. The name and logo are not covered by the MIT licence (see `LOGO-NOTICE.md`).
 - **Release groundwork (part 6.0):** one version number, checked in CI and against the release tag; a tag builds the installer and uploads it to a draft GitHub release. The installer no longer lets you choose its folder, since a folder that holds your trees could have been removed by an uninstall. A new CI job installs the app on GitHub's Windows machine, installs a newer build over it, uninstalls it, and checks that a stand-in profile, tree and packs folder are still there. It refuses to run on a PC that already has the app or its data.
 - **The family group sheet (part 6.1):** a button on a person's page makes a sheet of one of their families: the partners, their parents, the children, events and sources. You can preview it, save it as a PDF or a web page, or print it, on A4 or Letter. A living person shows only as "Living", with nothing else; what is recorded of a couple is left out when a partner is living; notes, source texts and pictures are left out and counted, since they may name someone living. A tick box includes living people. A sheet of a family whose partners are all living is refused. The PDF is made in a hidden window that runs no script and can fetch nothing.
@@ -17,7 +25,7 @@ Commit [`60641cd`](https://github.com/speedyrulz/rulz-ancestry/commit/60641cd), 
 
 ### Phase 6 planned: a GitHub-only release
 
-Commit [`66097f9`](https://github.com/speedyrulz/rulz-ancestry/commit/66097f9). A change to the plan only; no code changed.
+Commit [`66097f9`](https://github.com/speedyrulz/rulz-kinspora/commit/66097f9). A change to the plan only; no code changed.
 
 - **The app will be released on GitHub only.** The project owner decided on 2026-11-15 that there is no Microsoft Store build for now. What was found about a Store build is kept in the plan for later.
 - **Six parts:** 6.0 the installer and release groundwork (an app icon, one version number, draft releases built on a tag, and a test that an update and an uninstall keep your trees, settings and packs); 6.1 the groundwork for reports and the family group sheet; 6.2 saving the four charts, and the Ahnentafel; 6.3 accessibility; 6.4 updates; 6.5 the user guide, a privacy statement and the first release.
@@ -29,7 +37,7 @@ Commit [`66097f9`](https://github.com/speedyrulz/rulz-ancestry/commit/66097f9). 
 
 ### Part 5.4: Papers Past, Trove and a link to Geni
 
-Commit [`3b19a8d`](https://github.com/speedyrulz/rulz-ancestry/commit/3b19a8d). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43772319570) passed.
+Commit [`3b19a8d`](https://github.com/speedyrulz/rulz-kinspora/commit/3b19a8d). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43772319570) passed.
 
 The words search of a person's record search window now also asks two newspaper archives: Papers Past (New Zealand) and Trove (Australia). A new link opens Geni's search in your browser.
 
@@ -43,7 +51,7 @@ The words search of a person's record search window now also asks two newspaper 
 
 ### Part 5.3: the 1950 census areas pack
 
-Commit [`2bf0efb`](https://github.com/speedyrulz/rulz-ancestry/commit/2bf0efb). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43748948135) passed.
+Commit [`2bf0efb`](https://github.com/speedyrulz/rulz-kinspora/commit/2bf0efb). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43748948135) passed.
 
 You can now install a state of the 1950 US census as a pack, browse its enumeration districts on your PC, and look at and cite a census page.
 
@@ -56,7 +64,7 @@ You can now install a state of the 1950 US census as a pack, browse its enumerat
 
 ### Part 5.2: Open Archives packs
 
-Commit [`eba53a1`](https://github.com/speedyrulz/rulz-ancestry/commit/eba53a1). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43736280445) passed.
+Commit [`eba53a1`](https://github.com/speedyrulz/rulz-kinspora/commit/eba53a1). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43736280445) passed.
 
 You can now add a data pack: an archive of Open Archives, downloaded once and searched on your PC with no internet.
 
@@ -67,7 +75,7 @@ You can now add a data pack: an archive of Open Archives, downloaded once and se
 
 ### Part 5.1: the pack manager
 
-Commit [`68b89a1`](https://github.com/speedyrulz/rulz-ancestry/commit/68b89a1). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43729887015) passed.
+Commit [`68b89a1`](https://github.com/speedyrulz/rulz-kinspora/commit/68b89a1). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43729887015) passed.
 
 The machinery for data packs: open datasets built into an index on your PC and searched with no internet. There is no button to add a pack yet; the list of Open Archives' archives to choose from comes in part 5.2.
 
@@ -80,7 +88,7 @@ The machinery for data packs: open datasets built into an index on your PC and s
 
 ### Phase 5 planned: data packs
 
-Commit [`f92ddbe`](https://github.com/speedyrulz/rulz-ancestry/commit/f92ddbe). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43720315933) passed.
+Commit [`f92ddbe`](https://github.com/speedyrulz/rulz-kinspora/commit/f92ddbe). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43720315933) passed.
 
 A plan, no code. Phase 5 adds data packs: open datasets you choose to download, built into an index on your own PC and searched with no internet.
 
@@ -92,7 +100,7 @@ A plan, no code. Phase 5 adds data packs: open datasets you choose to download, 
 
 ### Part 4b.6: route C, your own Anthropic API key
 
-Commit [`ed38634`](https://github.com/speedyrulz/rulz-ancestry/commit/ed38634). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43714898599) passed.
+Commit [`ed38634`](https://github.com/speedyrulz/rulz-kinspora/commit/ed38634). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43714898599) passed.
 
 The last of six parts of the AI assistant. The app can now run a session itself with Anthropic's Messages API, under a key you paste, over the same eight tools and the same session rules as a connected Claude app. **It has not yet been tried with a real key.**
 
@@ -106,7 +114,7 @@ The last of six parts of the AI assistant. The app can now run a session itself 
 
 ### Part 4b.5: the AI measured beside the engine
 
-Commit [`724f7d9`](https://github.com/speedyrulz/rulz-ancestry/commit/724f7d9). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43682650389) passed.
+Commit [`724f7d9`](https://github.com/speedyrulz/rulz-kinspora/commit/724f7d9). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43682650389) passed.
 
 The fifth of six parts of the AI assistant. A tool in `packages/ai` measures how well an AI judges whether a record is of a person, on made-up cases, beside the app's own matching engine. Nothing in the app uses it.
 
@@ -125,7 +133,7 @@ The fifth of six parts of the AI assistant. A tool in `packages/ai` measures how
 
 ### Proposals from Claude Code reach the inbox
 
-Commit [`aeefa4d`](https://github.com/speedyrulz/rulz-ancestry/commit/aeefa4d) (documents only). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43679349308) passed.
+Commit [`aeefa4d`](https://github.com/speedyrulz/rulz-kinspora/commit/aeefa4d) (documents only). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43679349308) passed.
 
 `propose_match` was called from Claude Code in a second session, for three people. `docs/PLAN.md` (part 4b.4, "Tried with Claude Code") and the README now say so:
 
@@ -137,7 +145,7 @@ Commit [`aeefa4d`](https://github.com/speedyrulz/rulz-ancestry/commit/aeefa4d) (
 
 ### Calls from Claude Code reach a session
 
-Commits [`5e2712c`](https://github.com/speedyrulz/rulz-ancestry/commit/5e2712c) and [`f926111`](https://github.com/speedyrulz/rulz-ancestry/commit/f926111) (documents only). The CI run of the first was cancelled by the second push; the [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43678490490) of the second, which holds both, passed.
+Commits [`5e2712c`](https://github.com/speedyrulz/rulz-kinspora/commit/5e2712c) and [`f926111`](https://github.com/speedyrulz/rulz-kinspora/commit/f926111) (documents only). The CI run of the first was cancelled by the second push; the [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43678490490) of the second, which holds both, passed.
 
 The connector that the app's command added to Claude Code was called from a Claude Code session while the project owner had a session under way in a copy of the app started from its source code. `docs/PLAN.md` (part 4b.4, "Tried with Claude Code") and the README say what was seen:
 
@@ -148,7 +156,7 @@ The connector that the app's command added to Claude Code was called from a Clau
 
 ### Two lines of the plan brought in step
 
-Commit [`a3d7d16`](https://github.com/speedyrulz/rulz-ancestry/commit/a3d7d16) (documents only). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43677446038) passed.
+Commit [`a3d7d16`](https://github.com/speedyrulz/rulz-kinspora/commit/a3d7d16) (documents only). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43677446038) passed.
 
 Under "Not done" of part 4b.4, `docs/PLAN.md` still said that the bridge was never tried with Claude Desktop or Claude Code, and that the connector file finds an installed copy only. Later lines of the same list said otherwise. The two lines now say what is known:
 
@@ -159,7 +167,7 @@ No other page of this wiki carried the old wording.
 
 ### The connection was tried with Claude Desktop
 
-Commit [`aeb0b75`](https://github.com/speedyrulz/rulz-ancestry/commit/aeb0b75) (documents only). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43671438072) passed.
+Commit [`aeb0b75`](https://github.com/speedyrulz/rulz-kinspora/commit/aeb0b75) (documents only). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43671438072) passed.
 
 After the three fixes below, the project owner connected Claude Desktop to a session and used it: the connector installed from the app's file, with its "Data folder" left empty, reached a session of a copy of the app started from its source code. The README and the plan no longer say that the connection was never tried with Claude itself.
 
@@ -167,7 +175,7 @@ Still not tried: calls from Claude Code (its command added the connector). Which
 
 ### The connector finds a copy started from the source code
 
-Commit [`0e79977`](https://github.com/speedyrulz/rulz-ancestry/commit/0e79977). Its own CI run was cancelled by the next push; the [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43671438072) of the commit after it, which holds the same code, passed.
+Commit [`0e79977`](https://github.com/speedyrulz/rulz-kinspora/commit/0e79977). Its own CI run was cancelled by the next push; the [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43671438072) of the commit after it, which holds the same code, passed.
 
 Found by the project owner on first use with Claude Desktop: the connector was installed with its "Data folder" left empty while the app ran from its source code. The bridge looked in the folder of an installed copy only, and told Claude that no session was under way though one was.
 
@@ -178,7 +186,7 @@ This first use also showed that Claude Desktop installs the connector with the s
 
 ### Installing the connector file in Claude Desktop
 
-Commit [`bdc3b8c`](https://github.com/speedyrulz/rulz-ancestry/commit/bdc3b8c). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43669629621) passed.
+Commit [`bdc3b8c`](https://github.com/speedyrulz/rulz-kinspora/commit/bdc3b8c). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43669629621) passed.
 
 Found by the project owner on first use: a double click on the connector file did nothing, since Windows knew no program for it (the packaged Claude Desktop had registered none).
 
@@ -189,7 +197,7 @@ Not tried: whether Claude Desktop accepts the connector with that setting left e
 
 ### The command for Claude Code is put right
 
-Commit [`e20720c`](https://github.com/speedyrulz/rulz-ancestry/commit/e20720c). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43668530340) passed.
+Commit [`e20720c`](https://github.com/speedyrulz/rulz-kinspora/commit/e20720c). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43668530340) passed.
 
 The command the AI assistant shows for Claude Code had the name of the server after `--env`. That option takes several values, so Claude Code read the name as one more of them and refused the command ("Invalid environment variable format"). Every copy of the app that keeps its data outside the usual folder has `--env` in its command, which is every copy that is not installed. The project owner found it on first use; no review had, and no test had run the command.
 
@@ -197,7 +205,7 @@ The name now stands before the options: `claude mcp add rulz-ancestry --scope us
 
 ### The bridge from an AI app to the optional AI assistant (Phase 4b, part 4b.4)
 
-Commit [`217150a`](https://github.com/speedyrulz/rulz-ancestry/commit/217150a). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43664631814) passed.
+Commit [`217150a`](https://github.com/speedyrulz/rulz-kinspora/commit/217150a). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43664631814) passed.
 
 The fourth of six parts of the AI assistant. Claude Desktop and Claude Code on the same PC can now reach a session the user started. **This was tried with tests that stand in for an AI app, and not yet with Claude Desktop or Claude Code themselves.**
 
@@ -222,7 +230,7 @@ Tests: 1517 unit tests (1449 before) and 47 end-to-end tests.
 
 ### The screens of the optional AI assistant (Phase 4b, part 4b.3)
 
-Commit [`940c407`](https://github.com/speedyrulz/rulz-ancestry/commit/940c407). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43659566952) passed.
+Commit [`940c407`](https://github.com/speedyrulz/rulz-kinspora/commit/940c407). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43659566952) passed.
 
 The third of six parts of the AI assistant. The assistant can now be turned on, and a session started, watched and stopped. **No AI can be connected yet:** the bridge to an AI app is the next part, and until then nothing but a test calls a tool. The windows say so, and nothing is sent to an AI by this change.
 
@@ -246,7 +254,7 @@ Tests: 1449 unit tests (1401 before) and 47 end-to-end tests (44 before). The wo
 
 ### A session of the optional AI assistant (Phase 4b, part 4b.2)
 
-Commit [`9fbd9d2`](https://github.com/speedyrulz/rulz-ancestry/commit/9fbd9d2). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43655264876) passed.
+Commit [`9fbd9d2`](https://github.com/speedyrulz/rulz-kinspora/commit/9fbd9d2). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43655264876) passed.
 
 The second of six parts of the AI assistant. It has no screen and no connection to an AI yet, and nothing in the app starts a session, so the app behaves as before and nothing is sent to an AI by this change.
 
@@ -270,7 +278,7 @@ Tests: 1401 unit tests (1288 before), and the 44 end-to-end tests. The session w
 
 ### WikiTree may be passed on to the optional AI assistant
 
-Commit [`c0a050a`](https://github.com/speedyrulz/rulz-ancestry/commit/c0a050a). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43649641368) passed.
+Commit [`c0a050a`](https://github.com/speedyrulz/rulz-kinspora/commit/c0a050a). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43649641368) passed.
 
 A decision of the project owner, recorded in the code and the plan. Nothing in the app uses the AI assistant's rules yet, so nothing is sent to an AI by this change.
 
@@ -286,7 +294,7 @@ Tests: 1288 unit tests (1287 before).
 
 ### The rules of the optional AI assistant (Phase 4b, part 4b.1)
 
-Commit [`c908ac7`](https://github.com/speedyrulz/rulz-ancestry/commit/c908ac7). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43647054939) passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app.
+Commit [`c908ac7`](https://github.com/speedyrulz/rulz-kinspora/commit/c908ac7). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43647054939) passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app.
 
 Phase 4b, the optional AI assistant, was planned in six parts (see the [Roadmap](Roadmap#the-optional-ai-assistant-phase-4b)), and the first is built. It is a new package, `packages/ai`, that nothing in the app calls yet: there is no screen, no session and no connection to Claude. It holds what an AI's tools will be allowed to read, and the checks of what an AI sends back.
 
@@ -317,7 +325,7 @@ Tests: 1287 unit tests (1231 before) and 44 end-to-end tests.
 
 ### The results that fit a person best stand first
 
-Commit [`40ed958`](https://github.com/speedyrulz/rulz-ancestry/commit/40ed958). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43640172541) passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app.
+Commit [`40ed958`](https://github.com/speedyrulz/rulz-kinspora/commit/40ed958). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43640172541) passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app.
 
 The results of a service stood in the order the service gave them, so a result labelled "Fits well" could stand below one that only may fit. That was seen when the search for ancestors was tried against WikiTree (the entry below), and the project owner asked for it to be changed.
 
@@ -335,7 +343,7 @@ Tests: 1231 unit tests (1230 before) and 44 end-to-end tests.
 
 ### The search for ancestors, tried against WikiTree once
 
-Commit [`301ff27`](https://github.com/speedyrulz/rulz-ancestry/commit/301ff27), a note in the plan only. The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43638648566) passed.
+Commit [`301ff27`](https://github.com/speedyrulz/rulz-kinspora/commit/301ff27), a note in the plan only. The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43638648566) passed.
 
 The entry below says the search was not tried against the services themselves. With the project owner's go-ahead it was then tried against WikiTree, once: the built app, a tree of three people of public history who died more than 150 years ago (a person and both parents), and WikiTree alone.
 
@@ -347,7 +355,7 @@ Still not tried: Open Archives, and a service that answers "too many requests" o
 
 ### A search for a person and their direct ancestors in one go (Phase 4, part 4.4)
 
-Commit [`2362c6f`](https://github.com/speedyrulz/rulz-ancestry/commit/2362c6f). The CI run passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app. ([CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43637492561).)
+Commit [`2362c6f`](https://github.com/speedyrulz/rulz-kinspora/commit/2362c6f). The CI run passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app. ([CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43637492561).)
 
 One press can now search for several people: a person and their direct ancestors. The project owner decided on 2026-11-14 that one press may do so, and which services such a search asks. With this part Phase 4 is complete; the optional AI assistant (4b) is not started.
 
@@ -371,13 +379,13 @@ Tests: 1230 unit tests (1217 before) and 44 end-to-end tests (41 before).
 
 ### A config for shipping changes
 
-Commit [`18d55e0`](https://github.com/speedyrulz/rulz-ancestry/commit/18d55e0). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43634973808) passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app.
+Commit [`18d55e0`](https://github.com/speedyrulz/rulz-kinspora/commit/18d55e0). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43634973808) passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app.
 
 The repository now carries `.claude/ship.json`, which tells a Claude Code session how a change here is shipped: the checks to run before a push, the push to `main`, the CI run to watch, and the wiki pages to look at. The app does not read it, and nothing in the app changed. See [Development](Development#keeping-this-wiki-current).
 
 ### An inbox: results kept for later, and results turned down (Phase 4, part 4.3)
 
-Commits [`c8cc644`](https://github.com/speedyrulz/rulz-ancestry/commit/c8cc644) and [`b5c0d2a`](https://github.com/speedyrulz/rulz-ancestry/commit/b5c0d2a). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43624512454) of the first failed in one new unit test: the test of the limit of 5,000 kept or turned-down results wrote its 5,000 rows one by one and took 6.1 seconds on the runner, where a test is given 5. The second commit changes that test only, to write the rows in one transaction. The run of the second passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app. ([CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43624973509).)
+Commits [`c8cc644`](https://github.com/speedyrulz/rulz-kinspora/commit/c8cc644) and [`b5c0d2a`](https://github.com/speedyrulz/rulz-kinspora/commit/b5c0d2a). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43624512454) of the first failed in one new unit test: the test of the limit of 5,000 kept or turned-down results wrote its 5,000 rows one by one and took 6.1 seconds on the runner, where a test is given 5. The second commit changes that test only, to write the rows in one transaction. The run of the second passed: formatting, lint, type check, the unit tests, the end-to-end tests against the built app, and the installer build with the tests of the packaged app. ([CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43624973509).)
 
 A result of a search can now be kept to look at later, or turned down for the person it was found for. The project owner decided on 2026-11-14 that results may be stored on disk; they are stored only when the user presses a button for one result.
 
@@ -400,7 +408,7 @@ Tests: 1217 unit tests (1185 before) and 41 end-to-end tests (40 before).
 
 ### A result beside the person, and its facts taken over (Phase 4, part 4.2)
 
-Commit [`549999d`](https://github.com/speedyrulz/rulz-ancestry/commit/549999d). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43618867977) passed at the second attempt. The first failed in one test, the timed import of a 10,000-person file in the packaged app: 16.5 seconds where 10 are allowed, while the same run imported the file in 4.7 seconds in the built app. The second attempt took 7.4 seconds. This change does not touch importing.
+Commit [`549999d`](https://github.com/speedyrulz/rulz-kinspora/commit/549999d). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43618867977) passed at the second attempt. The first failed in one test, the timed import of a 10,000-person file in the packaged app: 16.5 seconds where 10 are allowed, while the same run imported the file in 4.7 seconds in the built app. The second attempt took 7.4 seconds. This change does not touch importing.
 
 A result of a search can now be set beside the person it was found for, and what it says can be taken over into the tree.
 
@@ -422,7 +430,7 @@ Tests: 1185 unit tests (1101 before) and 40 end-to-end tests (39 before).
 
 ### How well a search result fits the person (Phase 4, part 4.1)
 
-Commit [`4e32fe4`](https://github.com/speedyrulz/rulz-ancestry/commit/4e32fe4). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43614279462) passed.
+Commit [`4e32fe4`](https://github.com/speedyrulz/rulz-kinspora/commit/4e32fe4). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43614279462) passed.
 
 Phase 4 has started. A source answers a search with everyone of a name; the app now says which of them may be the person of the tree.
 
@@ -444,7 +452,7 @@ Tests: 1101 unit tests (1071 before) and 39 end-to-end tests.
 
 ### A second trial: the Library answers in time, and a wrong key is refused
 
-Commit [`60f3f24`](https://github.com/speedyrulz/rulz-ancestry/commit/60f3f24). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43610654406) passed.
+Commit [`60f3f24`](https://github.com/speedyrulz/rulz-kinspora/commit/60f3f24). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43610654406) passed.
 
 - **The Library of Congress answered** within the 90 seconds it is now given. With 20 it had not.
 - **A key that is none was refused by the National Archives,** and the window said that the Archives did not accept the key, without a word of the key itself. Until now nobody knew how the Archives answer to a wrong key.
@@ -453,7 +461,7 @@ Commit [`60f3f24`](https://github.com/speedyrulz/rulz-ancestry/commit/60f3f24). 
 
 ### The National Archives search was tried, and works
 
-Commit [`5a51b32`](https://github.com/speedyrulz/rulz-ancestry/commit/5a51b32). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43609339577) passed.
+Commit [`5a51b32`](https://github.com/speedyrulz/rulz-kinspora/commit/5a51b32). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43609339577) passed.
 
 - **What was open.** The search of the US National Archives was written from their documentation, without a key, and had never been tried against the service.
 - **What happened.** The project owner entered their own key in the app and searched. The Archives answered with several hundred results, each with its title and its level of description ("Item", "File unit"), and each can be attached as a source. The answer has the shape the connector was written for.
@@ -464,7 +472,7 @@ Commit [`5a51b32`](https://github.com/speedyrulz/rulz-ancestry/commit/5a51b32). 
 
 ### The Library of Congress gets 90 seconds to answer
 
-Commit [`7fb9765`](https://github.com/speedyrulz/rulz-ancestry/commit/7fb9765). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43551603920) passed.
+Commit [`7fb9765`](https://github.com/speedyrulz/rulz-kinspora/commit/7fb9765). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43551603920) passed.
 
 - **What went wrong.** When the project owner tried the search, the Library of Congress did not answer within the 20 seconds the app gives a service, and the window said "did not answer in time". A search of its newspapers can take a minute and more, above all for a common name over many years.
 - **What changed.** A source's manifest can name the time the source is given (`timeoutSeconds`). The Library's is 90 seconds, and while it searches the window says that this service can take a while.
@@ -474,7 +482,7 @@ Tests: 1071 unit tests and 39 end-to-end tests.
 
 ### The US National Archives, and a key of your own (Phase 3e)
 
-Commit [`7c57370`](https://github.com/speedyrulz/rulz-ancestry/commit/7c57370). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43548340014) passed on its second try. On the first, the timed import of a 10,000-person file took 15 seconds in the packaged app, against its limit of 10; on the second it took 7, as in earlier runs. This part does not touch the import.
+Commit [`7c57370`](https://github.com/speedyrulz/rulz-kinspora/commit/7c57370). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43548340014) passed on its second try. On the first, the timed import of a 10,000-person file took 15 seconds in the packaged app, against its limit of 10; on the second it took 7, as in earlier runs. This part does not touch the import.
 
 With this, Phase 3 is complete: six services are searched from a person's page, two more are opened in the browser, and every result attaches as a source with one click.
 
@@ -492,7 +500,7 @@ Decided while building:
 - **A month starts when its first day has begun everywhere on Earth,** because the Archives do not say by which clock they count.
 - **Only the words are sent,** not the years or the state.
 
-Reviewed by two helpers, OpenAI Codex and a Claude Opus subagent. Neither found a way for the key to leak. Five findings were fixed, all about the count or the wording of an error: a count that could not be read started again at nought, and setting the clock forward and back gave a fresh month. Two were left with reasons. All are listed under "Phase 3e outcome" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+Reviewed by two helpers, OpenAI Codex and a Claude Opus subagent. Neither found a way for the key to leak. Five findings were fixed, all about the count or the wording of an error: a count that could not be read started again at nought, and setting the clock forward and back gave a fresh month. Two were left with reasons. All are listed under "Phase 3e outcome" in [the plan](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md).
 
 Not verified: the search itself, against the real service. If the Archives answer otherwise than their guide shows, the window says that it cannot read the answer.
 
@@ -502,7 +510,7 @@ Tests: 1070 unit tests (1036 before) and 39 end-to-end tests (38 before).
 
 ### Archive records and Wikidata (Phase 3d)
 
-Commit [`3739efa`](https://github.com/speedyrulz/rulz-ancestry/commit/3739efa). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43541858824) passed.
+Commit [`3739efa`](https://github.com/speedyrulz/rulz-kinspora/commit/3739efa). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43541858824) passed.
 
 Added:
 
@@ -518,7 +526,7 @@ Decided while building:
 - **Wikidata is asked in one question,** through its Query Service. The other way, two requests to the wiki's own API, was measured: five entries with all their claims came to 533 KB, against a few KB for the one question.
 - **Nothing typed can be a command to either service.** For Open Archives digits are taken out of the name too, because after a name they mean years to it.
 
-Reviewed by two helpers, OpenAI Codex and a Claude Opus subagent. Six findings were fixed, four of them on the rule for living people: the 110 years were a year too short, a birth known only to the century counted from its first year, the earlier of two births counted, and a text that only began like a date counted as a death. One was left with a reason. All are listed under "Phase 3d outcome" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+Reviewed by two helpers, OpenAI Codex and a Claude Opus subagent. Six findings were fixed, four of them on the rule for living people: the 110 years were a year too short, a birth known only to the century counted from its first year, the earlier of two births counted, and a text that only began like a date counted as a death. One was left with a reason. All are listed under "Phase 3d outcome" in [the plan](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md).
 
 Not verified: the terms of reuse of each archive behind Open Archives were not read; a result names its archive.
 
@@ -526,7 +534,7 @@ Tests: 1036 unit tests (1005 before) and 38 end-to-end tests. The five checks ag
 
 ### Newspapers and books, searched for words (Phase 3c)
 
-Commit [`7dfe391`](https://github.com/speedyrulz/rulz-ancestry/commit/7dfe391). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43527326778) passed.
+Commit [`7dfe391`](https://github.com/speedyrulz/rulz-kinspora/commit/7dfe391). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43527326778) passed.
 
 Added:
 
@@ -544,17 +552,17 @@ Decided while building:
 - **Nothing typed can be a command to a service's search:** quotes, brackets and the like are taken out before the words are sent.
 - **The Internet Archive's limit is the project's own,** 30 requests a minute; the Archive publishes none.
 
-Reviewed by two helpers, OpenAI Codex and a Claude Opus subagent. Eight findings were fixed, among them "More results" asking for the same page for ever after a short page, a damaged setting that could keep a source shut for good, and a "forbidden" answer that did not pause the source. One was left with a reason. All are listed under "Phase 3c outcome" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+Reviewed by two helpers, OpenAI Codex and a Claude Opus subagent. Eight findings were fixed, among them "More results" asking for the same page for ever after a short page, a damaged setting that could keep a source shut for good, and a "forbidden" answer that did not pause the source. One was left with a reason. All are listed under "Phase 3c outcome" in [the plan](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md).
 
 Not verified: the Internet Archive's Terms of Use could not be read by the tools used; the project owner should read them.
 
 Tests: 1005 unit tests (960 before) and 38 end-to-end tests (37 before). The three checks against the services themselves passed.
 
-Commit [`3cd392d`](https://github.com/speedyrulz/rulz-ancestry/commit/3cd392d) put the right day on this part in the plan: it was first written as the day after.
+Commit [`3cd392d`](https://github.com/speedyrulz/rulz-kinspora/commit/3cd392d) put the right day on this part in the plan: it was first written as the day after.
 
 ### The timed import test runs after the other unit tests
 
-Commit [`91a7ad8`](https://github.com/speedyrulz/rulz-ancestry/commit/91a7ad8). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43515475263) passed.
+Commit [`91a7ad8`](https://github.com/speedyrulz/rulz-kinspora/commit/91a7ad8). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43515475263) passed.
 
 - **What went wrong.** The test that a 10,000-person file imports in under 10 seconds ran alongside every other test file. On a busy machine the import took about 11 seconds and the test failed, while alone it takes about 4.
 - **What changed.** Test files with a time limit are listed under `TIMED` in `vitest.config.ts`. `pnpm test` runs them after all the others, one at a time. The limit is still 10 seconds, and the test itself is unchanged.
@@ -564,7 +572,7 @@ The app itself is unchanged.
 
 ### The FamilySearch Family Tree connector is dropped
 
-Commit [`cc50f86`](https://github.com/speedyrulz/rulz-ancestry/commit/cc50f86). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43510175998) passed.
+Commit [`cc50f86`](https://github.com/speedyrulz/rulz-kinspora/commit/cc50f86). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43510175998) passed.
 
 - **FamilySearch answered the project's application on 2026-11-13 without access.** It limits its API to businesses and developers who build and market applications that they alone own, and does not offer it to open-source or personal projects. This project is open source and free.
 - **The connector is dropped from the plan,** by the project owner's decision the same day, and its manifest is removed. The app now knows eight sources: four live, two downloadable and two link-only.
@@ -575,7 +583,7 @@ No behaviour of the app changes with this commit, apart from the count of source
 
 ### The record search, attaching results and links to other sites (Phase 3a and 3b)
 
-Commit [`4da03b5`](https://github.com/speedyrulz/rulz-ancestry/commit/4da03b5). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43507641642) passed.
+Commit [`4da03b5`](https://github.com/speedyrulz/rulz-kinspora/commit/4da03b5). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43507641642) passed.
 
 Phase 3 has started with its first two parts. The phase's test, "a search returns results grouped by source, and one click attaches a record as a citation", is met for one source.
 
@@ -601,7 +609,7 @@ Decided while building:
 - **The file that builds the links has no way to fetch,** and a test checks that.
 - **The tree file format is at version 9.** An earlier build cannot open a tree once this build has opened it; a copy is put in the backups folder first. Trees imported earlier get their addresses from the lines the tree kept.
 
-Reviewed by two helpers for each part, OpenAI Codex and a Claude Opus subagent. For part 3b six findings were fixed, among them an upgrade that missed a tag written in small letters, a source that was taken for a site because it shared its title, and a date that does not exist emptying a stored date. One was left with a reason. All are listed under "Phase 3a outcome" and "Phase 3b outcome" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+Reviewed by two helpers for each part, OpenAI Codex and a Claude Opus subagent. For part 3b six findings were fixed, among them an upgrade that missed a tag written in small letters, a source that was taken for a site because it shared its title, and a date that does not exist emptying a stored date. One was left with a reason. All are listed under "Phase 3a outcome" and "Phase 3b outcome" in [the plan](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md).
 
 Not verified: the search addresses for Find a Grave and FamilySearch follow what is publicly written about each site and were not tried against them, because neither the app nor its build may ask these sites.
 
@@ -609,7 +617,7 @@ Tests: 960 unit tests (856 before) and 37 end-to-end tests (34 before).
 
 ### The life timeline and the map (Phase 2e)
 
-Commit [`556412a`](https://github.com/speedyrulz/rulz-ancestry/commit/556412a). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43443459614) passed.
+Commit [`556412a`](https://github.com/speedyrulz/rulz-kinspora/commit/556412a). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43443459614) passed.
 
 With this, Phase 2 is complete.
 
@@ -629,7 +637,7 @@ Decided while building:
 - **The outlines are one file of 618 KB,** built by `tools/build-map.mjs` and read when a map is first shown.
 - **A relative's event counts when its date can lie within the person's life,** from the first day the birth can mean to the last day the death can mean.
 
-Reviewed by two helpers, OpenAI Codex and a Claude Opus subagent. Nine findings were fixed, among them a birth "before 1900" that shut out what happened before 1900, a mark that enlarging the map could push out of view, and three groups of small islands missing from the outlines. Three were left as they are, with reasons. All are listed under "Phase 2e outcome" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+Reviewed by two helpers, OpenAI Codex and a Claude Opus subagent. Nine findings were fixed, among them a birth "before 1900" that shut out what happened before 1900, a mark that enlarging the map could push out of view, and three groups of small islands missing from the outlines. Three were left as they are, with reasons. All are listed under "Phase 2e outcome" in [the plan](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md).
 
 Tests: unit tests went from 830 to 856. End-to-end tests are still 34; the places test now also covers the timeline and the map.
 
@@ -641,7 +649,7 @@ Not done:
 
 ### Places: suggestions, the place list and links (Phase 2d, second half)
 
-Commit [`6cad494`](https://github.com/speedyrulz/rulz-ancestry/commit/6cad494). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43435735375) passed.
+Commit [`6cad494`](https://github.com/speedyrulz/rulz-kinspora/commit/6cad494). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43435735375) passed.
 
 With this, part 2d is done.
 
@@ -683,11 +691,11 @@ Not done:
 - **Only the six countries are in the list down to their villages.** They are fixed in the code.
 - **Churches, cemeteries, farms and streets** are not in the list, and old names only where GeoNames gives them.
 - **Texts that differ only in the case of a letter outside A to Z** ("Ö" and "ö") are two places.
-- The full list is under "Phase 2d outcome: places" in [the plan](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+- The full list is under "Phase 2d outcome: places" in [the plan](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md).
 
 ### Notes on people, events and sources (Phase 2d, first half)
 
-Commit [`bc9dbe2`](https://github.com/speedyrulz/rulz-ancestry/commit/bc9dbe2). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43421870245) passed.
+Commit [`bc9dbe2`](https://github.com/speedyrulz/rulz-kinspora/commit/bc9dbe2). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43421870245) passed.
 
 Part 2d is built in two halves. Notes came first, because the real export tried earlier today has its notes on source records, and because places wait on a download that has to be designed.
 
@@ -720,7 +728,7 @@ Not done:
 
 ### The first real export from Ancestry, and a fix for its empty file lines
 
-Commit [`06e40b8`](https://github.com/speedyrulz/rulz-ancestry/commit/06e40b8). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43370699884) passed.
+Commit [`06e40b8`](https://github.com/speedyrulz/rulz-kinspora/commit/06e40b8). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43370699884) passed.
 
 A real export from Ancestry was tried for the first time: export version 2025.08, GEDCOM 5.5.1, 162 people, 48 families, 90 sources, 79 media records, 10,038 lines. The file is not in the repository.
 
@@ -758,7 +766,7 @@ Not done:
 
 ### Pictures and documents in GEDCOM files, and GEDZip (Phase 2c)
 
-Commit [`f31b46f`](https://github.com/speedyrulz/rulz-ancestry/commit/f31b46f). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43232823721) passed.
+Commit [`f31b46f`](https://github.com/speedyrulz/rulz-kinspora/commit/f31b46f). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43232823721) passed.
 
 The pictures and documents a GEDCOM file names are now files of the tree, shown where the file attaches them. A GEDCOM file names files and does not hold them, so each one says "Not in the tree" until the tree is given the file itself. A GEDZip file holds the files too, and the app now reads and writes one.
 
@@ -838,7 +846,7 @@ Not done in part 2c:
 
 ### Pictures and documents (Phase 2b)
 
-Commit [`185f169`](https://github.com/speedyrulz/rulz-ancestry/commit/185f169). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43222541443) passed.
+Commit [`185f169`](https://github.com/speedyrulz/rulz-kinspora/commit/185f169). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43222541443) passed.
 
 The app can now hold pictures and documents. A file is copied into the tree, attached to a person, a family, an event, a citation or a source, and a picture is viewed at full size. With part 2a this meets the test of Phase 2, "a scanned record can be attached, cited and viewed at full zoom", for a scan added in the app.
 
@@ -911,11 +919,11 @@ Not done in part 2b:
 - **Real photographs and scans were not tried.** The test pictures are generated patterns.
 - **Still no real export from Ancestry or any other program has been tried.**
 
-The full list is under [Phase 2b outcome](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#phase-2b-outcome) in the plan.
+The full list is under [Phase 2b outcome](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md#phase-2b-outcome) in the plan.
 
 ### Sources and citations (Phase 2a)
 
-Commit [`db06a5c`](https://github.com/speedyrulz/rulz-ancestry/commit/db06a5c). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43214447753) passed.
+Commit [`db06a5c`](https://github.com/speedyrulz/rulz-kinspora/commit/db06a5c). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43214447753) passed.
 
 The app can now record where the information in a tree comes from, and say which names and events each source supports. Phase 2 is split into four parts: sources and citations (2a), pictures and documents (2b), notes and places (2c), and the map and timeline (2d). This is part 2a.
 
@@ -981,11 +989,11 @@ Not done in part 2a:
 - The new screens were checked by eye in light colours and at one window size only.
 - **Still no real export from Ancestry or any other program has been tried.** Programs differ most in how they write sources, so this matters more than it did.
 
-The full list is under [Phase 2a outcome](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#phase-2a-outcome) in the plan.
+The full list is under [Phase 2a outcome](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md#phase-2a-outcome) in the plan.
 
 ### Charts, relationships, duplicates and merge (Phase 1d)
 
-Commit [`5ad5b55`](https://github.com/speedyrulz/rulz-ancestry/commit/5ad5b55). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43206348517) passed.
+Commit [`5ad5b55`](https://github.com/speedyrulz/rulz-kinspora/commit/5ad5b55). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43206348517) passed.
 
 The app can now draw a family tree as a chart, say how two people are related, and find and merge people who were entered twice. This completes the four parts of Phase 1. The phase stays open until the GEDCOM import has been tried on a real export from Ancestry.
 
@@ -1042,13 +1050,13 @@ Not done in part 1d:
 - Charts cannot be printed or saved.
 - The charts were checked by eye in light colours and at one window size only.
 
-The full list is under [Phase 1d outcome](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#phase-1d-outcome) in the plan.
+The full list is under [Phase 1d outcome](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md#phase-1d-outcome) in the plan.
 
 ## 2026-11-11
 
 ### GEDCOM import and export (Phase 1c)
 
-Commit [`f6c0647`](https://github.com/speedyrulz/rulz-ancestry/commit/f6c0647). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43150870878) passed.
+Commit [`f6c0647`](https://github.com/speedyrulz/rulz-kinspora/commit/f6c0647). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43150870878) passed.
 
 The app can now bring in a family tree from Ancestry or another program as a GEDCOM file, and write a tree out as one. GEDCOM is the file format family tree programs use to pass a tree to one another. Versions 5.5.1 and 7.0 are read and written.
 
@@ -1095,11 +1103,11 @@ Not done in part 1c:
 - GEDZip files (`.gdz`) are refused, with a message to unzip them first.
 - The window does not respond while an import runs.
 
-The full list is under [Phase 1c outcome](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#phase-1c-outcome) in the plan.
+The full list is under [Phase 1c outcome](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md#phase-1c-outcome) in the plan.
 
 ### Tree screens (Phase 1b)
 
-Commit [`50c8a6b`](https://github.com/speedyrulz/rulz-ancestry/commit/50c8a6b). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43142681710) passed.
+Commit [`50c8a6b`](https://github.com/speedyrulz/rulz-kinspora/commit/50c8a6b). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43142681710) passed.
 
 The app can now be used to build a family tree. Before this change the window only showed a system check.
 
@@ -1135,13 +1143,13 @@ Tests:
 - Unit tests went from 103 to 206 and now cover the main process. End-to-end tests went from 8 to 17.
 - The end-to-end tests cannot drive the Windows folder picker, so they replace it with a stand-in. The real picker is not covered by a test.
 
-Not done in part 1b: a tree cannot be renamed, moved or deleted inside the app; there are no charts yet; GEDCOM import and export is part 1c. The full list is under [Phase 1b outcome](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md#phase-1b-outcome) in the plan.
+Not done in part 1b: a tree cannot be renamed, moved or deleted inside the app; there are no charts yet; GEDCOM import and export is part 1c. The full list is under [Phase 1b outcome](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md#phase-1b-outcome) in the plan.
 
 Wiki pages updated with this change: [Home](Home), [Roadmap](Roadmap), [Architecture](Architecture) and [Development](Development).
 
 ### Tree database layer (Phase 1a) and the AI assistant plan
 
-Commit [`b7eef42`](https://github.com/speedyrulz/rulz-ancestry/commit/b7eef42). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43135989232) passed.
+Commit [`b7eef42`](https://github.com/speedyrulz/rulz-kinspora/commit/b7eef42). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43135989232) passed.
 
 Tree database layer, in `packages/db` and `packages/core`:
 
@@ -1165,7 +1173,7 @@ Wiki pages updated with this change: [Home](Home), [Roadmap](Roadmap), [Architec
 
 ### Wiki reminder hook and project records
 
-Commit [`48f53b5`](https://github.com/speedyrulz/rulz-ancestry/commit/48f53b5). The [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43129878475) passed.
+Commit [`48f53b5`](https://github.com/speedyrulz/rulz-kinspora/commit/48f53b5). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43129878475) passed.
 
 - Added a Claude Code hook, `.claude/hooks/wiki-reminder.cjs`, wired up in `.claude/settings.json`. After a Claude Code session pushes or merges the main repository, the hook reminds it to update this wiki. See [Development](Development#keeping-this-wiki-current).
 - Linked this wiki from the README.
@@ -1176,7 +1184,7 @@ Wiki pages updated with this change: [Development](Development) (how the wiki is
 
 ### Project foundations (Phase 0)
 
-Commit [`ee72723`](https://github.com/speedyrulz/rulz-ancestry/commit/ee72723). First commit; the first [CI run](https://github.com/speedyrulz/rulz-ancestry/actions/runs/43124323882) passed.
+Commit [`ee72723`](https://github.com/speedyrulz/rulz-kinspora/commit/ee72723). First commit; the first [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43124323882) passed.
 
 - Set up a pnpm monorepo: the Electron desktop app plus the `core`, `db` and `connectors` packages.
 - Added the Electron shell: a sandboxed window with context isolation, a strict content security policy and a typed contract between the window and the main process.

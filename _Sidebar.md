@@ -7,4 +7,4 @@
 - [Development](Development)
 - [Changelog](Changelog)
 
-[Repository](https://github.com/speedyrulz/rulz-ancestry)
+[Repository](https://github.com/speedyrulz/rulz-kinspora)

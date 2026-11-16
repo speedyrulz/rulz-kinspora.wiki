@@ -1,6 +1,6 @@
 # RulZ Kinspora
 
-The app was called RulZ Ancestry until 2026-11-15. The repository keeps its old name for now.
+The app was called RulZ Ancestry until 2026-11-15. The repository was renamed to `speedyrulz/rulz-kinspora` the same day; GitHub forwards the old address.
 
 A Windows desktop app for building a family tree and researching it with free data sources. Everything is stored on your own PC. There is no account, no subscription and no server.
 
@@ -139,8 +139,8 @@ The map shows borders and coasts, no roads or towns, and the borders are today's
 | [Development](Development) | Building, testing and contributing |
 | [Changelog](Changelog) | What changed with each push |
 
-The full project plan is in [docs/PLAN.md](https://github.com/speedyrulz/rulz-ancestry/blob/main/docs/PLAN.md).
+The full project plan is in [docs/PLAN.md](https://github.com/speedyrulz/rulz-kinspora/blob/main/docs/PLAN.md).
 
 ## License
 
-MIT. See [LICENSE](https://github.com/speedyrulz/rulz-ancestry/blob/main/LICENSE).
+MIT. See [LICENSE](https://github.com/speedyrulz/rulz-kinspora/blob/main/LICENSE).
