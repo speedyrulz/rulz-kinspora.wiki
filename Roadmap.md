@@ -11,7 +11,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | **Done** 2026-11-14, in parts 4.1 to 4.4. Results are found by a search the user starts, for one person or for a person and their direct ancestors, and not by jobs in the background; how well the labels do was measured in part 4.1 |
 | 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | All six parts built; parts 4b.5 and 4b.6 not yet tried by the project owner |
 | 5. Data packs and more sources | Pack manager, 1950 US census areas, Open Archives dumps; Geni, regional newspapers | Packs install, search offline and uninstall cleanly | **Done.** Parts 5.0 to 5.4 on 2026-11-15 |
-| 6. Release | Reports, accessibility, app icon, updates, user documentation. GitHub only: no Microsoft Store build for now (decided 2026-11-15) | The installer from GitHub Releases installs, updates and uninstalls, keeping trees, settings and packs | Planned in six parts on 2026-11-15. Parts 6.0 and 6.1 done 2026-11-15 |
+| 6. Release | Reports, accessibility, app icon, updates, user documentation. GitHub only: no Microsoft Store build for now (decided 2026-11-15) | The installer from GitHub Releases installs, updates and uninstalls, keeping trees, settings and packs | Planned in six parts on 2026-11-15. Parts 6.0 and 6.1 done 2026-11-15; parts 6.2 (charts and the Ahnentafel) and 6.4 (a new-version notice) done 2026-11-16 |
 | 7. DNA and extras | Local analysis of raw DNA files; transcription of record images, locally or through the AI assistant | Open-ended | Later |
 
 ## Phase 4 in parts
@@ -347,7 +347,7 @@ Not done in part 1d:
 - **"Husband" and "wife" are used only when a marriage event is recorded.** Otherwise the word is "partner". Adoptive, foster and step links count like birth links when a relationship is worked out, and the answer does not say which kind was followed.
 - **A "half" relationship can be reported as full, or the reverse,** in rare trees where two people are related in several ways and the same ancestors are reached by two routes.
 - **There is no home person.** The relationship question is asked for one pair at a time.
-- **Charts cannot be printed or saved** as a picture or PDF. That is part of the reports in Phase 6.
+- **A printed or saved chart is one page.** It is scaled to fit, and a chart too big to read at half size is refused; there is no printing across several pages. Printing on a real printer is not yet proven.
 - **Chart limits.** The fan shows at most six generations of ancestors and the other charts at most seven. A descendant chart stops at 1,000 descendants. Long names are cut off, and the full name is in the tooltip.
 - **A very large descendant chart is slow to draw.** Every box is an element on the page, and 1,000 descendants with their partners make 2,000 of them.
 - **The duplicate scan blocks the window while it runs.**

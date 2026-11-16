@@ -2,6 +2,18 @@
 
 Newest first. An entry is added after every push or merge to `main`.
 
+## 2026-11-16
+
+### Charts and the Ahnentafel saved and printed, and a new-version notice (parts 6.2 and 6.4)
+
+Commit [`a1bfb66`](https://github.com/speedyrulz/rulz-kinspora/commit/a1bfb66), with [`b3a3d65`](https://github.com/speedyrulz/rulz-kinspora/commit/b3a3d65) before it, which records the owner's decisions and makes room for the update check, and [`be44215`](https://github.com/speedyrulz/rulz-kinspora/commit/be44215) after it, which makes one new test fast enough for the CI machine (it made 1,001 people one at a time and ran past the time limit). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43814234209) passed, including the installer test.
+
+- **Charts can be saved and printed (part 6.2).** "Save or print..." on the chart view saves any of the four charts as a picture (SVG) or a PDF, or prints it, whole, on one page of A4 or Letter. You choose how many generations: ancestors up to 5, hourglass up to 4, descendants up to 6, fan up to 7. A chart that would print too small to read, or a family too large to show whole, is refused with "choose fewer generations".
+- **The Ahnentafel (part 6.2).** A new report on a person's page lists their ancestors by number, up to 10 generations: the person is 1, a person's father is twice their number and their mother twice plus one, where the parents are recorded in that order. Someone who is an ancestor by two lines is written out once, and the other number says "see" and the first.
+- **Living people stay hidden in both**, as in the family group sheet: a living person shows only as "Living", a chart or Ahnentafel of a living person is refused unless you tick "include living people", and the report says how many entries show "Living". A living person who appears twice is shown as two separate "Living" entries, with nothing that says they are one person.
+- **The app says when a new version exists (part 6.4).** Shortly after it starts, and when you press "Check for a new version" in the "App updates" panel, the app asks GitHub for the newest release's version number. If it is newer, it says so and offers a button to the release page. It downloads and installs nothing, by the owner's decision while the installer is unsigned. The start-up check can be turned off, waits while an import, a data-pack job or an AI session is running, and a version you dismiss is not shown again at start-up. Only the request itself leaves your PC. Behind a proxy server the check does not get through, and says so only when you started it.
+- **How it was checked:** 2,084 unit tests, including a leak test that puts a marker word in every field of the living people and checks none reaches a chart, an Ahnentafel, a PDF footer or a file name; and 58 end-to-end tests, including saving the biggest chart of each kind and counting one page, and an update check against a stand-in feed on the PC, never GitHub. Reviews by Codex and Grok found that the update check as first written would have failed on every real release, because Electron's own request function stops at GitHub's redirect; it now uses Node's, which was checked against GitHub. They also found that a living person who is an ancestor twice was shown as "Living, see 3" and counted once, which would have told the reader the two entries were one person; both were fixed. Printing on a real printer is not yet proven.
+
 ## 2026-11-15
 
 ### The repository is renamed rulz-kinspora
