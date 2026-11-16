@@ -4,6 +4,18 @@ Newest first. An entry is added after every push or merge to `main`.
 
 ## 2026-11-16
 
+### Accessibility (part 6.3)
+
+Commit [`9aabe6f`](https://github.com/speedyrulz/rulz-kinspora/commit/9aabe6f). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43868488492) passed, including the installer test.
+
+- **The keyboard reaches everything.** Every control can be reached with Tab and shows a clear focus outline. Escape closes a dialog, and the focus goes back to the button that opened it. When a button or row you were on disappears (you delete a row, or a search result moves to the inbox), the focus moves to the next sensible place instead of being lost. The app never moves the focus away from where you are working.
+- **A screen reader can follow it.** Buttons that appear many times say what they act on ("Remove" says which source), with their visible words first. Tables and lists have names. Progress, counts and "searching" are read out when they change, but not on every keystroke, every step of a download or every word the AI writes; the AI's answer is announced once it is finished.
+- **Each chart has a text outline**, a list of the people in it in the chart's order, under the chart. Choosing a name moves the chart to that person, as clicking the box does.
+- **Windows high contrast** keeps the borders of buttons, fields and chart boxes, and shows the selected person, pressed buttons and the chosen place on the map in the system highlight colour. Male and female chart boxes, otherwise told apart by colour, have a different edge (solid or double).
+- **Text at 200%** fits the window without scrolling sideways, and with reduced motion turned on in Windows nothing moves.
+- **How it was checked:** a new end-to-end test runs the axe accessibility checker on each main screen and dialog in the dark and the light theme and fails on any serious or critical finding; it checks high contrast and reduced motion, walks through the app with the keyboard only and checks where the focus is after each step, and checks 200%. 2,084 unit tests and 64 end-to-end tests pass. A review by Grok found eight problems, among them the focus being pulled back to a chart from the search box when the chart finished loading, and three tests that would have passed with the feature broken; all were fixed.
+- **Not yet done:** a check with Narrator, the screen reader of Windows, by a person; the checklist is in `docs/ACCESSIBILITY.md` in the repository. The markers on the map are mouse-only (the numbered list under the map works with the keyboard), and saved PDFs are not tagged for screen readers.
+
 ### Charts and the Ahnentafel saved and printed, and a new-version notice (parts 6.2 and 6.4)
 
 Commit [`a1bfb66`](https://github.com/speedyrulz/rulz-kinspora/commit/a1bfb66), with [`b3a3d65`](https://github.com/speedyrulz/rulz-kinspora/commit/b3a3d65) before it, which records the owner's decisions and makes room for the update check, and [`be44215`](https://github.com/speedyrulz/rulz-kinspora/commit/be44215) after it, which makes one new test fast enough for the CI machine (it made 1,001 people one at a time and ran past the time limit). The [CI run](https://github.com/speedyrulz/rulz-kinspora/actions/runs/43814234209) passed, including the installer test.
