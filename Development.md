@@ -19,7 +19,7 @@ pnpm dev
 
 `pnpm dev` opens the app with hot reload. The first launch downloads the Electron runtime, which takes a little longer.
 
-A development run keeps its data apart from an installed copy. Its settings go in `%APPDATA%\RulZ Ancestry (dev)`, and the trees you create go in `Documents\RulZ Ancestry (dev)` unless you pick another folder.
+A development run keeps its data apart from an installed copy. Its settings go in `%APPDATA%\RulZ Kinspora (dev)`, and the trees you create go in `Documents\RulZ Kinspora (dev)` unless you pick another folder.
 
 ## Commands
 

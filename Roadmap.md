@@ -11,7 +11,7 @@ The work is split into phases. Each phase has a test that decides when it is don
 | 4. Hints | Matching engine, background job scheduler, hints inbox, side-by-side compare | Hints appear for an imported tree, and precision is measured on a labelled test set | **Done** 2026-11-14, in parts 4.1 to 4.4. Results are found by a search the user starts, for one person or for a person and their direct ancestors, and not by jobs in the background; how well the labels do was measured in part 4.1 |
 | 4b. AI assistant (optional) | Tools that let Claude read the tree, search the sources and propose matches; a connector for the user's own Claude app; AI hints with reasons quoted from the record; consent, masking of living people and an activity log; then support for the user's own API key | From Claude Desktop, asking for records for one person puts proposals in the hints inbox, each with reasons quoted from the record, and precision is measured on the Phase 4 test set | All six parts built; parts 4b.5 and 4b.6 not yet tried by the project owner |
 | 5. Data packs and more sources | Pack manager, 1950 US census areas, Open Archives dumps; Geni, regional newspapers | Packs install, search offline and uninstall cleanly | **Done.** Parts 5.0 to 5.4 on 2026-11-15 |
-| 6. Release | Reports, accessibility, app icon, updates, user documentation. GitHub only: no Microsoft Store build for now (decided 2026-11-15) | The installer from GitHub Releases installs, updates and uninstalls, keeping trees, settings and packs | Planned in six parts on 2026-11-15 |
+| 6. Release | Reports, accessibility, app icon, updates, user documentation. GitHub only: no Microsoft Store build for now (decided 2026-11-15) | The installer from GitHub Releases installs, updates and uninstalls, keeping trees, settings and packs | Planned in six parts on 2026-11-15. Parts 6.0 and 6.1 done 2026-11-15 |
 | 7. DNA and extras | Local analysis of raw DNA files; transcription of record images, locally or through the AI assistant | Open-ended | Later |
 
 ## Phase 4 in parts
@@ -513,7 +513,7 @@ Decided by the project owner on 2026-11-14:
 
 Not done in Phase 0:
 
-- The installer has no app icon and is unsigned, so Windows SmartScreen warns when it is run. Phase 6 adds an icon; signing is a decision of the project owner, since no signature removes the warning at once.
+- The installer is unsigned, so Windows SmartScreen warns when it is run. It has the RulZ icon since part 6.0; signing is a decision of the project owner, since no signature removes the warning at once.
 - There is no published release yet. To try the app, build it from source (see [Development](Development)).
 
 ## Waiting on outside parties

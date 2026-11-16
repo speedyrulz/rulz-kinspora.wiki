@@ -1,4 +1,4 @@
-**RulZ Ancestry**
+**RulZ Kinspora**
 
 - [Home](Home)
 - [Roadmap](Roadmap)
